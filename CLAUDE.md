@@ -9,6 +9,7 @@ Predicts NFL home-team wins, compares picks with the Vegas spread, and explains 
 - `web/`: Next.js app
 - `tests/`: pytest
 - `docs/`: notes and screenshots
+- `data/`, `models/`: downloaded data and the saved model (local only, not committed)
 
 The old prototype is in `../NFL_Predictor`. Read from it, but don't change it.
 

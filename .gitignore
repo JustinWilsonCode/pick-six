@@ -227,3 +227,6 @@ PLAN.md
 
 # Downloaded NFL data (local only)
 /data/
+
+# Trained models (local only)
+/models/
