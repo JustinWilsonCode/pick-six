@@ -1,0 +1,48 @@
+"""The shape of each API response. FastAPI uses these to build the /docs page."""
+
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class Status(BaseModel):
+    status: str = Field(examples=["ok"])
+
+
+class Error(BaseModel):
+    detail: str
+
+
+class Game(BaseModel):
+    game_id: str = Field(examples=["2026_17_BAL_CIN"])
+    season: int
+    week: int
+    kickoff: datetime
+    away_team: str
+    home_team: str
+    pick: str = Field(description="The team the model picks to win")
+    confidence: float = Field(description="Chance the model gives its pick, 0 to 1")
+    home_win_probability: float
+    vegas_pick: str | None = Field(description="The favorite; empty if there is none")
+    disagreement: bool = Field(description="The model and Vegas pick different winners")
+    status: Literal["pending", "final"] = Field(description="pending until a score is in")
+    away_score: int | None
+    home_score: int | None
+    winner: str | None = Field(description="Empty while pending, and for a tie")
+    model_correct: bool | None
+    vegas_correct: bool | None
+
+
+class GameDetail(Game):
+    spread_line: float | None = Field(
+        description="Spread saved with the pick. Positive means the home team is favored"
+    )
+    qb_uncertain: bool = Field(description="A starting quarterback had to be guessed")
+    made_at: datetime = Field(description="When the pick was made")
+
+
+class GameList(BaseModel):
+    season: int
+    week: int
+    games: list[Game]
