@@ -224,3 +224,6 @@ __marimo__/
 
 # Local project plan
 PLAN.md
+
+# Downloaded NFL data (local only)
+/data/
