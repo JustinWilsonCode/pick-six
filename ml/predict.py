@@ -15,6 +15,7 @@ import pandas as pd
 
 from ml import data
 from ml.features import EXTENDED, build_dataset
+from ml.record import vegas_pick
 from ml.train import train
 
 EASTERN = ZoneInfo("America/New_York")  # NFLverse lists kickoff times in Eastern
@@ -103,11 +104,14 @@ def save_picks(picks, path, now):
 
 
 def show(picks):
-    for pick in picks.sort_values(["kickoff", "game_id"]).itertuples():
+    picks = picks.assign(vegas=vegas_pick(picks)).sort_values(["kickoff", "game_id"])
+    for pick in picks.itertuples():
         chance = pick.home_win_probability
         confidence = chance if pick.pick == pick.home_team else 1 - chance
         when = datetime.fromisoformat(pick.kickoff).strftime("%a %b %d %I:%M %p")
         note = "  (quarterback is a guess)" if pick.qb_uncertain else ""
+        if pd.notna(pick.vegas) and pick.vegas != pick.pick:
+            note = f"  << Vegas favors {pick.vegas}{note}"
         matchup = f"{pick.away_team:>3} at {pick.home_team:<3}"
         print(f"{when} ET  {matchup}  pick {pick.pick:<3} {confidence:.0%}{note}")
 

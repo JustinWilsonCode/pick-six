@@ -50,13 +50,22 @@ def latest_season(games_file):
     return int(games[games.home_score.notna()].season.max())
 
 
+def download_games(data_dir):
+    """Fetch the games file (schedule, scores, starters and spread). Returns its path."""
+    # without this, a stalled connection would hang the program forever
+    socket.setdefaulttimeout(TIMEOUT)
+    path = Path(data_dir) / "games.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    download(GAMES_URL, path)
+    return path
+
+
 def download_all(data_dir):
     """Fetch the games file and each season's plays. Returns the play file paths."""
     data_dir = Path(data_dir)
     cache = data_dir / "pbp_cache"
     cache.mkdir(parents=True, exist_ok=True)
-    games_file = data_dir / "games.csv"
-    download(GAMES_URL, games_file)
+    games_file = download_games(data_dir)
 
     current = latest_season(games_file)
     paths = []
@@ -120,8 +129,6 @@ def condense(paths, data_dir):
 
 
 def main(data_dir="data"):
-    # without this, a stalled connection would hang the program forever
-    socket.setdefaulttimeout(TIMEOUT)
     condense(download_all(data_dir), data_dir)
     print(f"data is ready in {data_dir}/")
 
