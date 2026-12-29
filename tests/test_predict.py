@@ -1,5 +1,6 @@
 """Tests for ml.predict, using a few made-up games."""
 
+import json
 from datetime import UTC, datetime, timedelta
 
 import joblib
@@ -179,7 +180,9 @@ class FixedModel:
         return np.column_stack([1 - self.probabilities, self.probabilities])
 
 
-def test_make_picks_chooses_the_team_more_likely_to_win():
+def test_make_picks_chooses_the_team_more_likely_to_win(monkeypatch):
+    # FixedModel has no weights to explain; test_factors.py covers the real thing
+    monkeypatch.setattr(predict, "pick_factors", lambda model, games: [[]] * len(games))
     games = pd.DataFrame(0.0, index=range(2), columns=EXTENDED).assign(
         season=2025,
         week=2,
@@ -199,6 +202,31 @@ def test_make_picks_chooses_the_team_more_likely_to_win():
     assert list(picks.pick) == ["KC", "PHI"]
     assert list(picks.home_win_probability) == [0.8, 0.3]  # the home team's, either way
     assert picks.kickoff[0] == "2025-09-14T13:00:00-04:00"
+
+
+def test_saved_factors_are_json_that_matches_the_saved_probability(folders):
+    run(folders, eastern(10, 9))
+
+    picks = pd.read_csv(folders["picks_dir"] / "2025.csv")
+    for pick in picks.itertuples():
+        factors = json.loads(pick.factors)
+        assert factors
+        total = sum(f["push"] if f["favors"] == pick.home_team else -f["push"] for f in factors)
+        assert 1 / (1 + np.exp(-total)) == pytest.approx(pick.home_win_probability, abs=0.002)
+
+
+def test_a_started_game_from_a_file_without_factors_is_not_filled_in(folders):
+    path = folders["picks_dir"] / "2025.csv"
+    run(folders, eastern(10, 9))
+    pd.read_csv(path).drop(columns="factors").to_csv(path, index=False)  # an older file
+    before = pd.read_csv(path, dtype=str).set_index("game_id")
+
+    run(folders, eastern(14, 13))  # g8 is just kicking off
+
+    after = pd.read_csv(path, dtype=str).set_index("game_id")
+    pd.testing.assert_series_equal(after.loc["g8", before.columns], before.loc["g8"])
+    assert pd.isna(after.factors["g8"])
+    assert json.loads(after.factors["g9"])
 
 
 def test_a_game_already_kicked_off_is_not_added_to_the_picks(folders):
