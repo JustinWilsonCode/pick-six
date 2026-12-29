@@ -18,6 +18,7 @@ from ml import data
 from ml.factors import pick_factors
 from ml.features import EXTENDED, build_dataset
 from ml.record import vegas_pick
+from ml.stats import pick_stats
 from ml.train import train
 
 EASTERN = ZoneInfo("America/New_York")  # NFLverse lists kickoff times in Eastern
@@ -149,6 +150,7 @@ def main(data_dir="data", models_dir="models", picks_dir="picks", now=None, down
         print("every game this week has started. No picks were changed.")
         return
     picks = make_picks(model, open_games, now)
+    picks["stats"] = picks.game_id.map(pick_stats(dataset, season, week))
 
     path = Path(picks_dir) / f"{season}.csv"
     picks = save_picks(picks, path, now)

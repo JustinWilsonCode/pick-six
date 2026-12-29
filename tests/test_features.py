@@ -10,6 +10,7 @@ from ml.features import (
     elo_ratings,
     fill_expected_qbs,
     load_games,
+    qb_ratings,
     team_features,
 )
 
@@ -294,3 +295,29 @@ def test_first_game_of_a_season_uses_last_seasons_win_share(tmp_path):
     assert games.home_win_pct_season["g3"] == pytest.approx(2 / 3)
     assert games.away_win_pct_season["g3"] == pytest.approx(1 / 3)
     assert games.home_win_pct_season["g4"] == 0  # only this season's loss counts now
+
+
+def test_elo_ratings_can_also_collect_each_teams_rating_before_the_game(tmp_path):
+    rematch = [
+        (2024, "2024-09-08", "KC", "BUF", 24, 17),
+        (2024, "2024-09-15", "KC", "BUF", 20, 10),
+    ]
+    write_data(tmp_path, rematch)
+    before = []
+
+    gaps = elo_ratings(load_games(tmp_path), before)
+
+    assert before[0] == (1500, 1500)  # nothing from the first game's own result
+    home, away = before[1]
+    assert home > 1500 > away
+    assert gaps[1] == pytest.approx(home - away + ELO_HFA)
+
+
+def test_quarterback_ratings_are_given_for_each_side_as_well_as_the_gap(tmp_path):
+    write_data(tmp_path, SCHEDULE[:6])
+
+    ratings = qb_ratings(load_games(tmp_path), tmp_path)
+
+    gap = ratings.home_qb_rating - ratings.away_qb_rating
+    pd.testing.assert_series_equal(ratings.diff_qb_rating, gap, check_names=False)
+    assert ratings.home_qb_rating[0] == ratings.away_qb_rating[0]  # no history yet
