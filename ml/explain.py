@@ -126,6 +126,21 @@ def facts(pick):
     }
 
 
+def saved_pick(pick):
+    """The parts of a saved row an explanation is about, exactly as they are in the file.
+
+    Saved with each explanation, so the API can tell whether the pick has changed since,
+    even after the wording in facts() does.
+    """
+    return {
+        "pick": pick.pick,
+        "home_win_probability": float(pick.home_win_probability),
+        "qb_uncertain": bool(pick.qb_uncertain),
+        "factors": pick.factors,
+        "stats": pick.stats,
+    }
+
+
 def ask_claude(client, sent):
     """One paid request. Returns the text (None if it didn't finish) and the response."""
     response = client.beta.messages.create(
@@ -186,7 +201,11 @@ def main(picks_dir=ROOT / "picks", client=None, now=None):
         if has_started(pick, now) or not saved_numbers:
             continue
         sent = facts(pick)
-        if explanations.get(pick.game_id, {}).get("facts") == sent:
+        entry = explanations.get(pick.game_id, {})
+        if entry.get("facts") == sent:
+            if entry.get("saved_pick") != saved_pick(pick):  # changed too little to reword
+                entry["saved_pick"] = saved_pick(pick)
+                save(explanations, path)
             reused += 1
             continue
         if explanations.pop(pick.game_id, None):  # it describes an older version of the pick
@@ -214,6 +233,7 @@ def main(picks_dir=ROOT / "picks", client=None, now=None):
             continue
         explanations[pick.game_id] = {
             "facts": sent,
+            "saved_pick": saved_pick(pick),
             "text": text,
             "model": response.model,
             "written_at": datetime.now(UTC).isoformat(timespec="seconds"),

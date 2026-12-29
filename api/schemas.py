@@ -40,6 +40,9 @@ class GameDetail(Game):
     )
     qb_uncertain: bool = Field(description="A starting quarterback had to be guessed")
     made_at: datetime = Field(description="When the pick was made")
+    explanation: str | None = Field(
+        description="The pick in plain English, written by Claude. Empty if none is saved"
+    )
 
 
 class Totals(BaseModel):

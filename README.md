@@ -13,7 +13,7 @@ A web app that will predict NFL game winners, show where the model disagrees wit
 - [x] Predict upcoming games with a win probability
 - [x] Compare picks with the Vegas spread
 - [x] Serve predictions through an API
-- [ ] Explain each pick with the Claude API
+- [x] Explain each pick with the Claude API
 - [ ] Build the website
 - [ ] Package with Docker and deploy to AWS
 
@@ -91,7 +91,7 @@ This needs a [Claude API](https://platform.claude.com) key, which is billed by u
 python -m ml.explain
 ```
 
-This explains the latest week's games that haven't kicked off and saves the text to `picks/<season>-explanations.json`. A saved explanation is reused until its numbers change, so run `ml.predict` first. The API doesn't return explanations yet.
+This explains the latest week's games that haven't kicked off and saves the text to `picks/<season>-explanations.json`. A saved explanation is reused until its numbers change, so run `ml.predict` first. The API returns it with a game's details, and leaves it empty if the pick has changed since it was written.
 
 ## Record against Vegas
 
@@ -114,7 +114,7 @@ Then open http://127.0.0.1:8000/docs to see and try each endpoint. The API only 
 | Endpoint | Returns |
 |---|---|
 | `GET /api/v1/games` | The latest week's picks; `?week=` for an earlier week |
-| `GET /api/v1/games/{game_id}` | One game in detail |
+| `GET /api/v1/games/{game_id}` | One game in detail, with its explanation |
 | `GET /api/v1/record` | The season's record against Vegas |
 | `GET /health` | Whether the service is running |
 | `GET /ready` | Whether the data files can be read |
