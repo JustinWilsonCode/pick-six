@@ -60,6 +60,16 @@ ruff format --check .
 pytest
 ```
 
+## Data
+
+Download the NFL data from [NFLverse](https://github.com/nflverse):
+
+```bash
+python -m ml.data
+```
+
+This writes to `data/`, which is not committed. The first run downloads about 500 MB. Later runs refresh only the games file and the last two seasons.
+
 ## License
 
 [MIT](LICENSE)
