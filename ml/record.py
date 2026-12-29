@@ -34,6 +34,11 @@ def score(picks, games):
     return scored
 
 
+def saved_seasons(picks_dir):
+    """The seasons with a picks file, oldest first."""
+    return sorted(int(path.stem) for path in Path(picks_dir).glob("[0-9][0-9][0-9][0-9].csv"))
+
+
 def tally(games):
     """How often each was right, counting only games both can be judged on."""
     judged = games[games.winner.notna() & games.vegas.notna()]
@@ -93,7 +98,7 @@ def report(scored, season):
 
 
 def main(data_dir="data", picks_dir="picks", download=True):
-    seasons = sorted(int(path.stem) for path in Path(picks_dir).glob("[0-9][0-9][0-9][0-9].csv"))
+    seasons = saved_seasons(picks_dir)
     if not seasons:
         print("no saved picks yet. Run python -m ml.predict first.")
         return

@@ -4,7 +4,7 @@
 
 A web app that will predict NFL game winners, show where the model disagrees with Vegas, and explain each pick in plain English.
 
-> **Status:** early development. It picks upcoming games from the command line; the API and website are not built yet.
+> **Status:** early development. It picks upcoming games from the command line; the website is not built yet.
 
 ## Roadmap
 
@@ -90,6 +90,21 @@ python -m ml.record
 This compares the saved picks with the Vegas favorite, week by week, and lists the games where they disagree. See the [2026 record](picks/2026-record.md).
 
 The comparison uses the spread saved with each pick, which can differ from the final line at kickoff. Running `ml.predict` closer to game time keeps it current.
+
+## API
+
+```bash
+uvicorn api.main:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs to see and try each endpoint. The API only reads the saved picks and scores, so run `ml.predict` or `ml.record` first to have data.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/v1/games` | The latest week's picks; `?week=` for an earlier week |
+| `GET /api/v1/games/{game_id}` | One game in detail |
+| `GET /health` | Whether the service is running |
+| `GET /ready` | Whether the data files can be read |
 
 ## Model
 
