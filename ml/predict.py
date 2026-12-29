@@ -6,6 +6,7 @@ A pick can change until its game kicks off. After that it is locked: the saved r
 never added or changed, so the file is an honest record.
 """
 
+import json
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -14,6 +15,7 @@ import joblib
 import pandas as pd
 
 from ml import data
+from ml.factors import pick_factors
 from ml.features import EXTENDED, build_dataset
 from ml.record import vegas_pick
 from ml.train import train
@@ -78,6 +80,7 @@ def make_picks(model, games, now):
             "qb_uncertain": games.qb_uncertain,
             "spread_line": games.spread_line,  # recorded for later; not a model input
             "made_at": now.isoformat(timespec="seconds"),
+            "factors": [json.dumps(factors) for factors in pick_factors(model, games)],
         }
     )
 
