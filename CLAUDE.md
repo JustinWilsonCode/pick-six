@@ -28,7 +28,7 @@ This repo should look professional and organized to someone seeing it for the fi
 
 - Put files where the layout says. Keep the root clean.
 - Use clear, consistent names.
-- Don't commit scratch files, dead code, commented-out code or generated output.
+- Don't commit scratch files, dead code, commented-out code or generated output. The exception is `picks/<season>-record.md`, committed so visitors can see the record.
 - Keep the README accurate as features change. Don't describe things that don't exist yet.
 - Write commit messages and PR descriptions for an outside reader.
 

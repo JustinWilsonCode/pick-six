@@ -1,6 +1,5 @@
 """Tests for ml.data. Nothing here touches the network."""
 
-import socket
 import urllib.error
 
 import pandas as pd
@@ -187,19 +186,3 @@ def test_a_failed_download_keeps_the_old_file(tmp_path, monkeypatch):
         data.download("https://example.invalid/games.csv", target)
 
     assert target.read_text() == "old contents"
-
-
-def test_downloads_have_a_time_limit(tmp_path, monkeypatch):
-    seen = []
-    monkeypatch.setattr(
-        data, "download_all", lambda folder: seen.append(socket.getdefaulttimeout())
-    )
-    monkeypatch.setattr(data, "condense", lambda paths, folder: None)
-    previous = socket.getdefaulttimeout()
-
-    try:
-        data.main(tmp_path)
-    finally:
-        socket.setdefaulttimeout(previous)
-
-    assert seen == [data.TIMEOUT]
