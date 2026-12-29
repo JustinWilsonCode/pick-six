@@ -215,6 +215,17 @@ def test_saved_factors_are_json_that_matches_the_saved_probability(folders):
         assert 1 / (1 + np.exp(-total)) == pytest.approx(pick.home_win_probability, abs=0.002)
 
 
+def test_each_pick_is_saved_with_both_teams_numbers_before_the_game(folders):
+    run(folders, eastern(10, 9))
+
+    picks = pd.read_csv(folders["picks_dir"] / "2025.csv").set_index("game_id")
+    records = {
+        game_id: (sides["home"]["record"], sides["away"]["record"])
+        for game_id, sides in picks.stats.map(json.loads).items()
+    }
+    assert records == {"g8": ("0-1", "0-1"), "g9": ("1-0", "1-0")}  # week 1 only
+
+
 def test_a_started_game_from_a_file_without_factors_is_not_filled_in(folders):
     path = folders["picks_dir"] / "2025.csv"
     run(folders, eastern(10, 9))

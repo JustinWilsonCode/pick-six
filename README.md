@@ -12,7 +12,7 @@ A web app that will predict NFL game winners, show where the model disagrees wit
 - [x] Move the prediction model into this repo
 - [x] Predict upcoming games with a win probability
 - [x] Compare picks with the Vegas spread
-- [ ] Serve predictions through an API
+- [x] Serve predictions through an API
 - [ ] Explain each pick with the Claude API
 - [ ] Build the website
 - [ ] Package with Docker and deploy to AWS
@@ -25,7 +25,7 @@ Python, pandas, scikit-learn, FastAPI, Next.js, Docker and AWS.
 
 | Folder | Contents |
 |---|---|
-| `ml/` | Data download, features, training and prediction |
+| `ml/` | Data download, features, training, prediction and explanations |
 | `api/` | FastAPI app |
 | `web/` | Next.js app |
 | `picks/` | Saved weekly picks |
@@ -80,6 +80,18 @@ python -m ml.predict
 This downloads new data, picks the winner of each game in the next week with a win probability, and saves the picks to `picks/`. A pick can change until its game kicks off, then it is locked. Each season's model is trained once, on all earlier seasons.
 
 If a starting quarterback isn't listed, the team's last starter is used and the pick says so.
+
+## Explanations
+
+Claude puts each pick into a few sentences. It is given only what the model used and each team's numbers, and it never makes the pick.
+
+This needs a [Claude API](https://platform.claude.com) key, which is billed by use. Copy `.env.example` to `.env`, add the key, then run:
+
+```bash
+python -m ml.explain
+```
+
+This explains the latest week's games that haven't kicked off and saves the text to `picks/<season>-explanations.json`. A saved explanation is reused until its numbers change, so run `ml.predict` first. The API doesn't return explanations yet.
 
 ## Record against Vegas
 

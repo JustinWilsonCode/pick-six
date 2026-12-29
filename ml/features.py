@@ -153,7 +153,7 @@ def team_features(games, data_dir):
 
 
 def qb_ratings(games, data_dir):
-    """Pre-game rating gap between the starting quarterbacks.
+    """Pre-game ratings of the starting quarterbacks, and the gap between them.
 
     A rating is recency-weighted EPA per dropback, pulled toward a below-average
     value when the player has little history.
@@ -166,23 +166,29 @@ def qb_ratings(games, data_dir):
         for qb in (game.home_qb_id, game.away_qb_id):
             epa = total_epa.get(qb, 0.0) + QB_PRIOR * QB_PRIOR_PLAYS
             ratings.append(epa / (total_plays.get(qb, 0.0) + QB_PRIOR_PLAYS))
-        gaps.append((game.game_id, ratings[0] - ratings[1]))
+        gaps.append((game.game_id, ratings[0] - ratings[1], *ratings))
         # update only AFTER the pre-game rating has been recorded
         if game.game_id in stats_by_game:
             for row in stats_by_game[game.game_id].itertuples():
                 total_epa[row.qb_id] = total_epa.get(row.qb_id, 0.0) * QB_DECAY + row.qb_epa_sum
                 total_plays[row.qb_id] = total_plays.get(row.qb_id, 0.0) * QB_DECAY + row.dropbacks
-    return pd.DataFrame(gaps, columns=["game_id", "diff_qb_rating"])
+    columns = ["game_id", "diff_qb_rating", "home_qb_rating", "away_qb_rating"]
+    return pd.DataFrame(gaps, columns=columns)
 
 
-def elo_ratings(games):
-    """Pre-game Elo rating gap (including home advantage) for each game, in order."""
+def elo_ratings(games, before=None):
+    """Pre-game Elo rating gap (including home advantage) for each game, in order.
+
+    Pass a list as `before` to also collect each game's (home, away) pre-game ratings.
+    """
     elo, season, gaps = {}, None, []
     for game in games.itertuples():
         if game.season != season:  # regress toward the mean each season
             elo = {team: 1500 + (value - 1500) * (1 - ELO_REVERT) for team, value in elo.items()}
             season = game.season
         home, away = elo.get(game.home_team, 1500), elo.get(game.away_team, 1500)
+        if before is not None:
+            before.append((home, away))
         gap = home - away + (0 if game.location == "Neutral" else ELO_HFA)
         gaps.append(gap)
         if pd.isna(game.home_score):  # unplayed: nothing to learn from yet
@@ -202,7 +208,9 @@ def build_dataset(data_dir="data", upcoming=None):
     week at a time, so no team has two unplayed games.
     """
     games = fill_expected_qbs(load_games(data_dir, upcoming))
-    games["elo_diff"] = elo_ratings(games)
+    ratings = []
+    games["elo_diff"] = elo_ratings(games, ratings)
+    games[["home_elo", "away_elo"]] = ratings
     team_games = team_features(games, data_dir)
     stats = ["win_pct_roll", "pf_roll", "pa_roll", "win_pct_season", "qb_change"] + EPA_STATS
     dataset = games
