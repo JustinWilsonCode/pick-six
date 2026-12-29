@@ -1,5 +1,10 @@
 """Tests for the API, on made-up picks and scores in a temporary folder. No network."""
 
+import json
+from datetime import datetime
+from types import SimpleNamespace
+
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 from test_record import AWAY_WON, HOME_WON, TIE, game, save
@@ -7,7 +12,7 @@ from test_record import GAMES as RECORD_GAMES
 
 from api.main import app, get_store
 from api.store import Store
-from ml import record
+from ml import explain, record
 
 KICKOFF = "2025-09-07T13:00:00-04:00"
 MADE_AT = "2025-09-02T09:00:00-04:00"
@@ -437,3 +442,153 @@ def test_openapi_lists_the_endpoints(client):
         "/api/v1/record",
     }
     assert all(set(operations) == {"get"} for operations in paths.values())
+
+
+EXPLAINED_ID = "2025_01_DAL_KC"
+EXPLAINED_URL = f"/api/v1/games/{EXPLAINED_ID}"
+
+
+def explained(**changes):
+    """A made-up pick with what an explanation is written from. Team codes must be real."""
+    row = saved(EXPLAINED_ID, 1, "H", 0.7, 3) | {"home_team": "KC", "away_team": "DAL"}
+    row |= {
+        "pick": "KC",
+        "factors": json.dumps([{"factor": "rest", "favors": "KC", "push": 0.3}]),
+        "stats": json.dumps({"home": {"record": "1-0"}, "away": {"record": "0-1"}}),
+    }
+    return row | changes
+
+
+def entry_for(row, text="KC is favored."):
+    """The parts of a saved explanation that the API reads."""
+    return {"saved_pick": explain.saved_pick(SimpleNamespace(**row)), "text": text}
+
+
+def write_explanations(folder, content, season=2025):
+    path = folder / "picks" / f"{season}-explanations.json"
+    path.write_text(json.dumps(content), encoding="utf-8")
+
+
+def test_a_saved_explanation_is_returned_with_its_game(client, tmp_path):
+    write(tmp_path, [explained()])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+
+    assert detail(client, EXPLAINED_ID)["explanation"] == "KC is favored."
+
+
+def test_the_list_leaves_out_the_explanation(client, tmp_path):
+    write(tmp_path, [explained()])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+
+    assert "explanation" not in client.get("/api/v1/games").json()["games"][0]
+
+
+def test_there_is_no_explanation_without_a_file(client, tmp_path):
+    write(tmp_path, [explained()])
+
+    assert detail(client, EXPLAINED_ID)["explanation"] is None
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        {},
+        {"another game": entry_for(explained())},
+        {EXPLAINED_ID: "not an entry"},
+        {EXPLAINED_ID: {"text": "no saved pick"}},
+        {EXPLAINED_ID: {"saved_pick": entry_for(explained())["saved_pick"]}},  # no text
+        {EXPLAINED_ID: entry_for(explained(), text=None)},
+        {EXPLAINED_ID: entry_for(explained(), text=5)},
+        ["not a table of games"],
+    ],
+)
+def test_there_is_no_explanation_without_a_usable_entry(client, tmp_path, content):
+    write(tmp_path, [explained()])
+    write_explanations(tmp_path, content)
+
+    assert detail(client, EXPLAINED_ID)["explanation"] is None
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"home_win_probability": 0.8},
+        {"home_win_probability": 0.7001},  # would read the same, but the pick was redone
+        {"pick": "DAL", "home_win_probability": 0.3},
+        {"qb_uncertain": True},
+        {"stats": json.dumps({"home": {"record": "2-0"}, "away": {"record": "0-2"}})},
+    ],
+)
+def test_an_explanation_of_an_older_pick_is_not_shown(client, tmp_path, change):
+    write(tmp_path, [explained(**change)])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+
+    assert detail(client, EXPLAINED_ID)["explanation"] is None
+
+
+@pytest.mark.parametrize("column", ["factors", "stats"])
+@pytest.mark.parametrize("value", [None, "not json", "5"])
+def test_a_pick_with_damaged_numbers_is_unexplained(client, tmp_path, column, value):
+    write(tmp_path, [explained(**{column: value})])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+
+    assert detail(client, EXPLAINED_ID)["explanation"] is None
+
+
+@pytest.mark.parametrize("column", ["factors", "stats"])
+def test_a_picks_file_from_before_the_numbers_is_served_unexplained(client, tmp_path, column):
+    write(tmp_path, [explained()])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+    path = tmp_path / "picks" / "2025.csv"
+    pd.read_csv(path).drop(columns=column).to_csv(path, index=False)
+
+    assert detail(client, EXPLAINED_ID)["explanation"] is None
+
+
+@pytest.mark.parametrize("damage", [b"{half a fi", b"\xff\xfe\x00\x81", None])
+def test_a_damaged_explanations_file_does_not_take_the_api_down(client, tmp_path, damage):
+    write(tmp_path, [explained()])
+    path = tmp_path / "picks" / "2025-explanations.json"
+    if damage is None:
+        path.mkdir()  # can't be opened as a file
+    else:
+        path.write_bytes(damage)
+
+    assert detail(client, EXPLAINED_ID)["explanation"] is None
+    for url in ["/ready", "/api/v1/games", "/api/v1/record"]:
+        assert client.get(url).status_code == 200, url
+
+
+def test_an_explanation_still_shows_after_the_wording_rules_change(client, tmp_path, monkeypatch):
+    write(tmp_path, [explained()])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+    monkeypatch.setattr(explain, "STRENGTHS", [(0.0, "huge")])
+    monkeypatch.setattr(explain, "WORDING", {"rest": "days off"})
+
+    assert detail(client, EXPLAINED_ID)["explanation"] == "KC is favored."
+
+
+def test_a_finished_game_keeps_its_explanation(client, tmp_path):
+    write(tmp_path, [explained(home_score=20, away_score=10)])
+    write_explanations(tmp_path, {EXPLAINED_ID: entry_for(explained())})
+
+    result = detail(client, EXPLAINED_ID)
+
+    assert (result["status"], result["explanation"]) == ("final", "KC is favored.")
+
+
+def test_an_explanation_written_by_ml_explain_is_shown(client, tmp_path):
+    """The two sides agree on what is saved, using a fake Claude client."""
+    write(tmp_path, [explained()])
+    response = SimpleNamespace(
+        content=[SimpleNamespace(type="text", text="From the fake.")],
+        stop_reason="end_turn",
+        model="fake-model",
+        usage=SimpleNamespace(input_tokens=1, output_tokens=1),
+    )
+    fake = SimpleNamespace()
+    fake.beta = SimpleNamespace(messages=SimpleNamespace(create=lambda **request: response))
+
+    explain.main(picks_dir=tmp_path / "picks", client=fake, now=datetime.fromisoformat(MADE_AT))
+
+    assert detail(client, EXPLAINED_ID)["explanation"] == "From the fake."

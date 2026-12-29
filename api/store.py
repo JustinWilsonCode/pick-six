@@ -1,10 +1,13 @@
 """Reads the saved picks and scores. Nothing here writes, downloads or predicts."""
 
+import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 
 from api.schemas import GameDetail
+from ml.explain import saved_pick
 from ml.record import saved_seasons, score
 
 ROOT = Path(__file__).resolve().parents[1]  # the repository folder
@@ -50,11 +53,38 @@ class Store:
             if picks.empty or not PICK_COLUMNS <= set(picks.columns):
                 raise ValueError("the picks file is empty or missing columns")
             rows = score(picks, scores).sort_values(["kickoff", "game_id"])
+            explanations = self.explanations(season)
             # checking every value here means a damaged file is "not ready", not a crash
-            games = [GameDetail.model_validate(to_record(row)) for row in rows.to_dict("records")]
+            games = [
+                GameDetail.model_validate(
+                    to_record(row) | {"explanation": current_text(explanations, row)}
+                )
+                for row in rows.to_dict("records")
+            ]
             return rows, games
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise NotReady(f"the {season} picks or games file can't be read") from error
+
+    def explanations(self, season):
+        """The season's saved explanations. They are extra, so a problem only hides them."""
+        try:
+            path = self.picks_dir / f"{season}-explanations.json"
+            saved = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return saved if isinstance(saved, dict) else {}
+
+
+def current_text(explanations, row):
+    """A game's explanation, only if the saved pick is still the one it was written about."""
+    try:
+        entry = explanations[row["game_id"]]
+        if entry["saved_pick"] == saved_pick(SimpleNamespace(**row)):
+            text = entry["text"]
+            return text if isinstance(text, str) else None
+    except (AttributeError, KeyError, TypeError, ValueError):
+        pass  # none saved, or the entry or the pick lacks what is needed
+    return None
 
 
 def to_record(row):

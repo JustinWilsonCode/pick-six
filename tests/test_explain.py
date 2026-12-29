@@ -259,6 +259,51 @@ def test_a_saved_explanation_is_reused(tmp_path, capsys):
     assert "wrote 0, reused 1, failed 0" in capsys.readouterr().out
 
 
+def test_the_saved_pick_is_kept_exactly_as_in_the_picks_file(tmp_path):
+    save_picks(tmp_path, row())
+
+    run(tmp_path, answer())
+
+    assert saved(tmp_path)["g1"]["saved_pick"] == {
+        "pick": "KC",
+        "home_win_probability": 0.7,
+        "qb_uncertain": False,
+        "factors": row()["factors"],
+        "stats": row()["stats"],
+    }
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"home_win_probability": 0.7001},
+        {"factors": json.dumps([factor("team rating", push=0.31)])},
+    ],
+)
+def test_reuse_refreshes_the_saved_pick_without_asking_claude(tmp_path, monkeypatch, change):
+    save_picks(tmp_path, row())
+    run(tmp_path, answer("First."))
+    before = saved(tmp_path)["g1"]
+    save_picks(tmp_path, row(**change))  # too small a change to alter the facts
+    monkeypatch.setattr(explain, "new_client", lambda: pytest.fail("made a client"))
+
+    explain.main(picks_dir=tmp_path, now=NOW)
+
+    after = saved(tmp_path)["g1"]
+    assert after == before | {"saved_pick": before["saved_pick"] | change}
+
+
+def test_reuse_adds_the_saved_pick_to_an_entry_without_one(tmp_path):
+    save_picks(tmp_path, row())
+    old = {"g1": {"facts": facts(), "text": "First."}}
+    (tmp_path / "2025-explanations.json").write_text(json.dumps(old), encoding="utf-8")
+
+    client = run(tmp_path)
+
+    assert client.requests == []
+    assert saved(tmp_path)["g1"]["saved_pick"]["factors"] == row()["factors"]
+
+
 def test_an_explanation_is_rewritten_when_the_facts_change(tmp_path):
     save_picks(tmp_path, row())
     run(tmp_path, answer("First."))

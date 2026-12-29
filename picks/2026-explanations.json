@@ -52,7 +52,14 @@
     },
     "text": "The model gives the Cincinnati Bengals a 71% chance to beat the Baltimore Ravens, starting with a big gap in team strength: an Elo rating of 1567 against 1451. Playing at home adds another 48 Elo points to Cincinnati's edge, and Joe Burrow ranks 5th of 32 quarterbacks in the model while Jacoby Brissett sits 20th. Recent scoring is tighter, though, with Baltimore averaging 24.8 points over its last five games to Cincinnati's 24.0.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:46+00:00"
+    "written_at": "2026-12-29T22:23:46+00:00",
+    "saved_pick": {
+      "pick": "CIN",
+      "home_win_probability": 0.707,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"CIN\", \"push\": 0.331}, {\"factor\": \"home field\", \"favors\": \"CIN\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"CIN\", \"push\": 0.28}, {\"factor\": \"play efficiency\", \"favors\": \"BAL\", \"push\": 0.08}, {\"factor\": \"win record\", \"favors\": \"CIN\", \"push\": 0.038}, {\"factor\": \"rest\", \"favors\": \"CIN\", \"push\": 0.024}, {\"factor\": \"recent scoring\", \"favors\": \"BAL\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"10-5\", \"elo_rating\": 1567, \"elo_rank\": \"11th of 32\", \"points_per_game_last_5\": 24.0, \"points_allowed_per_game_last_5\": 24.8, \"quarterback\": \"Joe Burrow\", \"quarterback_rank\": \"5th of 32\"}, \"away\": {\"record\": \"5-9-1\", \"elo_rating\": 1451, \"elo_rank\": \"20th of 32\", \"points_per_game_last_5\": 24.8, \"points_allowed_per_game_last_5\": 25.4, \"quarterback\": \"Jacoby Brissett\", \"quarterback_rank\": \"20th of 32\"}}"
+    }
   },
   "2026_17_KC_LAC": {
     "facts": {
@@ -107,7 +114,14 @@
     },
     "text": "The model gives the Kansas City Chiefs a 69% chance to win, mostly because their 1608 Elo strength rating towers over the Los Angeles Chargers' 1386. Home field is a real counterpunch for Los Angeles, but its 48-point Elo boost covers only a slice of that gap. Patrick Mahomes, 6th of 32 in the model's quarterback rankings to Justin Herbert's 18th, adds to the edge, even though Kansas City has averaged just 17.4 points over its last five games.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:51+00:00"
+    "written_at": "2026-12-29T22:23:51+00:00",
+    "saved_pick": {
+      "pick": "KC",
+      "home_win_probability": 0.311,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"KC\", \"push\": 0.632}, {\"factor\": \"home field\", \"favors\": \"LAC\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"KC\", \"push\": 0.211}, {\"factor\": \"quarterback\", \"favors\": \"KC\", \"push\": 0.202}, {\"factor\": \"recent scoring\", \"favors\": \"KC\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"KC\", \"push\": 0.016}, {\"factor\": \"rest\", \"favors\": \"KC\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"3-12\", \"elo_rating\": 1386, \"elo_rank\": \"25th of 32\", \"points_per_game_last_5\": 21.2, \"points_allowed_per_game_last_5\": 24.8, \"quarterback\": \"Justin Herbert\", \"quarterback_rank\": \"18th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1608, \"elo_rank\": \"8th of 32\", \"points_per_game_last_5\": 17.4, \"points_allowed_per_game_last_5\": 17.0, \"quarterback\": \"Patrick Mahomes\", \"quarterback_rank\": \"6th of 32\"}}"
+    }
   },
   "2026_17_BUF_MIA": {
     "facts": {
@@ -177,7 +191,14 @@
     },
     "text": "The model gives the Buffalo Bills a 90% chance to win in Miami, mostly because they own the league's top Elo team rating at 1742, while the Dolphins sit 31st of 32 at 1289. Quarterback is another big edge, with Josh Allen ranked 2nd of 32 in the model's own ratings and Kyle McCord 31st. Home field does help Miami, but its 48 Elo points barely dent that gap, and the Dolphins have averaged just 14.4 points over their last five games.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:53+00:00"
+    "written_at": "2026-12-29T22:23:53+00:00",
+    "saved_pick": {
+      "pick": "BUF",
+      "home_win_probability": 0.101,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"BUF\", \"push\": 1.292}, {\"factor\": \"quarterback\", \"favors\": \"BUF\", \"push\": 0.628}, {\"factor\": \"home field\", \"favors\": \"MIA\", \"push\": 0.291}, {\"factor\": \"recent scoring\", \"favors\": \"BUF\", \"push\": 0.224}, {\"factor\": \"play efficiency\", \"favors\": \"BUF\", \"push\": 0.202}, {\"factor\": \"win record\", \"favors\": \"BUF\", \"push\": 0.078}, {\"factor\": \"rest\", \"favors\": \"BUF\", \"push\": 0.05}]",
+      "stats": "{\"home\": {\"record\": \"1-14\", \"elo_rating\": 1289, \"elo_rank\": \"31st of 32\", \"points_per_game_last_5\": 14.4, \"points_allowed_per_game_last_5\": 28.6, \"quarterback\": \"Kyle McCord\", \"quarterback_rank\": \"31st of 32\"}, \"away\": {\"record\": \"13-2\", \"elo_rating\": 1742, \"elo_rank\": \"1st of 32\", \"points_per_game_last_5\": 27.0, \"points_allowed_per_game_last_5\": 24.2, \"quarterback\": \"Josh Allen\", \"quarterback_rank\": \"2nd of 32\"}}"
+    }
   },
   "2026_17_IND_CLE": {
     "facts": {
@@ -227,7 +248,14 @@
     },
     "text": "The model gives the Cleveland Browns a 64% chance to beat the visiting Indianapolis Colts, and the biggest reason is home field, worth 48 Elo points on top of their team strength rating. Cleveland was already ahead there, 1450 to 1367, though that still ranks just 21st of 32. Recent scoring adds a slight nudge: the Browns have allowed only 16.6 points per game over their last five, while the Colts have given up 24.2.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:54+00:00"
+    "written_at": "2026-12-29T22:23:54+00:00",
+    "saved_pick": {
+      "pick": "CLE",
+      "home_win_probability": 0.636,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"CLE\", \"push\": 0.291}, {\"factor\": \"team rating\", \"favors\": \"CLE\", \"push\": 0.236}, {\"factor\": \"recent scoring\", \"favors\": \"CLE\", \"push\": 0.095}, {\"factor\": \"quarterback\", \"favors\": \"IND\", \"push\": 0.034}, {\"factor\": \"play efficiency\", \"favors\": \"IND\", \"push\": 0.029}, {\"factor\": \"rest\", \"favors\": \"IND\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"CLE\", \"push\": 0.023}]",
+      "stats": "{\"home\": {\"record\": \"8-7\", \"elo_rating\": 1450, \"elo_rank\": \"21st of 32\", \"points_per_game_last_5\": 20.0, \"points_allowed_per_game_last_5\": 16.6, \"quarterback\": \"Shedeur Sanders\", \"quarterback_rank\": \"28th of 32\"}, \"away\": {\"record\": \"4-11\", \"elo_rating\": 1367, \"elo_rank\": \"27th of 32\", \"points_per_game_last_5\": 19.4, \"points_allowed_per_game_last_5\": 24.2, \"quarterback\": \"Anthony Richardson\", \"quarterback_rank\": \"25th of 32\"}}"
+    }
   },
   "2026_17_LA_TB": {
     "facts": {
@@ -287,7 +315,14 @@
     },
     "text": "The model gives the Los Angeles Rams a 58% chance to win in Tampa Bay, mostly because they're the stronger team overall, with an Elo rating of 1593 to the Buccaneers' 1455. Home field pushes back hard, adding 48 Elo points for Tampa Bay, but that doesn't close the gap. Matthew Stafford, ranked 8th to Baker Mayfield's 15th, gives the Rams another edge, though they've averaged just 18.2 points over their last five games to Tampa Bay's 23.8.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:56+00:00"
+    "written_at": "2026-12-29T22:23:56+00:00",
+    "saved_pick": {
+      "pick": "LA",
+      "home_win_probability": 0.417,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"LA\", \"push\": 0.393}, {\"factor\": \"home field\", \"favors\": \"TB\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"LA\", \"push\": 0.119}, {\"factor\": \"quarterback\", \"favors\": \"LA\", \"push\": 0.107}, {\"factor\": \"rest\", \"favors\": \"LA\", \"push\": 0.05}, {\"factor\": \"recent scoring\", \"favors\": \"TB\", \"push\": 0.034}, {\"factor\": \"win record\", \"favors\": \"TB\", \"push\": 0.008}]",
+      "stats": "{\"home\": {\"record\": \"6-9\", \"elo_rating\": 1455, \"elo_rank\": \"19th of 32\", \"points_per_game_last_5\": 23.8, \"points_allowed_per_game_last_5\": 24.6, \"quarterback\": \"Baker Mayfield\", \"quarterback_rank\": \"15th of 32\"}, \"away\": {\"record\": \"8-7\", \"elo_rating\": 1593, \"elo_rank\": \"9th of 32\", \"points_per_game_last_5\": 18.2, \"points_allowed_per_game_last_5\": 20.0, \"quarterback\": \"Matthew Stafford\", \"quarterback_rank\": \"8th of 32\"}}"
+    }
   },
   "2026_17_MIN_NYJ": {
     "facts": {
@@ -347,7 +382,14 @@
     },
     "text": "The model gives the Minnesota Vikings a 56% chance to win, mostly because they're the stronger team overall, with a 1577 Elo rating (10th of 32) against the Jets' 1440 (22nd). New York pushes back hard, getting 48 Elo points for playing at home and scoring 28.2 points per game over its last five to Minnesota's 20.4. Kirk Cousins adds a slight Vikings edge, ranking 13th in the model's quarterback ratings to Geno Smith's 19th.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:58+00:00"
+    "written_at": "2026-12-29T22:23:58+00:00",
+    "saved_pick": {
+      "pick": "MIN",
+      "home_win_probability": 0.444,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"MIN\", \"push\": 0.393}, {\"factor\": \"home field\", \"favors\": \"NYJ\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"MIN\", \"push\": 0.163}, {\"factor\": \"recent scoring\", \"favors\": \"NYJ\", \"push\": 0.137}, {\"factor\": \"quarterback\", \"favors\": \"MIN\", \"push\": 0.073}, {\"factor\": \"rest\", \"favors\": \"MIN\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"NYJ\", \"push\": 0.004}]",
+      "stats": "{\"home\": {\"record\": \"6-9\", \"elo_rating\": 1440, \"elo_rank\": \"22nd of 32\", \"points_per_game_last_5\": 28.2, \"points_allowed_per_game_last_5\": 14.8, \"quarterback\": \"Geno Smith\", \"quarterback_rank\": \"19th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1577, \"elo_rank\": \"10th of 32\", \"points_per_game_last_5\": 20.4, \"points_allowed_per_game_last_5\": 16.8, \"quarterback\": \"Kirk Cousins\", \"quarterback_rank\": \"13th of 32\"}}"
+    }
   },
   "2026_17_NO_ATL": {
     "facts": {
@@ -402,7 +444,14 @@
     },
     "text": "The model gives the Atlanta Falcons a 52% chance, close to a toss-up, and the biggest reason is home field, worth 48 Elo points. That just barely wipes out New Orleans' edge in team rating, 1397 to Atlanta's 1350. The Saints also have the livelier offense, scoring 27.4 points per game over their last five to the Falcons' 14.0, which keeps this pick razor-thin.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:00+00:00"
+    "written_at": "2026-12-29T22:24:00+00:00",
+    "saved_pick": {
+      "pick": "ATL",
+      "home_win_probability": 0.515,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"ATL\", \"push\": 0.291}, {\"factor\": \"recent scoring\", \"favors\": \"NO\", \"push\": 0.149}, {\"factor\": \"team rating\", \"favors\": \"NO\", \"push\": 0.135}, {\"factor\": \"play efficiency\", \"favors\": \"ATL\", \"push\": 0.072}, {\"factor\": \"win record\", \"favors\": \"NO\", \"push\": 0.014}, {\"factor\": \"quarterback\", \"favors\": \"NO\", \"push\": 0.007}, {\"factor\": \"rest\", \"favors\": \"NO\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"4-11\", \"elo_rating\": 1350, \"elo_rank\": \"29th of 32\", \"points_per_game_last_5\": 14.0, \"points_allowed_per_game_last_5\": 24.4, \"quarterback\": \"Daniel Jones\", \"quarterback_rank\": \"27th of 32\"}, \"away\": {\"record\": \"5-10\", \"elo_rating\": 1397, \"elo_rank\": \"24th of 32\", \"points_per_game_last_5\": 27.4, \"points_allowed_per_game_last_5\": 28.0, \"quarterback\": \"Spencer Rattler\", \"quarterback_rank\": \"26th of 32\"}}"
+    }
   },
   "2026_17_NYG_DAL": {
     "facts": {
@@ -462,7 +511,14 @@
     },
     "text": "The model gives the Dallas Cowboys a 64% chance to beat the New York Giants, leaning on a home field worth 48 Elo points and a clear quarterback edge: Dak Prescott ranks 7th of 32, J.J. McCarthy 21st. The Giants are actually the higher-rated team, 1477 to 1423 in Elo, and own the better record at 8-6-1 against 5-10. Dallas has scored 29.2 points per game over its last five to New York's 19.6, but has also allowed 33.0.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:02+00:00"
+    "written_at": "2026-12-29T22:24:02+00:00",
+    "saved_pick": {
+      "pick": "DAL",
+      "home_win_probability": 0.642,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"DAL\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"DAL\", \"push\": 0.283}, {\"factor\": \"team rating\", \"favors\": \"NYG\", \"push\": 0.154}, {\"factor\": \"play efficiency\", \"favors\": \"DAL\", \"push\": 0.091}, {\"factor\": \"recent scoring\", \"favors\": \"DAL\", \"push\": 0.068}, {\"factor\": \"rest\", \"favors\": \"DAL\", \"push\": 0.024}, {\"factor\": \"win record\", \"favors\": \"NYG\", \"push\": 0.019}]",
+      "stats": "{\"home\": {\"record\": \"5-10\", \"elo_rating\": 1423, \"elo_rank\": \"23rd of 32\", \"points_per_game_last_5\": 29.2, \"points_allowed_per_game_last_5\": 33.0, \"quarterback\": \"Dak Prescott\", \"quarterback_rank\": \"7th of 32\"}, \"away\": {\"record\": \"8-6-1\", \"elo_rating\": 1477, \"elo_rank\": \"18th of 32\", \"points_per_game_last_5\": 19.6, \"points_allowed_per_game_last_5\": 26.2, \"quarterback\": \"J.J. McCarthy\", \"quarterback_rank\": \"21st of 32\"}}"
+    }
   },
   "2026_17_PIT_TEN": {
     "facts": {
@@ -512,7 +568,14 @@
     },
     "text": "The model gives Pittsburgh a 53% chance in Tennessee, close to a toss-up, and the Steelers' edge comes from overall strength: their 1526 Elo rating towers over the 3-12 Titans' 1299, which ranks 30th of 32. Tennessee claws much of that back with 48 Elo points for playing at home and the better-rated quarterback, with Cam Ward 23rd and Will Howard dead last at 32nd. Pittsburgh has averaged just 13.6 points over its last five games, but allowed only 14.2.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:04+00:00"
+    "written_at": "2026-12-29T22:24:04+00:00",
+    "saved_pick": {
+      "pick": "PIT",
+      "home_win_probability": 0.469,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"PIT\", \"push\": 0.647}, {\"factor\": \"home field\", \"favors\": \"TEN\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"TEN\", \"push\": 0.26}, {\"factor\": \"play efficiency\", \"favors\": \"PIT\", \"push\": 0.015}, {\"factor\": \"win record\", \"favors\": \"PIT\", \"push\": 0.011}, {\"factor\": \"recent scoring\", \"favors\": \"PIT\", \"push\": 0.003}, {\"factor\": \"rest\", \"favors\": \"PIT\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"3-12\", \"elo_rating\": 1299, \"elo_rank\": \"30th of 32\", \"points_per_game_last_5\": 20.2, \"points_allowed_per_game_last_5\": 23.6, \"quarterback\": \"Cam Ward\", \"quarterback_rank\": \"23rd of 32\"}, \"away\": {\"record\": \"8-6-1\", \"elo_rating\": 1526, \"elo_rank\": \"15th of 32\", \"points_per_game_last_5\": 13.6, \"points_allowed_per_game_last_5\": 14.2, \"quarterback\": \"Will Howard\", \"quarterback_rank\": \"32nd of 32\"}}"
+    }
   },
   "2026_17_SEA_CAR": {
     "facts": {
@@ -567,7 +630,14 @@
     },
     "text": "The model gives the Seattle Seahawks a 59% chance to win, mostly because they're the stronger team overall: their 1687 Elo rating ranks 3rd of 32, while Carolina's 1545 sits 12th. Home field is a real counterpunch for the Panthers, worth 48 Elo points, but that covers only part of the gap. Seattle has allowed just 14.0 points per game over its last five, though Carolina has been the hotter offense, scoring 33.6 to Seattle's 27.2.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:05+00:00"
+    "written_at": "2026-12-29T22:24:05+00:00",
+    "saved_pick": {
+      "pick": "SEA",
+      "home_win_probability": 0.413,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"SEA\", \"push\": 0.405}, {\"factor\": \"home field\", \"favors\": \"CAR\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"SEA\", \"push\": 0.149}, {\"factor\": \"rest\", \"favors\": \"SEA\", \"push\": 0.05}, {\"factor\": \"quarterback\", \"favors\": \"SEA\", \"push\": 0.045}, {\"factor\": \"recent scoring\", \"favors\": \"CAR\", \"push\": 0.007}, {\"factor\": \"win record\", \"favors\": \"SEA\", \"push\": 0.002}]",
+      "stats": "{\"home\": {\"record\": \"9-6\", \"elo_rating\": 1545, \"elo_rank\": \"12th of 32\", \"points_per_game_last_5\": 33.6, \"points_allowed_per_game_last_5\": 22.2, \"quarterback\": \"Bryce Young\", \"quarterback_rank\": \"17th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1687, \"elo_rank\": \"3rd of 32\", \"points_per_game_last_5\": 27.2, \"points_allowed_per_game_last_5\": 14.0, \"quarterback\": \"Sam Darnold\", \"quarterback_rank\": \"14th of 32\"}}"
+    }
   },
   "2026_17_PHI_SF": {
     "facts": {
@@ -637,7 +707,14 @@
     },
     "text": "The model gives the San Francisco 49ers an 87% chance, mostly because of a huge gap in team strength: their Elo rating is 1691, 2nd of 32, while the Eagles sit 28th at 1365. Brock Purdy, the model's top-ranked quarterback, faces 24th-ranked Joe Milton III, and playing at home adds another 48 Elo points. Philadelphia has a slight rest edge, but it has allowed 29.2 points per game over its last five.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:12+00:00"
+    "written_at": "2026-12-29T22:24:12+00:00",
+    "saved_pick": {
+      "pick": "SF",
+      "home_win_probability": 0.872,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"SF\", \"push\": 0.928}, {\"factor\": \"quarterback\", \"favors\": \"SF\", \"push\": 0.44}, {\"factor\": \"home field\", \"favors\": \"SF\", \"push\": 0.291}, {\"factor\": \"recent scoring\", \"favors\": \"SF\", \"push\": 0.156}, {\"factor\": \"play efficiency\", \"favors\": \"SF\", \"push\": 0.117}, {\"factor\": \"rest\", \"favors\": \"PHI\", \"push\": 0.075}, {\"factor\": \"win record\", \"favors\": \"SF\", \"push\": 0.06}]",
+      "stats": "{\"home\": {\"record\": \"13-2\", \"elo_rating\": 1691, \"elo_rank\": \"2nd of 32\", \"points_per_game_last_5\": 24.0, \"points_allowed_per_game_last_5\": 18.6, \"quarterback\": \"Brock Purdy\", \"quarterback_rank\": \"1st of 32\"}, \"away\": {\"record\": \"4-11\", \"elo_rating\": 1365, \"elo_rank\": \"28th of 32\", \"points_per_game_last_5\": 21.4, \"points_allowed_per_game_last_5\": 29.2, \"quarterback\": \"Joe Milton III\", \"quarterback_rank\": \"24th of 32\"}}"
+    }
   },
   "2026_17_DEN_NE": {
     "facts": {
@@ -697,7 +774,14 @@
     },
     "text": "The model gives the Denver Broncos a 60% chance to win in New England, and the biggest reason is quarterback: it ranks Bo Nix 12th of 32, while the Patriots' Tommy DeVito sits 30th. Home field is a strong push the other way, worth 48 Elo points to New England. Even so, Denver's 1617 team rating still tops the Patriots' 1530 after that boost, and the Broncos bring an 11-4 record against New England's 8-7.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:13+00:00"
+    "written_at": "2026-12-29T22:24:13+00:00",
+    "saved_pick": {
+      "pick": "DEN",
+      "home_win_probability": 0.396,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"quarterback\", \"favors\": \"DEN\", \"push\": 0.309}, {\"factor\": \"home field\", \"favors\": \"NE\", \"push\": 0.291}, {\"factor\": \"team rating\", \"favors\": \"DEN\", \"push\": 0.248}, {\"factor\": \"play efficiency\", \"favors\": \"DEN\", \"push\": 0.056}, {\"factor\": \"rest\", \"favors\": \"DEN\", \"push\": 0.05}, {\"factor\": \"recent scoring\", \"favors\": \"DEN\", \"push\": 0.044}, {\"factor\": \"win record\", \"favors\": \"DEN\", \"push\": 0.006}]",
+      "stats": "{\"home\": {\"record\": \"8-7\", \"elo_rating\": 1530, \"elo_rank\": \"14th of 32\", \"points_per_game_last_5\": 18.6, \"points_allowed_per_game_last_5\": 19.6, \"quarterback\": \"Tommy DeVito\", \"quarterback_rank\": \"30th of 32\"}, \"away\": {\"record\": \"11-4\", \"elo_rating\": 1617, \"elo_rank\": \"7th of 32\", \"points_per_game_last_5\": 24.2, \"points_allowed_per_game_last_5\": 22.6, \"quarterback\": \"Bo Nix\", \"quarterback_rank\": \"12th of 32\"}}"
+    }
   },
   "2026_17_HOU_GB": {
     "facts": {
@@ -757,7 +841,14 @@
     },
     "text": "The model gives the Green Bay Packers a 63% chance to beat the Houston Texans, and the biggest reason is home field, worth 48 Elo points on top of their rating. Quarterback is the next edge, with Jordan Love ranked 3rd of 32 in the model's own ratings and C.J. Stroud 16th. Green Bay has also averaged 26.0 points over its last five games to Houston's 16.4, though the Texans have allowed fewer, 17.4 to 22.8.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:15+00:00"
+    "written_at": "2026-12-29T22:24:15+00:00",
+    "saved_pick": {
+      "pick": "GB",
+      "home_win_probability": 0.632,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"GB\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"GB\", \"push\": 0.206}, {\"factor\": \"recent scoring\", \"favors\": \"GB\", \"push\": 0.083}, {\"factor\": \"play efficiency\", \"favors\": \"HOU\", \"push\": 0.077}, {\"factor\": \"team rating\", \"favors\": \"GB\", \"push\": 0.058}, {\"factor\": \"rest\", \"favors\": \"HOU\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"GB\", \"push\": 0.006}]",
+      "stats": "{\"home\": {\"record\": \"8-7\", \"elo_rating\": 1541, \"elo_rank\": \"13th of 32\", \"points_per_game_last_5\": 26.0, \"points_allowed_per_game_last_5\": 22.8, \"quarterback\": \"Jordan Love\", \"quarterback_rank\": \"3rd of 32\"}, \"away\": {\"record\": \"6-9\", \"elo_rating\": 1521, \"elo_rank\": \"16th of 32\", \"points_per_game_last_5\": 16.4, \"points_allowed_per_game_last_5\": 17.4, \"quarterback\": \"C.J. Stroud\", \"quarterback_rank\": \"16th of 32\"}}"
+    }
   },
   "2026_17_DET_CHI": {
     "facts": {
@@ -807,7 +898,14 @@
     },
     "text": "The model gives the Chicago Bears a 56% chance to beat the Detroit Lions, mostly because playing at home adds 48 Elo points to a team strength rating that is already slightly higher, 1665 to 1655. Quarterback is the main factor favoring Detroit, with Jared Goff ranked 4th of 32 in the model's own ratings and Caleb Williams 9th. Rest gives Chicago a slight extra edge in a matchup of two 12-3 teams.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:24:40+00:00"
+    "written_at": "2026-12-29T22:24:40+00:00",
+    "saved_pick": {
+      "pick": "CHI",
+      "home_win_probability": 0.563,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"CHI\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"DET\", \"push\": 0.136}, {\"factor\": \"rest\", \"favors\": \"CHI\", \"push\": 0.073}, {\"factor\": \"team rating\", \"favors\": \"CHI\", \"push\": 0.025}, {\"factor\": \"play efficiency\", \"favors\": \"DET\", \"push\": 0.023}, {\"factor\": \"recent scoring\", \"favors\": \"CHI\", \"push\": 0.02}, {\"factor\": \"win record\", \"favors\": \"CHI\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"12-3\", \"elo_rating\": 1665, \"elo_rank\": \"4th of 32\", \"points_per_game_last_5\": 28.8, \"points_allowed_per_game_last_5\": 24.0, \"quarterback\": \"Caleb Williams\", \"quarterback_rank\": \"9th of 32\"}, \"away\": {\"record\": \"12-3\", \"elo_rating\": 1655, \"elo_rank\": \"5th of 32\", \"points_per_game_last_5\": 26.0, \"points_allowed_per_game_last_5\": 21.8, \"quarterback\": \"Jared Goff\", \"quarterback_rank\": \"4th of 32\"}}"
+    }
   },
   "2026_17_LV_ARI": {
     "facts": {
@@ -867,7 +965,14 @@
     },
     "text": "The model gives the Arizona Cardinals a 51% chance, which makes this close to a toss-up, and the strongest factor in their favor is home field, worth 48 Elo points. The play-by-play stats in the model also lean Arizona's way. The Raiders keep it tight with a better team rating, 1370 to 1285, and better recent scoring, as Arizona has allowed 35.0 points per game over its last five while Las Vegas has allowed 26.6.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:28:29+00:00"
+    "written_at": "2026-12-29T22:28:29+00:00",
+    "saved_pick": {
+      "pick": "ARI",
+      "home_win_probability": 0.513,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"ARI\", \"push\": 0.291}, {\"factor\": \"team rating\", \"favors\": \"LV\", \"push\": 0.243}, {\"factor\": \"play efficiency\", \"favors\": \"ARI\", \"push\": 0.227}, {\"factor\": \"recent scoring\", \"favors\": \"LV\", \"push\": 0.118}, {\"factor\": \"quarterback\", \"favors\": \"LV\", \"push\": 0.087}, {\"factor\": \"win record\", \"favors\": \"LV\", \"push\": 0.016}, {\"factor\": \"rest\", \"favors\": \"LV\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"4-11\", \"elo_rating\": 1285, \"elo_rank\": \"32nd of 32\", \"points_per_game_last_5\": 18.6, \"points_allowed_per_game_last_5\": 35.0, \"quarterback\": \"Kedon Slovis\", \"quarterback_rank\": \"29th of 32\"}, \"away\": {\"record\": \"6-9\", \"elo_rating\": 1370, \"elo_rank\": \"26th of 32\", \"points_per_game_last_5\": 20.8, \"points_allowed_per_game_last_5\": 26.6, \"quarterback\": \"Fernando Mendoza\", \"quarterback_rank\": \"22nd of 32\"}}"
+    }
   },
   "2026_17_WAS_JAX": {
     "facts": {
@@ -917,6 +1022,13 @@
     },
     "text": "The model gives the Jacksonville Jaguars a 73% chance to beat the Washington Commanders, mostly because they rate as the much stronger team. Jacksonville's Elo rating, a measure of team strength where higher is better, is 1653 (6th of 32), while Washington's is 1478 (17th of 32). Playing at home adds another 48 Elo points for the Jaguars, and no major factor in the model favors Washington.",
     "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:33:44+00:00"
+    "written_at": "2026-12-29T22:33:44+00:00",
+    "saved_pick": {
+      "pick": "JAX",
+      "home_win_probability": 0.734,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"JAX\", \"push\": 0.497}, {\"factor\": \"home field\", \"favors\": \"JAX\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"JAX\", \"push\": 0.18}, {\"factor\": \"recent scoring\", \"favors\": \"JAX\", \"push\": 0.049}, {\"factor\": \"rest\", \"favors\": \"WAS\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"JAX\", \"push\": 0.023}, {\"factor\": \"quarterback\", \"favors\": \"WAS\", \"push\": 0.001}]",
+      "stats": "{\"home\": {\"record\": \"11-4\", \"elo_rating\": 1653, \"elo_rank\": \"6th of 32\", \"points_per_game_last_5\": 23.8, \"points_allowed_per_game_last_5\": 18.0, \"quarterback\": \"Trevor Lawrence\", \"quarterback_rank\": \"11th of 32\"}, \"away\": {\"record\": \"7-7-1\", \"elo_rating\": 1478, \"elo_rank\": \"17th of 32\", \"points_per_game_last_5\": 21.4, \"points_allowed_per_game_last_5\": 19.0, \"quarterback\": \"Jayden Daniels\", \"quarterback_rank\": \"10th of 32\"}}"
+    }
   }
 }
