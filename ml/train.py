@@ -16,13 +16,16 @@ from sklearn.preprocessing import StandardScaler
 from ml.features import EXTENDED, build_dataset
 
 TEST_START = 2023  # this season and later are held out for testing
+TEST_END = "2026-11-15"  # fixed, so the test always covers the same games
 C = 0.1  # regularization strength, chosen by cross-validation on earlier seasons
 MODEL_PATH = Path("models/model.joblib")
 
 
 def split(dataset):
     """Earlier seasons for training, later seasons for testing."""
-    return dataset[dataset.season < TEST_START], dataset[dataset.season >= TEST_START]
+    training = dataset[dataset.season < TEST_START]
+    test = dataset[(dataset.season >= TEST_START) & (dataset.gameday <= TEST_END)]
+    return training, test
 
 
 def train(games):

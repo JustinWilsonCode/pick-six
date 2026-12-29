@@ -1,17 +1,17 @@
 """Tests for ml.data. Nothing here touches the network."""
 
+import socket
+
 import pandas as pd
 import pytest
 
 from ml import data
-from ml.features import CUTOFF
 
 
 def play(**changes):
     """One made-up pass play; pass keyword arguments to change any column."""
     row = {
         "game_id": "g0",
-        "game_date": "2024-09-08",
         "posteam": "KC",
         "pass": 1,
         "rush": 0,
@@ -26,7 +26,7 @@ def play(**changes):
     return {**row, **changes}
 
 
-def test_only_complete_pass_and_run_plays_up_to_the_cutoff_are_kept():
+def test_only_complete_pass_and_run_plays_are_kept():
     plays = pd.DataFrame(
         [
             play(game_id="pass"),
@@ -34,12 +34,10 @@ def test_only_complete_pass_and_run_plays_up_to_the_cutoff_are_kept():
             play(game_id="kickoff", **{"pass": 0}),
             play(game_id="no epa", epa=None),
             play(game_id="no team", posteam=None),
-            play(game_id="too late", game_date="2099-01-01"),
-            play(game_id="on cutoff", game_date=CUTOFF),
         ]
     )
 
-    assert list(data.real_plays(plays).game_id) == ["pass", "run", "on cutoff"]
+    assert list(data.real_plays(plays).game_id) == ["pass", "run"]
 
 
 def test_plays_are_summarized_per_team_and_per_quarterback():
@@ -146,3 +144,19 @@ def test_a_failed_download_keeps_the_old_file(tmp_path, monkeypatch):
         data.download("https://example.invalid/games.csv", target)
 
     assert target.read_text() == "old contents"
+
+
+def test_downloads_have_a_time_limit(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        data, "download_all", lambda folder: seen.append(socket.getdefaulttimeout())
+    )
+    monkeypatch.setattr(data, "condense", lambda paths, folder: None)
+    previous = socket.getdefaulttimeout()
+
+    try:
+        data.main(tmp_path)
+    finally:
+        socket.setdefaulttimeout(previous)
+
+    assert seen == [data.TIMEOUT]
