@@ -3,9 +3,11 @@
 import pytest
 from fastapi.testclient import TestClient
 from test_record import AWAY_WON, HOME_WON, TIE, game, save
+from test_record import GAMES as RECORD_GAMES
 
 from api.main import app, get_store
 from api.store import Store
+from ml import record
 
 KICKOFF = "2025-09-07T13:00:00-04:00"
 MADE_AT = "2025-09-02T09:00:00-04:00"
@@ -220,7 +222,7 @@ def game_listed_twice(folder):
 def test_unreadable_files_are_503_but_health_stays_ok(filled, tmp_path, damage):
     damage(tmp_path)
 
-    for url in ["/ready", "/api/v1/games", "/api/v1/games/2025_02_open"]:
+    for url in ["/ready", "/api/v1/games", "/api/v1/games/2025_02_open", "/api/v1/record"]:
         response = filled.get(url)
         assert response.status_code == 503, url
         assert response.json()["detail"]
@@ -230,6 +232,7 @@ def test_unreadable_files_are_503_but_health_stays_ok(filled, tmp_path, damage):
 def test_folders_that_do_not_exist_are_503(client):
     assert client.get("/ready").status_code == 503
     assert client.get("/api/v1/games").status_code == 503
+    assert client.get("/api/v1/record").status_code == 503
     assert client.get("/health").status_code == 200
 
 
@@ -238,6 +241,7 @@ def test_a_picks_file_missing_a_column_is_503(filled, tmp_path, column):
     drop_column(tmp_path, column)
 
     assert filled.get("/api/v1/games").status_code == 503
+    assert filled.get("/api/v1/record").status_code == 503
 
 
 @pytest.mark.parametrize("column", ["made_at", "qb_uncertain"])
@@ -278,7 +282,7 @@ def set_value(folder, column, value):
 def test_a_damaged_value_is_503_everywhere(filled, tmp_path, column, value):
     set_value(tmp_path, column, value)
 
-    for url in ["/ready", "/api/v1/games", "/api/v1/games/2025_02_open"]:
+    for url in ["/ready", "/api/v1/games", "/api/v1/games/2025_02_open", "/api/v1/record"]:
         assert filled.get(url).status_code == 503, url
 
 
@@ -324,6 +328,7 @@ def test_requests_never_change_any_file(filled, tmp_path):
         "/api/v1/games?week=9",
         "/api/v1/games/2024_01_old",
         "/api/v1/games/2025_01_nope",
+        "/api/v1/record",
     ]:
         filled.get(url)
 
@@ -334,10 +339,101 @@ def test_requests_never_change_any_file(filled, tmp_path):
 def test_writing_methods_are_not_allowed(filled, method):
     assert filled.request(method, "/api/v1/games").status_code == 405
     assert filled.request(method, "/api/v1/games/2025_02_open").status_code == 405
+    assert filled.request(method, "/api/v1/record").status_code == 405
+
+
+# the fields of one record, in the order of the report's columns after the week
+COUNTS = [
+    "picks",
+    "judged",
+    "model_correct",
+    "vegas_correct",
+    "disagreements",
+    "disagreements_judged",
+    "model_correct_on_disagreements",
+    "vegas_correct_on_disagreements",
+]
+
+
+def counts(*values):
+    return dict(zip(COUNTS, values, strict=True))
+
+
+def write_record_games(folder):
+    """The games from test_record (with a tie, a spread of 0 and unplayed ones)."""
+    extra = {"season": 2025, "kickoff": KICKOFF, "qb_uncertain": False, "made_at": MADE_AT}
+    write(folder, [row | extra for row in RECORD_GAMES])
+
+
+def test_record_counts_each_week_and_the_season(client, tmp_path):
+    write_record_games(tmp_path)
+
+    response = client.get("/api/v1/record")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "season": 2025,
+        "total": counts(10, 7, 3, 4, 7, 5, 2, 3),
+        "weeks": [
+            {"week": 1} | counts(5, 4, 3, 2, 4, 3, 2, 1),
+            {"week": 2} | counts(5, 3, 0, 2, 3, 2, 0, 2),
+        ],
+    }
+
+
+def report_row(label, c):
+    """The report's table row for these counts."""
+
+    def of(right, judged):
+        return f"{c[right]} of {c[judged]}" if c[judged] else "-"
+
+    return (
+        f"| {label} | {c['picks']} | {of('model_correct', 'judged')} "
+        f"| {of('vegas_correct', 'judged')} | {c['disagreements']} "
+        f"| {of('model_correct_on_disagreements', 'disagreements_judged')} "
+        f"| {of('vegas_correct_on_disagreements', 'disagreements_judged')} |"
+    )
+
+
+def test_record_agrees_with_the_markdown_report(client, tmp_path):
+    write_record_games(tmp_path)
+    record.main(data_dir=tmp_path / "data", picks_dir=tmp_path / "picks", download=False)
+    text = (tmp_path / "picks" / "2025-record.md").read_text(encoding="utf-8")
+    table = text.split("## Disagreements")[0].splitlines()
+
+    body = client.get("/api/v1/record").json()
+
+    expected = [report_row(week["week"], week) for week in body["weeks"]]
+    expected.append(report_row("**Season**", body["total"]))
+    assert [line for line in table if line.startswith("| ")][1:] == expected
+
+
+def test_record_covers_only_the_latest_season(filled):
+    body = filled.get("/api/v1/record").json()
+
+    # the finished 2024 game is in neither the total nor the weeks
+    assert body["season"] == 2025
+    assert body["total"] == counts(4, 1, 1, 0, 3, 1, 1, 0)
+    assert [(week["week"], week["picks"]) for week in body["weeks"]] == [(1, 3), (2, 1)]
+
+
+def test_record_lists_weeks_in_number_order(client, tmp_path):
+    games = [saved(f"2025_{week}_g", week, "H", 0.6, 3) for week in (10, 2, 1)]
+    write(tmp_path, games)
+
+    body = client.get("/api/v1/record").json()
+
+    assert [week["week"] for week in body["weeks"]] == [1, 2, 10]
 
 
 def test_openapi_lists_the_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
 
-    assert set(paths) == {"/health", "/ready", "/api/v1/games", "/api/v1/games/{game_id}"}
+    assert set(paths) == {
+        "/health",
+        "/ready",
+        "/api/v1/games",
+        "/api/v1/games/{game_id}",
+        "/api/v1/record",
+    }
     assert all(set(operations) == {"get"} for operations in paths.values())

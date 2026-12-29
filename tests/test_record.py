@@ -102,6 +102,14 @@ def test_weekly_and_season_counts():
     assert "| **Season** | 10 | 3 of 7 | 4 of 7 | 7 | 2 of 5 | 3 of 5 |" in lines
 
 
+def test_totals_with_nothing_finished_are_plain_zeros():
+    counts = record.totals(scored([game("a", 1, "H", 0.6, -3)]))
+
+    assert (counts.pop("picks"), counts.pop("disagreements")) == (1, 1)
+    assert set(counts.values()) == {0}
+    assert all(type(value) is int for value in counts.values())
+
+
 def test_disagreements_are_listed_by_week_then_most_confident_first():
     text = record.report(scored(), 2025)
 

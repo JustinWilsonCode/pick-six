@@ -40,6 +40,10 @@ class Store:
 
     def games(self, season):
         """A season's picks with results, checked and in kickoff order."""
+        return self.load(season)[1]
+
+    def load(self, season):
+        """A season as a checked table, for counting, and as a list of games."""
         try:
             picks = pd.read_csv(self.picks_dir / f"{season}.csv")
             scores = pd.read_csv(self.data_dir / "games.csv")
@@ -47,7 +51,8 @@ class Store:
                 raise ValueError("the picks file is empty or missing columns")
             rows = score(picks, scores).sort_values(["kickoff", "game_id"])
             # checking every value here means a damaged file is "not ready", not a crash
-            return [GameDetail.model_validate(to_record(row)) for row in rows.to_dict("records")]
+            games = [GameDetail.model_validate(to_record(row)) for row in rows.to_dict("records")]
+            return rows, games
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise NotReady(f"the {season} picks or games file can't be read") from error
 

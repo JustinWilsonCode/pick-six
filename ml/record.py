@@ -42,18 +42,43 @@ def saved_seasons(picks_dir):
 def tally(games):
     """How often each was right, counting only games both can be judged on."""
     judged = games[games.winner.notna() & games.vegas.notna()]
-    if judged.empty:
-        return "-", "-"
-    model = (judged["pick"] == judged.winner).sum()
-    vegas = (judged.vegas == judged.winner).sum()
-    return f"{model} of {len(judged)}", f"{vegas} of {len(judged)}"
+    model = int((judged["pick"] == judged.winner).sum())
+    vegas = int((judged.vegas == judged.winner).sum())
+    return len(judged), model, vegas
+
+
+def totals(games):
+    """The record for a set of games. The report and the API both use these counts."""
+    split = games[games.disagree]
+    judged, model, vegas = tally(games)
+    split_judged, split_model, split_vegas = tally(split)
+    return {
+        "picks": len(games),
+        "judged": judged,
+        "model_correct": model,
+        "vegas_correct": vegas,
+        "disagreements": len(split),
+        "disagreements_judged": split_judged,
+        "model_correct_on_disagreements": split_model,
+        "vegas_correct_on_disagreements": split_vegas,
+    }
 
 
 def summary_row(label, games):
-    model, vegas = tally(games)
-    split = games[games.disagree]
-    model_split, vegas_split = tally(split)
-    cells = [label, len(games), model, vegas, len(split), model_split, vegas_split]
+    counts = totals(games)
+
+    def of(right, judged):
+        return f"{counts[right]} of {counts[judged]}" if counts[judged] else "-"
+
+    cells = [
+        label,
+        counts["picks"],
+        of("model_correct", "judged"),
+        of("vegas_correct", "judged"),
+        counts["disagreements"],
+        of("model_correct_on_disagreements", "disagreements_judged"),
+        of("vegas_correct_on_disagreements", "disagreements_judged"),
+    ]
     return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 

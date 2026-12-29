@@ -9,8 +9,9 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
-from api.schemas import Error, GameDetail, GameList, Status
+from api.schemas import Error, GameDetail, GameList, SeasonRecord, Status
 from api.store import NotReady, Store
+from ml.record import totals
 
 app = FastAPI(
     title="pick-six API",
@@ -18,6 +19,7 @@ app = FastAPI(
     description="NFL picks from the pick-six model, compared with the Vegas favorite.",
 )
 games = APIRouter(prefix="/api/v1", tags=["games"])
+record = APIRouter(prefix="/api/v1", tags=["record"])
 
 
 def get_store():
@@ -73,4 +75,14 @@ def get_game(game_id: str, store: StoreDependency):
     raise HTTPException(404, f"no pick for game {game_id}")
 
 
+@record.get("/record", response_model=SeasonRecord, responses=NOT_READY)
+def get_record(store: StoreDependency):
+    """The latest season's record against the Vegas favorite, overall and by week."""
+    season = store.seasons()[-1]
+    table, _ = store.load(season)
+    weeks = [{"week": int(week)} | totals(rows) for week, rows in table.groupby("week")]
+    return {"season": season, "total": totals(table), "weeks": weeks}
+
+
 app.include_router(games)
+app.include_router(record)

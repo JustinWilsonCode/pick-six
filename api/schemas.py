@@ -42,6 +42,27 @@ class GameDetail(Game):
     made_at: datetime = Field(description="When the pick was made")
 
 
+class Totals(BaseModel):
+    picks: int
+    judged: int = Field(description="Finished games with a winner and a Vegas favorite")
+    model_correct: int = Field(description="Out of judged")
+    vegas_correct: int = Field(description="Out of judged")
+    disagreements: int
+    disagreements_judged: int
+    model_correct_on_disagreements: int = Field(description="Out of disagreements_judged")
+    vegas_correct_on_disagreements: int = Field(description="Out of disagreements_judged")
+
+
+class WeekTotals(Totals):
+    week: int
+
+
+class SeasonRecord(BaseModel):
+    season: int
+    total: Totals
+    weeks: list[WeekTotals]
+
+
 class GameList(BaseModel):
     season: int
     week: int
