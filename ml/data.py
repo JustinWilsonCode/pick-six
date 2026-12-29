@@ -12,6 +12,7 @@ from data/pbp_cache/. The first run downloads about 500 MB.
 """
 
 import socket
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -64,8 +65,15 @@ def download_all(data_dir):
         # last season too: our copy may predate its final weeks and playoffs
         if season >= current - 1 or not path.exists():
             print(f"downloading {season}", flush=True)
-            download(PLAYS_URL.format(season), path)
-        paths.append(path)
+            try:
+                download(PLAYS_URL.format(season), path)
+            except urllib.error.HTTPError as error:
+                # a new season's plays can appear a little after its first scores
+                if error.code != 404 or season != current:
+                    raise
+                print(f"WARNING: {season} play-by-play is not published yet")
+        if path.exists():
+            paths.append(path)
     return paths
 
 
