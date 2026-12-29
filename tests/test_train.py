@@ -1,6 +1,5 @@
 """Tests for ml.train, using made-up feature values."""
 
-import joblib
 import numpy as np
 import pandas as pd
 import pytest
@@ -60,7 +59,7 @@ def test_evaluate_scores_the_home_win_probabilities():
     assert scores["brier"] == pytest.approx((0.2**2 + 0.3**2 + 0.6**2 + 0.1**2) / 4)
 
 
-def test_main_trains_before_2023_and_tests_from_2023_on(tmp_path, monkeypatch):
+def test_main_trains_before_2023_and_tests_from_2023_on(monkeypatch):
     dataset = make_dataset(rows=4).assign(season=[2021, 2022, 2023, 2024])
     seasons = {}
 
@@ -76,17 +75,6 @@ def test_main_trains_before_2023_and_tests_from_2023_on(tmp_path, monkeypatch):
     monkeypatch.setattr(train, "train", fake_train)
     monkeypatch.setattr(train, "evaluate", fake_evaluate)
 
-    train.main(model_path=tmp_path / "model.joblib")
+    train.main()
 
     assert seasons == {"train": [2021, 2022], "evaluate": [2023, 2024]}
-
-
-def test_a_saved_model_gives_the_same_probabilities(tmp_path, monkeypatch):
-    dataset = make_dataset()
-    monkeypatch.setattr(train, "build_dataset", lambda data_dir: dataset)
-    path = tmp_path / "models" / "model.joblib"
-
-    train.main(model_path=path)
-
-    expected = train.train(train.split(dataset)[0]).predict_proba(dataset[EXTENDED])
-    np.testing.assert_allclose(joblib.load(path).predict_proba(dataset[EXTENDED]), expected)

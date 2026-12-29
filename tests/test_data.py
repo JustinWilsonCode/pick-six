@@ -1,6 +1,7 @@
 """Tests for ml.data. Nothing here touches the network."""
 
 import socket
+import urllib.error
 
 import pandas as pd
 import pytest
@@ -88,6 +89,48 @@ def test_current_and_previous_seasons_are_downloaded_again(tmp_path, monkeypatch
     assert [path.name for path in paths] == [
         f"play_by_play_{y}.csv.gz" for y in (1999, 2000, 2001, 2002)
     ]
+
+
+def fail_plays_download(monkeypatch, season, code):
+    """Fake downloads of seasons 1999-2001, with one season's plays failing."""
+
+    def fake_download(url, path):
+        if path.name == f"play_by_play_{season}.csv.gz":
+            raise urllib.error.HTTPError(url, code, "failed", None, None)
+        path.write_text("season,home_score\n1999,10\n2000,3\n2001,7\n")
+
+    monkeypatch.setattr(data, "download", fake_download)
+
+
+def test_unpublished_current_season_is_skipped_with_a_warning(tmp_path, monkeypatch, capsys):
+    fail_plays_download(monkeypatch, 2001, 404)
+
+    paths = data.download_all(tmp_path)
+
+    assert [path.name for path in paths] == [f"play_by_play_{y}.csv.gz" for y in (1999, 2000)]
+    assert "WARNING: 2001 play-by-play is not published yet" in capsys.readouterr().out
+
+
+def test_a_404_keeps_the_current_seasons_cached_copy(tmp_path, monkeypatch):
+    cached = tmp_path / "pbp_cache" / "play_by_play_2001.csv.gz"
+    cached.parent.mkdir()
+    cached.write_text("cached plays")
+    fail_plays_download(monkeypatch, 2001, 404)
+
+    paths = data.download_all(tmp_path)
+
+    assert cached in paths
+    assert cached.read_text() == "cached plays"
+
+
+@pytest.mark.parametrize("season, code", [(2000, 404), (1999, 404), (2001, 500)])
+def test_other_download_errors_are_raised(tmp_path, monkeypatch, season, code):
+    fail_plays_download(monkeypatch, season, code)
+
+    with pytest.raises(urllib.error.HTTPError) as error:
+        data.download_all(tmp_path)
+
+    assert error.value.code == code
 
 
 def test_condense_writes_the_two_stats_files_for_all_seasons(tmp_path):

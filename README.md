@@ -4,13 +4,13 @@
 
 A web app that will predict NFL game winners, show where the model disagrees with Vegas, and explain each pick in plain English.
 
-> **Status:** early development. The model can be trained and tested on past games; predicting upcoming games is not built yet.
+> **Status:** early development. It picks upcoming games from the command line; the Vegas comparison, API and website are not built yet.
 
 ## Roadmap
 
 - [x] Project setup, linting, tests and CI
 - [x] Move the prediction model into this repo
-- [ ] Predict upcoming games with a win probability
+- [x] Predict upcoming games with a win probability
 - [ ] Compare picks with the Vegas spread
 - [ ] Serve predictions through an API
 - [ ] Explain each pick with the Claude API
@@ -28,6 +28,7 @@ Python, pandas, scikit-learn, FastAPI, Next.js, Docker and AWS.
 | `ml/` | Data download, features, training and prediction |
 | `api/` | FastAPI app |
 | `web/` | Next.js app |
+| `picks/` | Saved weekly picks |
 | `tests/` | pytest tests |
 | `docs/` | Notes and screenshots |
 
@@ -70,9 +71,19 @@ python -m ml.data
 
 This writes to `data/`, which is not committed. The first run downloads about 500 MB. Later runs refresh only the games file and the last two seasons.
 
+## Weekly picks
+
+```bash
+python -m ml.predict
+```
+
+This downloads new data, picks the winner of each game in the next week with a win probability, and saves the picks to `picks/`. A pick can change until its game kicks off, then it is locked. Each season's model is trained once, on all earlier seasons.
+
+If a starting quarterback isn't listed, the team's last starter is used and the pick says so.
+
 ## Model
 
-Train and save the model (after downloading the data):
+Test the model on past games (after downloading the data):
 
 ```bash
 python -m ml.train
@@ -85,7 +96,7 @@ It trains on 1999-2022 and tests on games from 2023 to November 15, 2026:
 | This model (logistic regression) | 64.0% |
 | Vegas favorite | 68.0% |
 
-The Vegas figure comes from the original project; this repository doesn't calculate it yet. The model does not beat Vegas, and it doesn't see the point spread. NFLverse sometimes revises past data, so a fresh download may give slightly different numbers. See [model selection](docs/model-selection.md) for how the model was chosen.
+The test uses the quarterbacks who actually started, while upcoming games rely on a listed or guessed starter, so live accuracy may be lower. The Vegas figure comes from the original project; this repository doesn't calculate it yet. The model does not beat Vegas, and it doesn't see the point spread. NFLverse sometimes revises past data, so a fresh download may give slightly different numbers. See [model selection](docs/model-selection.md) for how the model was chosen.
 
 ## License
 

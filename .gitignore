@@ -230,3 +230,6 @@ PLAN.md
 
 # Trained models (local only)
 /models/
+
+# Half-written files left by an interrupted run
+*.part
