@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-CUTOFF = "2026-11-15"  # data freeze
 RELOCATED = {"OAK": "LV", "SD": "LAC", "STL": "LA"}  # same franchise, new code
 WINDOW = 5  # games used for "recent form"
 HALFLIFE = 5  # EPA features: a game 5 games ago counts half as much
@@ -39,15 +38,49 @@ EPA_STATS = [
 EXTENDED = BASIC + [f"diff_{c}" for c in EPA_STATS] + ["diff_qb_rating", "diff_qb_change"]
 
 
-def load_games(data_dir):
-    """Finished games up to the cutoff, oldest first."""
+def load_games(data_dir, upcoming=None):
+    """Finished games, oldest first, plus one week of unplayed games if asked.
+
+    `upcoming` is a (season, week) pair. Unplayed games have no score or home_win.
+    """
     games = pd.read_csv(Path(data_dir) / "games.csv", parse_dates=["gameday"])
     finished = games.home_score.notna() & games.away_score.notna()
-    games = games[(games.gameday <= CUTOFF) & finished].copy()
+    keep = finished
+    if upcoming is not None:
+        season, week = upcoming
+        asked = (games.season == season) & (games.week == week)
+        if not asked.any():
+            raise ValueError(f"no games in {season} week {week}")
+        if ((games.season == season) & (games.week < week) & ~finished).any():
+            raise ValueError(f"{season} week {week} is too early: earlier games are unfinished")
+        keep = finished | asked
+    games = games[keep].copy()
     teams = ["home_team", "away_team"]
     games[teams] = games[teams].replace(RELOCATED)
     games = games.sort_values(["gameday", "game_id"]).reset_index(drop=True)
     games["home_win"] = (games.home_score > games.away_score).astype(int)  # ties count as 0
+    if upcoming is not None:
+        games["home_win"] = games.home_win.where(games.home_score.notna())  # not known yet
+    return games
+
+
+def fill_expected_qbs(games):
+    """Give unplayed games with no listed quarterback the team's last starter.
+
+    Sets qb_uncertain on those games, since the starter is our guess.
+    """
+    games = games.copy()
+    games["qb_uncertain"] = False
+    last_starter = {}
+    for index, game in games.iterrows():
+        for side in ["home", "away"]:
+            team, qb = game[f"{side}_team"], game[f"{side}_qb_id"]
+            if pd.notna(game.home_score):
+                if pd.notna(qb):  # a blank must not erase the last known starter
+                    last_starter[team] = qb
+            elif pd.isna(qb):
+                games.loc[index, f"{side}_qb_id"] = last_starter.get(team)
+                games.loc[index, "qb_uncertain"] = True
     return games
 
 
@@ -108,7 +141,8 @@ def team_features(games, data_dir):
     """One row per team per game, holding that team's pre-game statistics."""
     team_games = add_play_stats(one_row_per_team(games), data_dir)
     team_games = team_games.sort_values(["team", "gameday"]).reset_index(drop=True)
-    team_games["win"] = (team_games.pf > team_games.pa).astype(float)
+    won = (team_games.pf > team_games.pa).astype(float)
+    team_games["win"] = won.where(team_games.pf.notna())  # unplayed is not a loss
     team_games = add_recent_form(team_games)
     team_games = add_season_win_pct(team_games)
     # did the team change starting quarterback since its previous game?
@@ -151,6 +185,8 @@ def elo_ratings(games):
         home, away = elo.get(game.home_team, 1500), elo.get(game.away_team, 1500)
         gap = home - away + (0 if game.location == "Neutral" else ELO_HFA)
         gaps.append(gap)
+        if pd.isna(game.home_score):  # unplayed: nothing to learn from yet
+            continue
         expected = 1 / (1 + 10 ** (-gap / 400))
         margin = abs(game.home_score - game.away_score)
         multiplier = np.log(margin + 1) * 2.2 / (abs(gap) * 0.001 + 2.2)  # bigger wins move more
@@ -159,9 +195,13 @@ def elo_ratings(games):
     return gaps
 
 
-def build_dataset(data_dir="data"):
-    """One row per game with every feature, ready for training."""
-    games = load_games(data_dir)
+def build_dataset(data_dir="data", upcoming=None):
+    """One row per game with every feature, ready for training or predicting.
+
+    Pass `upcoming` as (season, week) to include that week's unplayed games. Only one
+    week at a time, so no team has two unplayed games.
+    """
+    games = fill_expected_qbs(load_games(data_dir, upcoming))
     games["elo_diff"] = elo_ratings(games)
     team_games = team_features(games, data_dir)
     stats = ["win_pct_roll", "pf_roll", "pa_roll", "win_pct_season", "qb_change"] + EPA_STATS

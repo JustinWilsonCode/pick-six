@@ -16,6 +16,7 @@ def make_dataset(rows=60):
     dataset["home_win"] = (dataset.elo_diff + rng.normal(size=rows) > 0).astype(int)
     dataset["season"] = np.where(np.arange(rows) < rows // 2, 2022, 2023)
     dataset["spread_line"] = rng.normal(size=rows)
+    dataset["gameday"] = pd.Timestamp("2024-09-08")
     return dataset
 
 
@@ -24,6 +25,17 @@ def test_test_games_are_all_later_than_training_games():
 
     assert training.season.max() < test.season.min()
     assert len(training) + len(test) == 60
+
+
+def test_games_after_the_test_period_are_left_out():
+    dataset = make_dataset(rows=4).assign(
+        season=[2022, 2023, 2026, 2026],
+        gameday=pd.to_datetime(["2022-09-11", "2023-09-10", train.TEST_END, "2026-11-22"]),
+    )
+
+    training, test = train.split(dataset)
+
+    assert (list(training.season), list(test.season)) == ([2022], [2023, 2026])
 
 
 def test_the_spread_is_not_a_model_input():

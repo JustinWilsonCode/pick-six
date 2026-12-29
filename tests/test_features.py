@@ -4,11 +4,11 @@ import pandas as pd
 import pytest
 
 from ml.features import (
-    CUTOFF,
     ELO_HFA,
     EXTENDED,
     build_dataset,
     elo_ratings,
+    fill_expected_qbs,
     load_games,
     team_features,
 )
@@ -49,7 +49,7 @@ def make_games(schedule):
 
 
 def write_data(folder, schedule, boost=None, **columns):
-    """Write the three CSV files.
+    """Write the three CSV files. As in real data, unplayed games have no stats.
 
     `boost` inflates the home team's play-by-play stats in one game.
     `columns` overrides columns of games.csv.
@@ -57,6 +57,8 @@ def write_data(folder, schedule, boost=None, **columns):
     games = make_games(schedule).assign(**columns)
     team_rows, qb_rows = [], []
     for i, game in games.iterrows():
+        if pd.isna(game.home_score):
+            continue
         for side in ["home", "away"]:
             extra = 1.0 if game.game_id == boost and side == "home" else 0.0
             team = game[f"{side}_team"]
@@ -125,15 +127,96 @@ def test_relocated_teams_use_their_current_code(tmp_path):
     assert (game.home_team, game.away_team) == ("LV", "LAC")
 
 
-def test_unplayed_games_and_games_after_the_cutoff_are_dropped(tmp_path):
+def test_unplayed_games_are_dropped_unless_their_week_is_asked_for(tmp_path):
     schedule = [
-        (2026, CUTOFF, "KC", "BUF", 24, 17),
-        (2026, "2026-11-08", "PHI", "DAL", None, None),  # unplayed
-        (2026, "2026-11-16", "BUF", "PHI", 31, 14),  # after the cutoff
+        (2024, "2024-09-08", "KC", "BUF", 24, 17),
+        (2024, "2024-09-15", "KC", "BUF", None, None),
+        (2024, "2024-09-22", "KC", "BUF", None, None),
     ]
-    write_data(tmp_path, schedule)
+    write_data(tmp_path, schedule, week=[1, 2, 3])
 
     assert list(load_games(tmp_path).game_id) == ["g0"]
+    games = load_games(tmp_path, upcoming=(2024, 2))
+    assert list(games.game_id) == ["g0", "g1"]
+    assert pd.isna(games.home_win[1])
+
+
+def test_asking_for_a_week_with_no_games_is_an_error(tmp_path):
+    write_data(tmp_path, SCHEDULE[:2], week=[1, 1])
+
+    with pytest.raises(ValueError, match="no games in 2024 week 2"):
+        load_games(tmp_path, upcoming=(2024, 2))
+
+
+def test_asking_for_a_week_after_unfinished_games_is_an_error(tmp_path):
+    schedule = [
+        (2024, "2024-09-08", "KC", "BUF", 24, 17),
+        (2024, "2024-09-15", "KC", "BUF", None, None),
+        (2024, "2024-09-22", "KC", "BUF", None, None),
+    ]
+    write_data(tmp_path, schedule, week=[1, 2, 3])
+
+    with pytest.raises(ValueError, match="earlier games are unfinished"):
+        load_games(tmp_path, upcoming=(2024, 3))
+
+
+def test_features_are_the_same_before_and_after_a_game_is_played(tmp_path):
+    week = [1, 1, 2, 2, 3, 3]
+    played = SCHEDULE[:6]  # the 2024 games
+    unplayed = list(played)
+    for i in [4, 5]:  # week 3 of 2024 has not been played yet
+        unplayed[i] = (*played[i][:4], None, None)
+    (tmp_path / "before").mkdir()
+    (tmp_path / "after").mkdir()
+    write_data(tmp_path / "before", unplayed, week=week)
+    write_data(tmp_path / "after", played, week=week)
+
+    before = build_dataset(tmp_path / "before", upcoming=(2024, 3)).set_index("game_id")
+    after = build_dataset(tmp_path / "after").set_index("game_id")
+
+    pd.testing.assert_frame_equal(
+        before.loc[["g4", "g5"], EXTENDED], after.loc[["g4", "g5"], EXTENDED]
+    )
+
+
+def test_a_blank_quarterback_is_filled_with_the_teams_latest_starter(tmp_path):
+    schedule = [
+        (2024, "2024-09-08", "KC", "BUF", 24, 17),
+        (2024, "2024-09-15", "KC", "BUF", 20, 10),
+        (2024, "2024-09-22", "KC", "BUF", None, None),
+    ]
+    write_data(
+        tmp_path,
+        schedule,
+        week=[1, 2, 3],
+        home_qb_id=["old", "new", None],  # KC changed starters in week 2
+        away_qb_id=["other", "other", "backup"],
+    )
+
+    game = build_dataset(tmp_path, upcoming=(2024, 3)).set_index("game_id").loc["g2"]
+
+    assert (game.home_qb_id, game.away_qb_id) == ("new", "backup")
+    assert game.qb_uncertain
+    assert game.diff_qb_change == 0 - 1  # only BUF changes from its previous game
+
+
+def test_a_blank_quarterback_in_a_finished_game_keeps_the_last_known_starter(tmp_path):
+    schedule = [
+        (2024, "2024-09-08", "KC", "BUF", 24, 17),
+        (2024, "2024-09-15", "KC", "BUF", 20, 10),
+        (2024, "2024-09-22", "KC", "BUF", None, None),
+    ]
+    write_data(
+        tmp_path,
+        schedule,
+        week=[1, 2, 3],
+        home_qb_id=["starter", None, None],
+        away_qb_id=["other", "other", "other"],
+    )
+
+    games = fill_expected_qbs(load_games(tmp_path, upcoming=(2024, 3)))
+
+    assert games.set_index("game_id").home_qb_id["g2"] == "starter"
 
 
 def test_elo_moves_one_third_back_toward_1500_in_a_new_season(tmp_path):

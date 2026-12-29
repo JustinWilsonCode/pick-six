@@ -11,19 +11,18 @@ every run, so new results are picked up. Older seasons are downloaded once and r
 from data/pbp_cache/. The first run downloads about 500 MB.
 """
 
+import socket
 import urllib.request
 from pathlib import Path
 
 import pandas as pd
 
-from ml.features import CUTOFF
-
+TIMEOUT = 60  # seconds without a response before a download gives up
 FIRST_SEASON = 1999  # first season with play-by-play data
 GAMES_URL = "https://github.com/nflverse/nfldata/raw/master/data/games.csv"
 PLAYS_URL = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{}.csv.gz"
 COLUMNS = [
     "game_id",
-    "game_date",
     "posteam",
     "pass",
     "rush",
@@ -71,10 +70,10 @@ def download_all(data_dir):
 
 
 def real_plays(plays):
-    """Keep pass and run plays up to the cutoff that have a team and an EPA value."""
+    """Keep pass and run plays that have a team and an EPA value."""
     pass_or_run = (plays["pass"] == 1) | (plays["rush"] == 1)
     complete = plays.epa.notna() & plays.posteam.notna()
-    return plays[(plays.game_date <= CUTOFF) & pass_or_run & complete]
+    return plays[pass_or_run & complete]
 
 
 def summarize(plays):
@@ -113,6 +112,8 @@ def condense(paths, data_dir):
 
 
 def main(data_dir="data"):
+    # without this, a stalled connection would hang the program forever
+    socket.setdefaulttimeout(TIMEOUT)
     condense(download_all(data_dir), data_dir)
     print(f"data is ready in {data_dir}/")
 
