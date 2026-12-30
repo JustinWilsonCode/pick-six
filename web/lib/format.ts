@@ -1,0 +1,38 @@
+import type { Game } from "@/lib/api";
+
+/** 0.707 -> "71%" */
+export function percent(chance: number): string {
+  return `${Math.round(chance * 100)}%`;
+}
+
+const DAY = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+});
+const TIME = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+});
+
+/** The day of a kickoff in Eastern time, such as "Thursday, Dec 31". */
+export function kickoffDay(kickoff: string): string {
+  return DAY.format(new Date(kickoff));
+}
+
+/** The time of a kickoff in Eastern time, such as "8:15 PM ET". */
+export function kickoffTime(kickoff: string): string {
+  return `${TIME.format(new Date(kickoff))} ET`;
+}
+
+/** "Jacksonville Jaguars" -> "Jaguars". Every team's nickname is one word. */
+export function nickname(teamName: string): string {
+  return teamName.slice(teamName.lastIndexOf(" ") + 1);
+}
+
+/** The nickname of the team in this game that has this code. */
+export function teamName(game: Game, code: string | null): string {
+  return nickname(code === game.home_team ? game.home_team_name : game.away_team_name);
+}

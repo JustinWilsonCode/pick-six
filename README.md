@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/JustinWilsonCode/pick-six/actions/workflows/ci.yml/badge.svg)](https://github.com/JustinWilsonCode/pick-six/actions/workflows/ci.yml)
 
-A web app that will predict NFL game winners, show where the model disagrees with Vegas, and explain each pick in plain English.
+Predicts NFL game winners, shows where the model disagrees with Vegas, and explains each pick in plain English.
 
-> **Status:** early development. It picks upcoming games from the command line; the website is not built yet.
+> **Status:** in development. The website shows each week's picks; game pages (with the explanations) and record pages are next.
 
 ## Roadmap
 
@@ -118,6 +118,20 @@ Then open http://127.0.0.1:8000/docs to see and try each endpoint. The API only 
 | `GET /api/v1/record` | The season's record against Vegas |
 | `GET /health` | Whether the service is running |
 | `GET /ready` | Whether the data files can be read |
+
+## Website
+
+Needs Node.js 22.13 or later. Start the API as above, then in a second terminal:
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000 to see each week's picks. The site expects the API at http://127.0.0.1:8000; to change that, copy `web/.env.example` to `web/.env.local`.
+
+The checks are `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Team logos are loaded from ESPN and are not stored here. This project is not affiliated with the NFL.
 
 ## Model
 

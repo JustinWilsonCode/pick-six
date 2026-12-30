@@ -1,0 +1,10 @@
+# installed packages and build output
+/node_modules
+/.next/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# local settings; the example is committed, real .env files are not
+.env*
+!.env.example
