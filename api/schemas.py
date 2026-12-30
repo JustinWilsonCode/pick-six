@@ -21,6 +21,8 @@ class Game(BaseModel):
     kickoff: datetime
     away_team: str
     home_team: str
+    away_team_name: str = Field(examples=["Baltimore Ravens"])
+    home_team_name: str = Field(examples=["Cincinnati Bengals"])
     pick: str = Field(description="The team the model picks to win")
     confidence: float = Field(description="Chance the model gives its pick, 0 to 1")
     home_win_probability: float

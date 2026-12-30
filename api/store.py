@@ -10,6 +10,7 @@ from pydantic import TypeAdapter
 from api.schemas import Factor, GameDetail, GameStats
 from ml.explain import saved_pick
 from ml.record import saved_seasons, score
+from ml.teams import TEAMS
 
 ROOT = Path(__file__).resolve().parents[1]  # the repository folder
 # these check saved JSON text against the response shapes
@@ -106,6 +107,9 @@ def to_record(row):
     values = {name: None if pd.isna(value) else value for name, value in row.items()}
     winner = values["winner"]
     vegas = values["vegas"]
+    for side in ["away", "home"]:
+        code = values[f"{side}_team"]
+        values[f"{side}_team_name"] = TEAMS.get(code, code)  # an unknown code stands as is
     values["vegas_pick"] = vegas
     values["disagreement"] = values.pop("disagree")
     values["status"] = "final" if values["played"] else "pending"

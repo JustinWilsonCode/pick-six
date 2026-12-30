@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 
 from ml.features import ELO_HFA
 from ml.record import saved_seasons
+from ml.teams import TEAMS
 
 ROOT = Path(__file__).resolve().parents[1]  # the repository folder, where .env lives
 MODEL = "claude-opus-5-6"
@@ -26,41 +27,6 @@ MODEL = "claude-opus-5-6"
 STRENGTHS = [(0.25, "strong"), (0.1, "moderate"), (0.05, "slight")]
 # factors reworded or left out, so an explanation can't claim more than the model knows
 WORDING = {"play efficiency": "play-by-play stats in the model", "neutral site": None}
-
-TEAMS = {
-    "ARI": "Arizona Cardinals",
-    "ATL": "Atlanta Falcons",
-    "BAL": "Baltimore Ravens",
-    "BUF": "Buffalo Bills",
-    "CAR": "Carolina Panthers",
-    "CHI": "Chicago Bears",
-    "CIN": "Cincinnati Bengals",
-    "CLE": "Cleveland Browns",
-    "DAL": "Dallas Cowboys",
-    "DEN": "Denver Broncos",
-    "DET": "Detroit Lions",
-    "GB": "Green Bay Packers",
-    "HOU": "Houston Texans",
-    "IND": "Indianapolis Colts",
-    "JAX": "Jacksonville Jaguars",
-    "KC": "Kansas City Chiefs",
-    "LA": "Los Angeles Rams",
-    "LAC": "Los Angeles Chargers",
-    "LV": "Las Vegas Raiders",
-    "MIA": "Miami Dolphins",
-    "MIN": "Minnesota Vikings",
-    "NE": "New England Patriots",
-    "NO": "New Orleans Saints",
-    "NYG": "New York Giants",
-    "NYJ": "New York Jets",
-    "PHI": "Philadelphia Eagles",
-    "PIT": "Pittsburgh Steelers",
-    "SEA": "Seattle Seahawks",
-    "SF": "San Francisco 49ers",
-    "TB": "Tampa Bay Buccaneers",
-    "TEN": "Tennessee Titans",
-    "WAS": "Washington Commanders",
-}
 
 INSTRUCTIONS = """\
 You explain an NFL prediction model's pick to a football fan reading a website.
