@@ -359,6 +359,7 @@ COUNTS = [
     "judged",
     "model_correct",
     "vegas_correct",
+    "model_brier",
     "disagreements",
     "disagreements_judged",
     "model_correct_on_disagreements",
@@ -384,10 +385,10 @@ def test_record_counts_each_week_and_the_season(client, tmp_path):
     assert response.status_code == 200
     assert response.json() == {
         "season": 2025,
-        "total": counts(10, 7, 3, 4, 7, 5, 2, 3),
+        "total": counts(10, 7, 3, 4, pytest.approx(1.9955 / 8), 7, 5, 2, 3),
         "weeks": [
-            {"week": 1} | counts(5, 4, 3, 2, 4, 3, 2, 1),
-            {"week": 2} | counts(5, 3, 0, 2, 3, 2, 0, 2),
+            {"week": 1} | counts(5, 4, 3, 2, pytest.approx(0.5 / 4), 4, 3, 2, 1),
+            {"week": 2} | counts(5, 3, 0, 2, pytest.approx(1.4955 / 4), 3, 2, 0, 2),
         ],
     }
 
@@ -398,9 +399,10 @@ def report_row(label, c):
     def of(right, judged):
         return f"{c[right]} of {c[judged]}" if c[judged] else "-"
 
+    brier = "-" if c["model_brier"] is None else f"{c['model_brier']:.3f}"
     return (
         f"| {label} | {c['picks']} | {of('model_correct', 'judged')} "
-        f"| {of('vegas_correct', 'judged')} | {c['disagreements']} "
+        f"| {of('vegas_correct', 'judged')} | {brier} | {c['disagreements']} "
         f"| {of('model_correct_on_disagreements', 'disagreements_judged')} "
         f"| {of('vegas_correct_on_disagreements', 'disagreements_judged')} |"
     )
@@ -424,8 +426,10 @@ def test_record_covers_only_the_latest_season(filled):
 
     # the finished 2024 game is in neither the total nor the weeks
     assert body["season"] == 2025
-    assert body["total"] == counts(4, 1, 1, 0, 3, 1, 1, 0)
+    brier = pytest.approx((0.3**2 + 0.49**2) / 2)  # the split and even games
+    assert body["total"] == counts(4, 1, 1, 0, brier, 3, 1, 1, 0)
     assert [(week["week"], week["picks"]) for week in body["weeks"]] == [(1, 3), (2, 1)]
+    assert body["weeks"][1]["model_brier"] is None  # nothing finished in week 2
 
 
 def test_record_lists_weeks_in_number_order(client, tmp_path):

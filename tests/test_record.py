@@ -96,16 +96,48 @@ def test_the_saved_spread_is_used_not_the_current_one():
 def test_weekly_and_season_counts():
     lines = record.report(scored(), 2025).splitlines()
 
-    # picks, model right, Vegas right, disagreements, model there, Vegas there
-    assert "| 1 | 5 | 3 of 4 | 2 of 4 | 4 | 2 of 3 | 1 of 3 |" in lines
-    assert "| 2 | 5 | 0 of 3 | 2 of 3 | 3 | 0 of 2 | 2 of 2 |" in lines
-    assert "| **Season** | 10 | 3 of 7 | 4 of 7 | 7 | 2 of 5 | 3 of 5 |" in lines
+    # picks, model right, Vegas right, Brier, disagreements, model there, Vegas there
+    assert "| 1 | 5 | 3 of 4 | 2 of 4 | 0.125 | 4 | 2 of 3 | 1 of 3 |" in lines
+    assert "| 2 | 5 | 0 of 3 | 2 of 3 | 0.374 | 3 | 0 of 2 | 2 of 2 |" in lines
+    assert "| **Season** | 10 | 3 of 7 | 4 of 7 | 0.249 | 7 | 2 of 5 | 3 of 5 |" in lines
+
+
+def test_brier_is_the_mean_squared_error_of_the_home_win_probability():
+    games = [
+        game("a", 1, "H", 0.9, 3, HOME_WON),  # (0.9 - 1)^2 = 0.01
+        game("b", 1, "A", 0.3, 3, AWAY_WON),  # (0.3 - 0)^2 = 0.09
+        game("c", 1, "H", 0.8, 3, AWAY_WON),  # (0.8 - 0)^2 = 0.64
+    ]
+
+    assert record.brier(scored(games)) == pytest.approx(0.74 / 3)
+
+
+def test_brier_counts_a_finished_game_with_no_favorite():
+    games = [game("a", 1, "H", 0.6, 0, HOME_WON), game("b", 1, "H", 0.8, None, HOME_WON)]
+
+    assert record.brier(scored(games)) == pytest.approx((0.16 + 0.04) / 2)
+
+
+def test_brier_leaves_out_ties_and_unplayed_games():
+    games = [
+        game("a", 1, "H", 0.6, 3, HOME_WON),
+        game("b", 1, "H", 0.9, 3, TIE),
+        game("c", 1, "H", 0.9, 3),
+    ]
+
+    assert record.brier(scored(games)) == pytest.approx(0.16)
+
+
+@pytest.mark.parametrize("score", [TIE, (None, None)])
+def test_there_is_no_brier_score_without_a_winner(score):
+    assert record.brier(scored([game("a", 1, "H", 0.6, 3, score)])) is None
 
 
 def test_totals_with_nothing_finished_are_plain_zeros():
     counts = record.totals(scored([game("a", 1, "H", 0.6, -3)]))
 
     assert (counts.pop("picks"), counts.pop("disagreements")) == (1, 1)
+    assert counts.pop("model_brier") is None
     assert set(counts.values()) == {0}
     assert all(type(value) is int for value in counts.values())
 
@@ -129,7 +161,7 @@ def test_disagreements_are_listed_by_week_then_most_confident_first():
 def test_report_with_nothing_to_judge_or_disagree_on():
     text = record.report(scored([game("a", 1, "H", 0.6, 3)]), 2025)
 
-    assert "| 1 | 1 | - | - | 0 | - | - |" in text
+    assert "| 1 | 1 | - | - | - | 0 | - | - |" in text
     assert "None so far." in text
 
 
