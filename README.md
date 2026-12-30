@@ -4,7 +4,7 @@
 
 Predicts NFL game winners, shows where the model disagrees with Vegas, and explains each pick in plain English.
 
-> **Status:** in development. The website shows each week's picks; game pages (with the explanations) and record pages are next.
+> **Status:** in development. The website shows each week's picks and why the model made them; record pages are next.
 
 ## Roadmap
 
@@ -129,7 +129,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 to see each week's picks. The site expects the API at http://127.0.0.1:8000; to change that, copy `web/.env.example` to `web/.env.local`.
+Open http://localhost:3000 to see each week's picks; click a game for the reasons behind it. The site expects the API at http://127.0.0.1:8000; to change that, copy `web/.env.example` to `web/.env.local`.
 
 The checks are `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Team logos are loaded from ESPN and are not stored here. This project is not affiliated with the NFL.
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Game } from "@/lib/api";
-import { kickoffTime, nickname, percent, teamName } from "@/lib/format";
+import { chances, kickoffTime, nickname, percent, teamName } from "@/lib/format";
 import { TEAMS } from "@/lib/teams";
 
 type Side = "away" | "home";
@@ -9,9 +10,6 @@ function TeamRow({ game, side }: { game: Game; side: Side }) {
   const code = game[`${side}_team`];
   const team = TEAMS[code];
   const picked = game.pick === code;
-  // round once and give the other team the rest, so the two always add up to 100%
-  const pickPercent = Math.round(game.confidence * 100);
-  const chance = picked ? pickPercent : 100 - pickPercent;
 
   return (
     <div className="flex items-center gap-3">
@@ -30,7 +28,7 @@ function TeamRow({ game, side }: { game: Game; side: Side }) {
         </span>
       )}
       <span className={`ml-auto text-xl tabular-nums ${picked ? "font-bold" : "text-muted"}`}>
-        {game.status === "final" ? game[`${side}_score`] : `${chance}%`}
+        {game.status === "final" ? game[`${side}_score`] : `${chances(game)[side]}%`}
       </span>
     </div>
   );
@@ -40,8 +38,9 @@ export function GameCard({ game }: { game: Game }) {
   const final = game.status === "final";
 
   return (
-    <article
-      className={`rounded-xl border bg-surface p-4 ${
+    <Link
+      href={`/games/${game.game_id}`}
+      className={`block rounded-xl border bg-surface p-4 transition-colors hover:border-accent ${
         game.disagreement ? "border-disagree" : "border-border"
       }`}
     >
@@ -74,6 +73,6 @@ export function GameCard({ game }: { game: Game }) {
           {game.disagreement && <span className="shrink-0 text-disagree">Differs from Vegas</span>}
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

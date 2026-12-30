@@ -5,6 +5,16 @@ export function percent(chance: number): string {
   return `${Math.round(chance * 100)}%`;
 }
 
+/**
+ * Each team's chance as a whole percent. The pick's is rounded once and the other team
+ * gets the rest, so the two always add up to 100.
+ */
+export function chances(game: Game): { away: number; home: number } {
+  const pick = Math.round(game.confidence * 100);
+  const home = game.pick === game.home_team ? pick : 100 - pick;
+  return { away: 100 - home, home };
+}
+
 const DAY = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   weekday: "long",
