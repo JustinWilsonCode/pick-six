@@ -22,6 +22,27 @@ export type Game = {
   vegas_correct: boolean | null;
 };
 
+export type Factor = { factor: string; favors: string; push: number };
+
+export type TeamStats = {
+  record: string;
+  elo_rating: number;
+  elo_rank: string;
+  points_per_game_last_5: number;
+  points_allowed_per_game_last_5: number;
+  quarterback: string | null;
+  quarterback_rank: string | null;
+};
+
+export type GameDetail = Game & {
+  spread_line: number | null;
+  qb_uncertain: boolean;
+  made_at: string;
+  explanation: string | null;
+  factors: Factor[] | null;
+  stats: { home: TeamStats; away: TeamStats } | null;
+};
+
 export type GameList = { season: number; week: number; games: Game[] };
 
 // only the parts of the record the home page needs, for now

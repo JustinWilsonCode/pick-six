@@ -33,6 +33,12 @@ function text(game: Game) {
 }
 
 describe("GameCard", () => {
+  it("links to the game's page", () => {
+    const html = renderToStaticMarkup(<GameCard game={PENDING} />);
+
+    expect(html).toContain('href="/games/2026_17_BAL_CIN"');
+  });
+
   it("shows the kickoff and each team's chance before a game", () => {
     const card = text(PENDING);
 

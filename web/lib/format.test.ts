@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { kickoffDay, kickoffTime, nickname, percent } from "@/lib/format";
+import type { Game } from "@/lib/api";
+import { chances, kickoffDay, kickoffTime, nickname, percent } from "@/lib/format";
+
+describe("chances", () => {
+  it("add to 100 for an away pick on a rounding edge", () => {
+    const game = { pick: "BAL", home_team: "CIN", confidence: 0.705 } as Game;
+    const { away, home } = chances(game);
+
+    expect(away + home).toBe(100);
+    expect(away).toBe(Math.round(70.5));
+  });
+});
 
 describe("percent", () => {
   it("rounds to a whole percent", () => {
