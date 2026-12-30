@@ -1,9 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FactorChart } from "@/components/FactorChart";
+import { Section } from "@/components/Section";
 import { TeamComparison } from "@/components/TeamComparison";
 import { type GameDetail, getApi } from "@/lib/api";
-import { chances, isTossUp, kickoffDay, kickoffTime, nickname, percent, teamName } from "@/lib/format";
+import {
+  chances,
+  isTossUp,
+  kickoffDay,
+  kickoffTime,
+  nickname,
+  percent,
+  teamName,
+} from "@/lib/format";
 import { TEAMS } from "@/lib/teams";
 
 function Team({ game, side }: { game: GameDetail; side: "away" | "home" }) {
@@ -36,15 +45,6 @@ function vegasLine(game: GameDetail) {
   return `${teamName(game, game.vegas_pick)} by ${Math.abs(game.spread_line)}`;
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="rounded-xl border border-border bg-surface p-5">
-      <h2 className="mb-3 text-lg font-semibold">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
 export default async function GamePage({ params }: PageProps<"/games/[id]">) {
   const { id } = await params;
   const game = await getApi<GameDetail>(`/api/v1/games/${encodeURIComponent(id)}`);
@@ -64,8 +64,11 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
   const neutral = game.factors?.some((factor) => factor.factor === "neutral site");
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      <Link href={`/?week=${game.week}`} className="inline-block text-sm text-muted hover:text-text">
+    <div className="space-y-4">
+      <Link
+        href={`/?week=${game.week}`}
+        className="inline-block text-sm text-muted hover:text-text"
+      >
         ← Week {game.week}
       </Link>
 
@@ -104,34 +107,37 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
         </div>
       </section>
 
-      <Section title="The explanation">
-        {game.explanation ? (
-          <>
-            <p className="leading-relaxed">{game.explanation}</p>
-            <p className="mt-3 text-sm text-muted">
-              Written by Claude from the model&apos;s numbers. It doesn&apos;t make the pick.
-            </p>
-          </>
-        ) : (
-          <p className="text-muted">No explanation for this pick yet.</p>
-        )}
-      </Section>
-
-      <Section title="Why this pick">
-        {game.factors ? (
-          <FactorChart game={game} factors={game.factors} />
-        ) : (
-          <p className="text-muted">The factors weren&apos;t saved for this pick.</p>
-        )}
-      </Section>
-
-      <Section title="Side by side">
-        {game.stats ? (
-          <TeamComparison game={game} stats={game.stats} />
-        ) : (
-          <p className="text-muted">The team numbers weren&apos;t saved for this pick.</p>
-        )}
-      </Section>
+      {/* the two cards in the top row stretch to the same height */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Section title="The Explanation">
+          {game.explanation ? (
+            <>
+              <p className="leading-relaxed">{game.explanation}</p>
+              <p className="mt-3 text-sm text-muted">
+                Written by Claude from the model&apos;s numbers. It doesn&apos;t make the pick.
+              </p>
+            </>
+          ) : (
+            <p className="text-muted">No explanation for this pick yet.</p>
+          )}
+        </Section>
+        <Section title="Why This Pick">
+          {game.factors ? (
+            <FactorChart game={game} factors={game.factors} />
+          ) : (
+            <p className="text-muted">The factors weren&apos;t saved for this pick.</p>
+          )}
+        </Section>
+        <div className="lg:col-span-2">
+          <Section title="Side By Side">
+            {game.stats ? (
+              <TeamComparison game={game} stats={game.stats} />
+            ) : (
+              <p className="text-muted">The team numbers weren&apos;t saved for this pick.</p>
+            )}
+          </Section>
+        </div>
+      </div>
     </div>
   );
 }

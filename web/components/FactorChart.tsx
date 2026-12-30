@@ -39,8 +39,8 @@ export function FactorChart({ game, factors }: { game: Game; factors: Factor[] }
         })}
       </ul>
       <p className="mt-4 text-sm text-muted">
-        Blue bars favor the pick and gray bars favor the other team. Very small factors are
-        left out.
+        Blue bars favor the pick and gray bars favor the other team. Only the biggest factors
+        are shown, so the explanation may mention others.
       </p>
     </>
   );

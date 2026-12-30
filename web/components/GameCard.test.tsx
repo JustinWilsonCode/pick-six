@@ -42,7 +42,7 @@ describe("GameCard", () => {
   it("shows the kickoff and each team's chance before a game", () => {
     const card = text(PENDING);
 
-    expect(card).toContain("8:15 PM ET");
+    expect(card).toContain("Thu 8:15 PM ET");
     expect(card).toContain("Ravens 29%");
     expect(card).toContain("Bengals PICK 71%");
     expect(card).toContain("Vegas: Bengals");
@@ -75,7 +75,7 @@ describe("GameCard", () => {
   it("shows the score and that the model was right", () => {
     const card = text({ ...FINAL, winner: "CIN", model_correct: true });
 
-    expect(card).toContain("Final ✓ Correct");
+    expect(card).toContain("Final · Thu ✓ Correct");
     expect(card).toContain("Bengals PICK 24");
     expect(card).toContain("Model had Bengals at 71%");
   });

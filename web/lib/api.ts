@@ -45,11 +45,22 @@ export type GameDetail = Game & {
 
 export type GameList = { season: number; week: number; games: Game[] };
 
-// only the parts of the record the home page needs, for now
+export type Totals = {
+  picks: number;
+  judged: number;
+  model_correct: number;
+  vegas_correct: number;
+  model_brier: number | null;
+  disagreements: number;
+  disagreements_judged: number;
+  model_correct_on_disagreements: number;
+  vegas_correct_on_disagreements: number;
+};
+
 export type SeasonRecord = {
   season: number;
-  total: { judged: number; model_correct: number; vegas_correct: number };
-  weeks: { week: number }[];
+  total: Totals;
+  weeks: (Totals & { week: number })[];
 };
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";

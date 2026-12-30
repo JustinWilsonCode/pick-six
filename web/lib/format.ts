@@ -42,6 +42,16 @@ export function kickoffDay(kickoff: string): string {
   return DAY.format(new Date(kickoff));
 }
 
+const WEEKDAY = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  weekday: "short",
+});
+
+/** A kickoff's short day in Eastern time, such as "Thu". */
+export function kickoffWeekday(kickoff: string): string {
+  return WEEKDAY.format(new Date(kickoff));
+}
+
 /** The time of a kickoff in Eastern time, such as "8:15 PM ET". */
 export function kickoffTime(kickoff: string): string {
   return `${TIME.format(new Date(kickoff))} ET`;

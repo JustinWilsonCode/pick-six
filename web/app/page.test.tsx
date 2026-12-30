@@ -24,7 +24,7 @@ describe("Home", () => {
     expect(getApi).toHaveBeenLastCalledWith("/api/v1/games?week=18");
 
     getApi.mockResolvedValueOnce(RECORD).mockResolvedValueOnce({ ...GAMES, week: 17 });
-    expect(await page({ week: "17" })).toContain("Week 17 picks");
+    expect(await page({ week: "17" })).toContain("Week 17 Picks");
     expect(getApi).toHaveBeenLastCalledWith("/api/v1/games?week=17");
   });
 
@@ -43,17 +43,15 @@ describe("Home", () => {
     status: "pending",
   });
 
-  it("sums up the week and heads each day", async () => {
+  it("sums up the week", async () => {
     const games = [game("1", 10, 0.52, true), game("2", 10, 0.9), game("3", 11, 0.7)];
     getApi.mockResolvedValueOnce(RECORD).mockResolvedValueOnce({ ...GAMES, games });
 
     const shown = await page();
 
-    expect(shown).toContain("Season record No results yet");
-    expect(shown).toContain("Toss-ups 1 of 3");
-    expect(shown).toContain("Disagreements with Vegas 1 of 3");
-    expect(shown.match(/Sunday, Jan 10/g)).toHaveLength(1);
-    expect(shown.indexOf("Sunday, Jan 10")).toBeLessThan(shown.indexOf("Monday, Jan 11"));
+    expect(shown).toContain("Season Record No results yet");
+    expect(shown).toContain("Toss-Ups 1 of 3");
+    expect(shown).toContain("Disagreements With Vegas 1 of 3");
   });
 
   it("shows the season record once games are judged", async () => {
@@ -62,7 +60,7 @@ describe("Home", () => {
 
     const shown = await page();
 
-    expect(shown).toContain("Season record 10 of 16 Vegas favorite: 11 of 16");
+    expect(shown).toContain("Season Record 10 of 16 Vegas favorite: 11 of 16");
   });
 
   it.each(["3", "abc", ""])("says there are no picks for week %j", async (week) => {

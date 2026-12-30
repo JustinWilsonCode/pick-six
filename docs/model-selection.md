@@ -20,6 +20,12 @@ Each model was tried with a basic and an extended set of features. The extended 
 
 For log loss and Brier score, lower is better.
 
+## Known weakness: home field
+
+Home teams have won less often lately: 57.6% of games from 1999 to 2018, and 52.7% from 2019 to 2022 (neutral sites left out). Predicting each season from 2018 to 2022 from earlier ones, the model gave home teams 57.5% on average, and they won 54.0%.
+
+Training on only the last 6, 10 or 15 seasons, or halving a season's weight every 4 or 8 years, changed the 2013-2022 log loss by less than 0.002 (from 0.6234). That is too little to justify a change, so the model is unchanged. The test games played no part in this check.
+
 ## Why logistic regression
 
 - It had the best log loss when choosing. Log loss rewards good probabilities, which matter because each pick is shown with a confidence.

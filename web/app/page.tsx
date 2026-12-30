@@ -1,21 +1,10 @@
 import Link from "next/link";
 import { GameCard } from "@/components/GameCard";
 import { Summary } from "@/components/Summary";
-import { type Game, type GameList, getApi, type SeasonRecord } from "@/lib/api";
-import { kickoffDay } from "@/lib/format";
+import { type GameList, getApi, type SeasonRecord } from "@/lib/api";
 
 function Message({ text }: { text: string }) {
   return <p className="py-16 text-center text-muted">{text}</p>;
-}
-
-/** The games under each day's name. They arrive in kickoff order. */
-function byDay(games: Game[]) {
-  const days = new Map<string, Game[]>();
-  for (const game of games) {
-    const day = kickoffDay(game.kickoff);
-    days.set(day, [...(days.get(day) ?? []), game]);
-  }
-  return [...days];
 }
 
 export default async function Home({ searchParams }: PageProps<"/">) {
@@ -35,7 +24,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Week {list.week} picks</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Week {list.week} Picks</h1>
           <p className="mt-1 text-muted">
             A model&apos;s NFL picks for the {list.season} season, checked against the Vegas favorite.
           </p>
@@ -58,16 +47,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         )}
       </div>
       <Summary total={record.total} games={list.games} />
-      {byDay(list.games).map(([day, games]) => (
-        <section key={day} className="mb-8">
-          <h2 className="mb-3 text-lg font-semibold">{day}</h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {games.map((game) => (
-              <GameCard key={game.game_id} game={game} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {list.games.map((game) => (
+          <GameCard key={game.game_id} game={game} />
+        ))}
+      </div>
     </>
   );
 }
