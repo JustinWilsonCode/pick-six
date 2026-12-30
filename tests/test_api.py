@@ -7,12 +7,17 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
+from test_factors import random_games
 from test_record import AWAY_WON, HOME_WON, TIE, game, save
 from test_record import GAMES as RECORD_GAMES
+from test_stats import game as dataset_game
 
 from api.main import app, get_store
 from api.store import Store
 from ml import explain, record
+from ml.factors import pick_factors
+from ml.stats import pick_stats
+from ml.train import train
 
 KICKOFF = "2025-09-07T13:00:00-04:00"
 MADE_AT = "2025-09-02T09:00:00-04:00"
@@ -592,3 +597,105 @@ def test_an_explanation_written_by_ml_explain_is_shown(client, tmp_path):
     explain.main(picks_dir=tmp_path / "picks", client=fake, now=datetime.fromisoformat(MADE_AT))
 
     assert detail(client, EXPLAINED_ID)["explanation"] == "From the fake."
+
+
+FACTOR = {"factor": "rest", "favors": "KC", "push": 0.3}
+TEAM = {
+    "record": "10-5",
+    "elo_rating": 1600,
+    "elo_rank": "5th of 32",
+    "points_per_game_last_5": 24.2,
+    "points_allowed_per_game_last_5": 17.0,
+    "quarterback": "Made Up",
+    "quarterback_rank": "3rd of 32",
+}
+NUMBERS = {"factors": [FACTOR], "stats": {"home": TEAM, "away": TEAM}}
+
+
+def with_numbers(**changes):
+    """A pick with complete factors and stats, as JSON text."""
+    saved_text = {column: json.dumps(value) for column, value in NUMBERS.items()}
+    return explained(**saved_text | changes)
+
+
+def test_game_detail_has_the_saved_factors_and_stats(client, tmp_path):
+    write(tmp_path, [with_numbers()])
+
+    result = detail(client, EXPLAINED_ID)
+
+    assert {column: result[column] for column in NUMBERS} == NUMBERS
+
+
+def test_the_list_leaves_out_factors_and_stats(client, tmp_path):
+    write(tmp_path, [with_numbers()])
+
+    listed = client.get("/api/v1/games").json()["games"][0]
+
+    assert not NUMBERS.keys() & listed.keys()
+
+
+def assert_only_null(client, column):
+    """The game is served, with this one of factors and stats null and the other intact."""
+    result = detail(client, EXPLAINED_ID)
+
+    assert {name: result[name] for name in NUMBERS} == NUMBERS | {column: None}
+
+
+@pytest.mark.parametrize("column", ["factors", "stats"])
+def test_numbers_from_a_missing_column_are_null(client, tmp_path, column):
+    write(tmp_path, [with_numbers()])
+    path = tmp_path / "picks" / "2025.csv"
+    pd.read_csv(path).drop(columns=column).to_csv(path, index=False)
+
+    assert_only_null(client, column)
+
+
+@pytest.mark.parametrize(
+    "column, value",
+    [
+        ("factors", None),
+        ("factors", "not json"),
+        ("factors", "5"),
+        ("factors", json.dumps(FACTOR)),  # not in a list
+        ("factors", json.dumps([{"factor": "rest", "favors": "KC"}])),
+        ("factors", json.dumps([FACTOR | {"push": "hard"}])),
+        ("stats", None),
+        ("stats", "not json"),
+        ("stats", "[]"),
+        ("stats", json.dumps({"home": TEAM})),
+        ("stats", json.dumps({"home": TEAM, "away": {"record": "0-1"}})),
+        ("stats", json.dumps({"home": TEAM, "away": TEAM | {"elo_rating": "high"}})),
+        ("factors", json.dumps([FACTOR | {"push": float("nan")}])),
+        (
+            "stats",
+            json.dumps({"home": TEAM, "away": TEAM | {"points_per_game_last_5": float("inf")}}),
+        ),
+    ],
+)
+def test_unusable_numbers_are_null(client, tmp_path, column, value):
+    write(tmp_path, [with_numbers(**{column: value})])
+
+    assert_only_null(client, column)
+
+
+def test_factors_written_by_pick_factors_are_returned_unchanged(client, tmp_path):
+    games = random_games(40, seed=0).assign(home_team="KC", away_team="DAL")
+    games["home_win"] = (games.elo_diff > 0).astype(int)
+    [factors] = pick_factors(train(games), games.head(1))
+    write(tmp_path, [explained(factors=json.dumps(factors))])
+
+    assert factors  # an empty list would prove nothing
+    assert detail(client, EXPLAINED_ID)["factors"] == factors
+
+
+def test_stats_written_by_pick_stats_are_returned_unchanged(client, tmp_path):
+    row = dataset_game(
+        "KC", "DAL", None, None, week=1, home_qb_name="Made Up", away_qb_name=None
+    )  # the away starter is a guess
+    [text] = pick_stats(pd.DataFrame([row]), 2025, 1).values()
+    write(tmp_path, [explained(stats=text)])
+
+    stats = detail(client, EXPLAINED_ID)["stats"]
+
+    assert stats == json.loads(text)
+    assert (stats["away"]["quarterback"], stats["away"]["quarterback_rank"]) == (None, None)

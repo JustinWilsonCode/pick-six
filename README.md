@@ -114,7 +114,7 @@ Then open http://127.0.0.1:8000/docs to see and try each endpoint. The API only 
 | Endpoint | Returns |
 |---|---|
 | `GET /api/v1/games` | The latest week's picks; `?week=` for an earlier week |
-| `GET /api/v1/games/{game_id}` | One game in detail, with its explanation |
+| `GET /api/v1/games/{game_id}` | One game in detail: its explanation, the factors behind the pick and both teams' numbers |
 | `GET /api/v1/record` | The season's record against Vegas |
 | `GET /health` | Whether the service is running |
 | `GET /ready` | Whether the data files can be read |
