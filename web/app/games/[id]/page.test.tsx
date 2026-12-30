@@ -66,7 +66,7 @@ describe("GamePage", () => {
     expect(shown).toContain("Vegas: Bengals by 10.5");
     expect(shown).toContain("Pick made Tuesday, Dec 29");
     expect(shown).toContain("The Bengals are the stronger team.");
-    expect(shown).toContain("Team rating · strong, favors Bengals");
+    expect(shown).toContain("Team Rating · strong, favors Bengals");
     expect(shown).toContain("5-9-1 Record 10-5");
     expect(shown).toContain("Not confirmed Quarterback Joe Burrow");
     expect(shown).not.toMatch(/guessed|Final|Differs/);

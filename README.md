@@ -4,7 +4,11 @@
 
 Predicts NFL game winners, shows where the model disagrees with Vegas, and explains each pick in plain English.
 
-> **Status:** in development. The website shows each week's picks and why the model made them; record pages are next.
+> **Status:** in development. The model, API and website run locally; deployment is next.
+
+![The week's picks, with disagreements with Vegas highlighted](docs/home.png)
+
+![One game: the explanation and the factors behind the pick](docs/game.png)
 
 ## Roadmap
 
@@ -14,12 +18,12 @@ Predicts NFL game winners, shows where the model disagrees with Vegas, and expla
 - [x] Compare picks with the Vegas spread
 - [x] Serve predictions through an API
 - [x] Explain each pick with the Claude API
-- [ ] Build the website
+- [x] Build the website
 - [ ] Package with Docker and deploy to AWS
 
-## Planned tech stack
+## Tech stack
 
-Python, pandas, scikit-learn, FastAPI, Next.js, Docker and AWS.
+Python, pandas, scikit-learn, FastAPI, Next.js, TypeScript and Tailwind CSS. Docker and AWS are planned.
 
 ## Project layout
 
@@ -129,9 +133,9 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 to see each week's picks; click a game for the reasons behind it. The site expects the API at http://127.0.0.1:8000; to change that, copy `web/.env.example` to `web/.env.local`.
+Open http://localhost:3000 to see each week's picks; click a game for the reasons behind it. The site also has the season record and a page about the model. The site expects the API at http://127.0.0.1:8000; to change that, copy `web/.env.example` to `web/.env.local`.
 
-The checks are `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Team logos are loaded from ESPN and are not stored here. This project is not affiliated with the NFL.
+The checks are `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. The site loads team logos from ESPN; this repository holds no logo files, though they appear in the screenshots. This project is not affiliated with the NFL.
 
 ## Model
 
@@ -143,10 +147,12 @@ python -m ml.train
 
 It trains on 1999-2022 and tests on games from 2023 to November 15, 2026:
 
-| | Accuracy on 1,004 test games |
-|---|---|
-| This model (logistic regression) | 64.0% |
-| Vegas favorite | 68.0% |
+| On 1,004 test games | Accuracy | Log loss | Brier score |
+|---|---|---|---|
+| This model (logistic regression) | 64.0% | 0.6226 | 0.2172 |
+| Vegas favorite | 68.0% | | |
+
+For log loss and Brier score, lower is better. The spread gives a favorite but no probability, so Vegas has neither.
 
 The test uses the quarterbacks who actually started, while upcoming games rely on a listed or guessed starter, so live accuracy may be lower. The Vegas figure comes from the original project; the record above covers only picks made with this repository. The model does not beat Vegas, and it doesn't see the point spread. NFLverse sometimes revises past data, so a fresh download may give slightly different numbers. See [model selection](docs/model-selection.md) for how the model was chosen.
 

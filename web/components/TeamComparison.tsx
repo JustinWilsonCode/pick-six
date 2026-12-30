@@ -3,11 +3,11 @@ import { teamName } from "@/lib/format";
 
 const ROWS: [string, (team: TeamStats) => string][] = [
   ["Record", (team) => team.record],
-  ["Elo rating", (team) => `${team.elo_rating} (${team.elo_rank})`],
-  ["Points per game, last 5", (team) => team.points_per_game_last_5.toFixed(1)],
-  ["Points allowed, last 5", (team) => team.points_allowed_per_game_last_5.toFixed(1)],
+  ["Elo Rating", (team) => `${team.elo_rating} (${team.elo_rank})`],
+  ["Points Per Game, Last 5", (team) => team.points_per_game_last_5.toFixed(1)],
+  ["Points Allowed, Last 5", (team) => team.points_allowed_per_game_last_5.toFixed(1)],
   ["Quarterback", (team) => team.quarterback ?? "Not confirmed"],
-  ["Quarterback rank", (team) => team.quarterback_rank ?? "–"],
+  ["Quarterback Rank", (team) => team.quarterback_rank ?? "–"],
 ];
 
 type Props = { game: Game; stats: { home: TeamStats; away: TeamStats } };

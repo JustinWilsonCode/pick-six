@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Game } from "@/lib/api";
-import { chances, kickoffDay, kickoffTime, nickname, percent } from "@/lib/format";
+import { chances, kickoffDay, kickoffTime, kickoffWeekday, nickname, percent } from "@/lib/format";
 
 describe("chances", () => {
   it("add to 100 for an away pick on a rounding edge", () => {
@@ -28,6 +28,7 @@ describe("kickoff day and time", () => {
   it("are converted from other time zones", () => {
     // Monday in UTC, still Sunday evening in the east
     expect(kickoffDay("2027-01-04T01:15:00Z")).toBe("Sunday, Jan 3");
+    expect(kickoffWeekday("2027-01-04T01:15:00Z")).toBe("Sun");
     expect(kickoffTime("2027-01-04T01:15:00Z")).toBe("8:15 PM ET");
   });
 });
