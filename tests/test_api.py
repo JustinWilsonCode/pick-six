@@ -17,6 +17,7 @@ from api.store import Store
 from ml import explain, record
 from ml.factors import pick_factors
 from ml.stats import pick_stats
+from ml.teams import TEAMS
 from ml.train import train
 
 KICKOFF = "2025-09-07T13:00:00-04:00"
@@ -699,3 +700,36 @@ def test_stats_written_by_pick_stats_are_returned_unchanged(client, tmp_path):
 
     assert stats == json.loads(text)
     assert (stats["away"]["quarterback"], stats["away"]["quarterback_rank"]) == (None, None)
+
+
+def names(game):
+    return game["away_team_name"], game["home_team_name"]
+
+
+def test_both_endpoints_give_the_full_team_names(client, tmp_path):
+    write(tmp_path, [explained()])
+
+    listed = client.get("/api/v1/games").json()["games"][0]
+
+    assert names(listed) == ("Dallas Cowboys", "Kansas City Chiefs")
+    assert names(detail(client, EXPLAINED_ID)) == ("Dallas Cowboys", "Kansas City Chiefs")
+
+
+def test_an_unknown_team_code_is_its_own_name(client, tmp_path):
+    write(tmp_path, [explained(away_team="XYZ")])
+
+    listed = client.get("/api/v1/games").json()["games"][0]
+
+    assert names(listed) == ("XYZ", "Kansas City Chiefs")
+    assert names(detail(client, EXPLAINED_ID)) == ("XYZ", "Kansas City Chiefs")
+
+
+# the 32 codes NFLverse uses today, listed here so that one dropped from TEAMS is noticed
+CURRENT_CODES = """
+    ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC
+    LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS
+""".split()
+
+
+def test_every_current_team_code_has_a_name():
+    assert [code for code in CURRENT_CODES if not TEAMS.get(code)] == []
