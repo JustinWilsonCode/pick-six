@@ -47,6 +47,18 @@ def tally(games):
     return len(judged), model, vegas
 
 
+def brier(games):
+    """How far off the model's probabilities were: 0 is perfect, 0.25 is a coin flip.
+
+    Vegas has no probability saved, so only the model gets one.
+    """
+    finished = games[games.winner.notna()]
+    if finished.empty:
+        return None
+    home_won = finished.winner == finished.home_team
+    return float(((finished.home_win_probability - home_won) ** 2).mean())
+
+
 def totals(games):
     """The record for a set of games. The report and the API both use these counts."""
     split = games[games.disagree]
@@ -57,6 +69,7 @@ def totals(games):
         "judged": judged,
         "model_correct": model,
         "vegas_correct": vegas,
+        "model_brier": brier(games),
         "disagreements": len(split),
         "disagreements_judged": split_judged,
         "model_correct_on_disagreements": split_model,
@@ -75,6 +88,7 @@ def summary_row(label, games):
         counts["picks"],
         of("model_correct", "judged"),
         of("vegas_correct", "judged"),
+        "-" if counts["model_brier"] is None else f"{counts['model_brier']:.3f}",
         counts["disagreements"],
         of("model_correct_on_disagreements", "disagreements_judged"),
         of("vegas_correct_on_disagreements", "disagreements_judged"),
@@ -99,9 +113,12 @@ def report(scored, season):
         "the spread pick different winners. Ties and games with no favorite are left out of",
         "the right-or-wrong counts.",
         "",
-        "| Week | Picks | Model right | Vegas right | Disagreements | Model right there "
-        "| Vegas right there |",
-        "|---|---|---|---|---|---|---|",
+        "The Brier score measures how far off the model's probabilities were, on every",
+        "finished game with a winner. Lower is better; calling every game 50-50 scores 0.25.",
+        "",
+        "| Week | Picks | Model right | Vegas right | Model Brier | Disagreements "
+        "| Model right there | Vegas right there |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     lines += [summary_row(week, games) for week, games in scored.groupby("week")]
     lines.append(summary_row("**Season**", scored))

@@ -99,7 +99,7 @@ This explains the latest week's games that haven't kicked off and saves the text
 python -m ml.record
 ```
 
-This compares the saved picks with the Vegas favorite, week by week, and lists the games where they disagree. See the [2026 record](picks/2026-record.md).
+This compares the saved picks with the Vegas favorite, week by week, adds the model's Brier score, and lists the games where they disagree. See the [2026 record](picks/2026-record.md).
 
 The comparison uses the spread saved with each pick, which can differ from the final line at kickoff. Running `ml.predict` closer to game time keeps it current.
 

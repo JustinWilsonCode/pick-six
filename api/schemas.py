@@ -87,6 +87,10 @@ class Totals(BaseModel):
     judged: int = Field(description="Finished games with a winner and a Vegas favorite")
     model_correct: int = Field(description="Out of judged")
     vegas_correct: int = Field(description="Out of judged")
+    model_brier: float | None = Field(
+        description="Brier score of the model's probabilities; lower is better. "
+        "Empty until a game has a winner"
+    )
     disagreements: int
     disagreements_judged: int
     model_correct_on_disagreements: int = Field(description="Out of disagreements_judged")
