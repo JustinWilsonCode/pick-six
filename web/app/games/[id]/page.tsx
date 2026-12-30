@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FactorChart } from "@/components/FactorChart";
 import { TeamComparison } from "@/components/TeamComparison";
 import { type GameDetail, getApi } from "@/lib/api";
-import { chances, kickoffDay, kickoffTime, nickname, percent, teamName } from "@/lib/format";
+import { chances, isTossUp, kickoffDay, kickoffTime, nickname, percent, teamName } from "@/lib/format";
 import { TEAMS } from "@/lib/teams";
 
 function Team({ game, side }: { game: GameDetail; side: "away" | "home" }) {
@@ -81,6 +81,7 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
           {game.status === "final" ? "Final · " : ""}
           {kickoffDay(game.kickoff)} · {kickoffTime(game.kickoff)}
           {neutral && " · Neutral site"}
+          {isTossUp(game) && " · Toss-up"}
         </p>
         <div className="grid grid-cols-2">
           <Team game={game} side="away" />

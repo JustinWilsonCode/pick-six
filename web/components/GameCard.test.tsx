@@ -56,6 +56,11 @@ describe("GameCard", () => {
     expect(card).toContain("Bengals PICK 52%");
   });
 
+  it("labels a pick under 55% as a toss-up", () => {
+    expect(text({ ...PENDING, confidence: 0.544 })).toContain("8:15 PM ET · Toss-up");
+    expect(text({ ...PENDING, confidence: 0.545 })).not.toContain("Toss-up");
+  });
+
   it("flags a disagreement with Vegas", () => {
     const card = text({ ...PENDING, vegas_pick: "BAL", disagreement: true });
 
