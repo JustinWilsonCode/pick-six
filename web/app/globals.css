@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Every color on the site. A second theme only has to replace these values. */
+@theme {
+  --color-background: #12151c;
+  --color-surface: #1b1f2a;
+  --color-border: #2b3140;
+  --color-text: #e8eaf0;
+  --color-muted: #9aa3b5;
+  --color-accent: #5b9dff;
+  --color-disagree: #f5b942;
+  --color-correct: #4ade80;
+  --color-wrong: #f87171;
+}
+
+:root {
+  color-scheme: dark; /* dark scrollbars and form controls */
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
