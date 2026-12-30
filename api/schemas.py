@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Status(BaseModel):
@@ -34,6 +34,37 @@ class Game(BaseModel):
     vegas_correct: bool | None
 
 
+class Factor(BaseModel):
+    # NaN or infinity would be sent as null, so treat them as unusable
+    model_config = ConfigDict(allow_inf_nan=False)
+
+    factor: str = Field(examples=["team rating"])
+    favors: str = Field(description="The team it pushed the model toward")
+    push: float = Field(description="How hard it pushed, in log-odds. Not a percentage")
+
+
+class TeamStats(BaseModel):
+    """One team's numbers as they stood before the game.
+
+    Ranks are among the teams playing that week, such as "5th of 32".
+    """
+
+    model_config = ConfigDict(allow_inf_nan=False)
+
+    record: str = Field(examples=["10-5"])
+    elo_rating: int = Field(description="Team strength rating; higher is better")
+    elo_rank: str
+    points_per_game_last_5: float
+    points_allowed_per_game_last_5: float
+    quarterback: str | None = Field(description="Empty if the starter had to be guessed")
+    quarterback_rank: str | None = Field(description="By the model's own quarterback rating")
+
+
+class GameStats(BaseModel):
+    home: TeamStats
+    away: TeamStats
+
+
 class GameDetail(Game):
     spread_line: float | None = Field(
         description="Spread saved with the pick. Positive means the home team is favored"
@@ -43,6 +74,10 @@ class GameDetail(Game):
     explanation: str | None = Field(
         description="The pick in plain English, written by Claude. Empty if none is saved"
     )
+    factors: list[Factor] | None = Field(
+        description="What pushed the model, strongest first. Empty if none are saved"
+    )
+    stats: GameStats | None = Field(description="Both teams' numbers. Empty if none are saved")
 
 
 class Totals(BaseModel):

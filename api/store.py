@@ -5,12 +5,16 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pandas as pd
+from pydantic import TypeAdapter
 
-from api.schemas import GameDetail
+from api.schemas import Factor, GameDetail, GameStats
 from ml.explain import saved_pick
 from ml.record import saved_seasons, score
 
 ROOT = Path(__file__).resolve().parents[1]  # the repository folder
+# these check saved JSON text against the response shapes
+FACTORS = TypeAdapter(list[Factor])
+STATS = TypeAdapter(GameStats)
 PICK_COLUMNS = {
     "season",
     "week",
@@ -55,12 +59,14 @@ class Store:
             rows = score(picks, scores).sort_values(["kickoff", "game_id"])
             explanations = self.explanations(season)
             # checking every value here means a damaged file is "not ready", not a crash
-            games = [
-                GameDetail.model_validate(
-                    to_record(row) | {"explanation": current_text(explanations, row)}
-                )
-                for row in rows.to_dict("records")
-            ]
+            games = []
+            for row in rows.to_dict("records"):
+                extras = {
+                    "explanation": current_text(explanations, row),
+                    "factors": saved_json(FACTORS, row.get("factors")),
+                    "stats": saved_json(STATS, row.get("stats")),
+                }
+                games.append(GameDetail.model_validate(to_record(row) | extras))
             return rows, games
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise NotReady(f"the {season} picks or games file can't be read") from error
@@ -85,6 +91,14 @@ def current_text(explanations, row):
     except (AttributeError, KeyError, TypeError, ValueError):
         pass  # none saved, or the entry or the pick lacks what is needed
     return None
+
+
+def saved_json(shape, text):
+    """A value saved as JSON text in the picks file, or None if it isn't usable."""
+    try:
+        return shape.validate_json(text)
+    except ValueError:  # blank, missing, damaged or not the expected shape
+        return None
 
 
 def to_record(row):
