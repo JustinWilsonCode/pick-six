@@ -15,6 +15,16 @@ export function chances(game: Game): { away: number; home: number } {
   return { away: 100 - home, home };
 }
 
+export const TOSS_UP_BELOW = 55; // percent
+
+/**
+ * The model barely leans either way: a shown chance under TOSS_UP_BELOW, the same line at which the
+ * written explanations call a game close to a toss-up.
+ */
+export function isTossUp(game: Game): boolean {
+  return Math.round(game.confidence * 100) < TOSS_UP_BELOW;
+}
+
 const DAY = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
   weekday: "long",

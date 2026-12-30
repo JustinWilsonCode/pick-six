@@ -116,6 +116,11 @@ describe("GamePage", () => {
     expect(shown).toContain("Vegas: no favorite");
   });
 
+  it("labels a toss-up", async () => {
+    expect(await page({ ...GAME, confidence: 0.51 })).toContain("8:15 PM ET · Toss-up");
+    expect(await page(GAME)).not.toContain("Toss-up");
+  });
+
   it("says what is missing", async () => {
     const shown = await page({ ...GAME, explanation: null, factors: null, stats: null });
 

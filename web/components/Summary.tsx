@@ -1,5 +1,5 @@
 import type { Game, SeasonRecord } from "@/lib/api";
-import { nickname, percent, teamName } from "@/lib/format";
+import { isTossUp, TOSS_UP_BELOW } from "@/lib/format";
 
 function Tile({ label, value, note }: { label: string; value: string; note: string }) {
   return (
@@ -14,7 +14,7 @@ function Tile({ label, value, note }: { label: string; value: string; note: stri
 /** Three headline numbers: the season so far, then two about the week shown. */
 export function Summary({ total, games }: { total: SeasonRecord["total"]; games: Game[] }) {
   const disagreements = games.filter((game) => game.disagreement).length;
-  const [top] = [...games].sort((a, b) => b.confidence - a.confidence);
+  const tossUps = games.filter(isTossUp).length;
 
   return (
     <section aria-label="Summary" className="mb-8 grid gap-4 sm:grid-cols-3">
@@ -27,13 +27,11 @@ export function Summary({ total, games }: { total: SeasonRecord["total"]; games:
             : "Fills in as games finish"
         }
       />
-      {top && (
-        <Tile
-          label="Most confident pick"
-          value={`${teamName(top, top.pick)} ${percent(top.confidence)}`}
-          note={`${nickname(top.away_team_name)} at ${nickname(top.home_team_name)}`}
-        />
-      )}
+      <Tile
+        label="Toss-ups"
+        value={`${tossUps} of ${games.length}`}
+        note={`Picks under ${TOSS_UP_BELOW}%`}
+      />
       <Tile
         label="Disagreements with Vegas"
         value={`${disagreements} of ${games.length}`}

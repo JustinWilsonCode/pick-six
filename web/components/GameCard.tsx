@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Game } from "@/lib/api";
-import { chances, kickoffTime, nickname, percent, teamName } from "@/lib/format";
+import { chances, isTossUp, kickoffTime, nickname, percent, teamName } from "@/lib/format";
 import { TEAMS } from "@/lib/teams";
 
 type Side = "away" | "home";
@@ -45,7 +45,10 @@ export function GameCard({ game }: { game: Game }) {
       }`}
     >
       <div className="mb-3 flex justify-between gap-2 text-sm text-muted">
-        <span>{final ? "Final" : kickoffTime(game.kickoff)}</span>
+        <span>
+          {final ? "Final" : kickoffTime(game.kickoff)}
+          {isTossUp(game) && " · Toss-up"}
+        </span>
         {game.model_correct === true && <span className="text-correct">✓ Correct</span>}
         {game.model_correct === false && <span className="text-wrong">✗ Wrong</span>}
       </div>
