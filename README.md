@@ -23,7 +23,7 @@ Predicts NFL game winners, shows where the model disagrees with Vegas, and expla
 
 ## Tech stack
 
-Python, pandas, scikit-learn, FastAPI, Next.js, TypeScript and Tailwind CSS. Docker and AWS are planned.
+Python, pandas, scikit-learn, FastAPI, Next.js, TypeScript, Tailwind CSS and Docker. AWS is planned.
 
 ## Project layout
 
@@ -35,6 +35,20 @@ Python, pandas, scikit-learn, FastAPI, Next.js, TypeScript and Tailwind CSS. Doc
 | `picks/` | Saved weekly picks |
 | `tests/` | pytest tests |
 | `docs/` | Notes and screenshots |
+
+## Run with Docker
+
+The quickest way to see the site: `compose.yaml` runs the API and website together. With [Docker](https://docs.docker.com/get-started/get-docker/) running:
+
+```bash
+git clone https://github.com/JustinWilsonCode/pick-six.git
+cd pick-six
+docker compose up --build
+```
+
+Then open http://localhost:3000. The API is at http://127.0.0.1:8000/docs. Press Ctrl+C to stop, or run `docker compose down` from another terminal.
+
+Each start downloads the current schedule and scores, so it needs an internet connection. The site shows the picks saved in `picks/`. Making new picks and explanations is done with Python, as described below.
 
 ## Development
 
