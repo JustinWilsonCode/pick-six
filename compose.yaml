@@ -1,0 +1,40 @@
+# Runs the whole site: docker compose up --build, then open http://localhost:3000
+name: pick-six
+
+services:
+  # downloads the schedule and scores, then exits
+  games:
+    image: pick-six-api
+    pull_policy: never # built here by the api service, not downloaded
+    command: ["python", "-c", "from ml.data import download_games; download_games('data')"]
+    volumes:
+      - data:/app/data
+    healthcheck:
+      disable: true
+
+  api:
+    image: pick-six-api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    volumes:
+      - data:/app/data:ro
+      - ./picks:/app/picks:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      games:
+        condition: service_completed_successfully
+
+  web:
+    build: web
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  data:

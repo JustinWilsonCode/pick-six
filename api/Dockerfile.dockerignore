@@ -1,0 +1,6 @@
+# Send Docker only what the API image copies, so .env and local data can't end up in it
+*
+!requirements.txt
+!ml/
+!api/
+**/__pycache__

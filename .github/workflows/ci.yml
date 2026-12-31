@@ -44,3 +44,24 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: docker compose up --build --detach
+
+      - name: Check the API is ready
+        run: >
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors
+          http://127.0.0.1:8000/ready
+
+      - name: Check the website lists games
+        run: |
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors \
+            --output home.html http://127.0.0.1:3000
+          grep --quiet 'href="/games/' home.html
+
+      - if: failure()
+        run: docker compose logs
