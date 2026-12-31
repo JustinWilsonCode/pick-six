@@ -81,5 +81,22 @@ jobs:
             --output home.html http://127.0.0.1:3000
           grep --quiet 'href="/games/' home.html
 
+      - name: Check the server scripts
+        run: bash -n deploy/setup.sh && bash -n deploy/refresh.sh
+
+      - name: Check the Caddy config with the real domain
+        run: >
+          docker compose -f compose.yaml -f compose.prod.yaml run --rm --no-deps caddy
+          caddy validate --config /etc/caddy/Caddyfile
+
+      - name: Check the public setup serves the site through Caddy
+        env:
+          SITE_ADDRESS: ":80" # plain HTTP, since there is no domain here
+        run: |
+          docker compose -f compose.yaml -f compose.prod.yaml up --detach
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors \
+            --output public.html http://127.0.0.1
+          grep --quiet 'href="/games/' public.html
+
       - if: failure()
-        run: docker compose logs
+        run: docker compose -f compose.yaml -f compose.prod.yaml logs
