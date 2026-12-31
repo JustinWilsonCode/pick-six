@@ -1,0 +1,5 @@
+# SITE_ADDRESS is set in compose.prod.yaml. A domain name here turns on HTTPS.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}

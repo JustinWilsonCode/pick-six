@@ -1,0 +1,33 @@
+# Extra settings for the public server, used together with compose.yaml. See docs/deployment.md.
+x-server: &server
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m # so logs can't fill the disk
+      max-file: "3"
+
+services:
+  db: *server
+  api: *server
+  web: *server
+
+  # the only service open to the internet; it gets and renews the HTTPS certificate itself
+  caddy:
+    <<: *server
+    image: caddy:2.11.9-alpine
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-picksixnfl.com, www.picksixnfl.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # the certificates
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:

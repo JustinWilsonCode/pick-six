@@ -8,6 +8,7 @@ Predicts NFL home-team wins, compares picks with the Vegas spread, and explains 
 - `api/`: FastAPI app (imports `ml`)
 - `web/`: Next.js app
 - `tests/`: pytest
+- `deploy/`: files for the public server
 - `docs/`: notes and screenshots
 - `picks/`: saved weekly picks; never edit a game's row after kickoff
 - `data/`, `models/`: downloaded data and the saved model (local only, not committed)

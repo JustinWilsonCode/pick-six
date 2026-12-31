@@ -35,6 +35,7 @@ Python, pandas, scikit-learn, FastAPI, Postgres, Next.js, TypeScript, Tailwind C
 | `web/` | Next.js app |
 | `picks/` | Saved weekly picks |
 | `tests/` | pytest tests |
+| `deploy/` | Files for the public server ([deployment](docs/deployment.md)) |
 | `docs/` | Notes and screenshots |
 
 ## Run with Docker
