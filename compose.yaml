@@ -12,18 +12,54 @@ services:
     healthcheck:
       disable: true
 
+  # no ports: only the other services can reach it
+  db:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_USER: pick_six
+      # a default for running on your own computer. To use another, set POSTGRES_PASSWORD in
+      # .env before the first run; an existing database keeps the password it was made with
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pick_six}
+      POSTGRES_DB: pick_six
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "pick_six", "-d", "pick_six"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # copies the picks and scores into the database, then exits
+  load:
+    image: pick-six-api
+    pull_policy: never
+    command: ["python", "-m", "api.load"]
+    environment:
+      DATABASE_URL: postgresql://pick_six@db:5432/pick_six
+      PGPASSWORD: ${POSTGRES_PASSWORD:-pick_six}
+    volumes:
+      - data:/app/data:ro
+      - ./picks:/app/picks:ro
+    healthcheck:
+      disable: true
+    depends_on:
+      games:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+
   api:
     image: pick-six-api
     build:
       context: .
       dockerfile: api/Dockerfile
-    volumes:
-      - data:/app/data:ro
-      - ./picks:/app/picks:ro
+    environment:
+      DATABASE_URL: postgresql://pick_six@db:5432/pick_six
+      PGPASSWORD: ${POSTGRES_PASSWORD:-pick_six}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
-      games:
+      load:
         condition: service_completed_successfully
 
   web:
@@ -38,3 +74,4 @@ services:
 
 volumes:
   data:
+  database:

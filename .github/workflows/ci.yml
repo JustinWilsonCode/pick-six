@@ -11,6 +11,19 @@ permissions:
 jobs:
   python:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.7-trixie
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 2s --health-retries 30
+    env:
+      # the database tests are skipped without this
+      TEST_DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/postgres
     steps:
       - uses: actions/checkout@v7
 
@@ -56,6 +69,11 @@ jobs:
         run: >
           curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors
           http://127.0.0.1:8000/ready
+
+      - name: Check the picks reached the database
+        run: |
+          rows=$(docker compose exec -T db psql -U pick_six -d pick_six -tAc 'SELECT count(*) FROM picks')
+          test "$rows" -gt 0
 
       - name: Check the website lists games
         run: |

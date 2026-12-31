@@ -24,7 +24,7 @@ Predicts NFL game winners, shows where the model disagrees with Vegas, and expla
 
 ## Tech stack
 
-Python, pandas, scikit-learn, FastAPI, Next.js, TypeScript, Tailwind CSS and Docker. AWS is planned.
+Python, pandas, scikit-learn, FastAPI, Postgres, Next.js, TypeScript, Tailwind CSS and Docker. AWS is planned.
 
 ## Project layout
 
@@ -39,7 +39,7 @@ Python, pandas, scikit-learn, FastAPI, Next.js, TypeScript, Tailwind CSS and Doc
 
 ## Run with Docker
 
-The quickest way to see the site: `compose.yaml` runs the API and website together. With [Docker](https://docs.docker.com/get-started/get-docker/) running:
+The quickest way to see the site: `compose.yaml` runs the database, API and website together. With [Docker](https://docs.docker.com/get-started/get-docker/) running:
 
 ```bash
 git clone https://github.com/JustinWilsonCode/pick-six.git
@@ -49,7 +49,13 @@ docker compose up --build
 
 Then open http://localhost:3000. The API is at http://127.0.0.1:8000/docs. Press Ctrl+C to stop, or run `docker compose down` from another terminal.
 
-Each start downloads the current schedule and scores, so it needs an internet connection. The site shows the picks saved in `picks/`. Making new picks and explanations is done with Python, as described below.
+Each start downloads the current schedule and scores, so it needs an internet connection, and copies them into Postgres with the picks saved in `picks/`. The files remain the record; the database is rebuilt from them. After making new picks, or to copy them again while the site is running:
+
+```bash
+docker compose run --rm load
+```
+
+Making new picks and explanations is done with Python, as described below.
 
 ## Development
 
@@ -79,6 +85,8 @@ ruff check .
 ruff format --check .
 pytest
 ```
+
+The database tests are skipped unless `TEST_DATABASE_URL` points to a Postgres database they may overwrite.
 
 ## Data
 
@@ -128,7 +136,7 @@ The comparison uses the spread saved with each pick, which can differ from the f
 uvicorn api.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs to see and try each endpoint. The API only reads the saved picks and scores, so run `ml.predict` or `ml.record` first to have data.
+Then open http://127.0.0.1:8000/docs to see and try each endpoint. The API only reads the saved picks and scores, so run `ml.predict` or `ml.record` first to have data. It reads the files unless `DATABASE_URL` points to a Postgres database filled by `python -m api.load`, using the tables in [schema.sql](api/schema.sql).
 
 | Endpoint | Returns |
 |---|---|

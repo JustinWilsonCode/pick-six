@@ -4,11 +4,13 @@ Run:  uvicorn api.main:app --reload    then open http://127.0.0.1:8000/docs
 """
 
 import logging
+import os
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
+from api.database import DatabaseStore
 from api.schemas import Error, GameDetail, GameList, SeasonRecord, Status
 from api.store import NotReady, Store
 from ml.record import totals
@@ -23,8 +25,9 @@ record = APIRouter(prefix="/api/v1", tags=["record"])
 
 
 def get_store():
-    """Where the files are. Tests replace this to use made-up ones."""
-    return Store()
+    """The database if DATABASE_URL is set, otherwise the files. Tests replace this."""
+    url = os.environ.get("DATABASE_URL")
+    return DatabaseStore(url) if url else Store()
 
 
 StoreDependency = Annotated[Store, Depends(get_store)]
