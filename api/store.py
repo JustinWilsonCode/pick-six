@@ -53,8 +53,8 @@ class Store:
     def load(self, season):
         """A season as a checked table, for counting, and as a list of games."""
         try:
-            picks = pd.read_csv(self.picks_dir / f"{season}.csv")
-            scores = pd.read_csv(self.data_dir / "games.csv")
+            picks = self.read_picks(season)
+            scores = self.read_scores()
             if picks.empty or not PICK_COLUMNS <= set(picks.columns):
                 raise ValueError("the picks file is empty or missing columns")
             rows = score(picks, scores).sort_values(["kickoff", "game_id"])
@@ -71,6 +71,12 @@ class Store:
             return rows, games
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise NotReady(f"the {season} picks or games file can't be read") from error
+
+    def read_picks(self, season):
+        return pd.read_csv(self.picks_dir / f"{season}.csv")
+
+    def read_scores(self):
+        return pd.read_csv(self.data_dir / "games.csv")
 
     def explanations(self, season):
         """The season's saved explanations. They are extra, so a problem only hides them."""
