@@ -19,7 +19,8 @@ Predicts NFL game winners, shows where the model disagrees with Vegas, and expla
 - [x] Serve predictions through an API
 - [x] Explain each pick with the Claude API
 - [x] Build the website
-- [ ] Package with Docker and deploy to AWS
+- [x] Package with Docker
+- [ ] Deploy to AWS
 
 ## Tech stack
 

@@ -30,7 +30,7 @@ Training on only the last 6, 10 or 15 seasons, or halving a season's weight ever
 
 - It had the best log loss when choosing. Log loss rewards good probabilities, which matter because each pick is shown with a confidence.
 - The three models are very close: one point of accuracy is about 10 of 1,004 games.
-- Each feature's contribution to a pick can be calculated directly (weight times scaled value), which the explanations will use. Overlapping features share credit, so a single weight can look counterintuitive.
+- Each feature's contribution to a pick can be calculated directly (weight times scaled value), which the explanations use. Overlapping features share credit, so a single weight can look counterintuitive.
 
 Random forest scored higher on test accuracy, but switching to it for that reason would mean choosing with the test games, and the test score would no longer be a fair estimate.
 
