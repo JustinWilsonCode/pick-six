@@ -21,7 +21,7 @@ cd pick-six
 bash deploy/setup.sh
 ```
 
-The script adds swap, installs Docker, writes a `.env` file with a random database password, starts the site and schedules the hourly refresh. Log out and back in afterwards to use `docker` without `sudo`.
+The script adds swap, installs Docker, writes a `.env` file with a random database password, downloads the images, starts the site and schedules the hourly refresh. Log out and back in afterwards to use `docker` without `sudo`.
 
 For another domain, add `SITE_ADDRESS=example.com` to `.env` and run `sudo docker compose up --detach`.
 
@@ -33,14 +33,15 @@ For another domain, add `SITE_ADDRESS=example.com` to `.env` and run `sudo docke
 bash deploy/refresh.sh
 ```
 
-**Code changes** need the images rebuilt:
+**Code changes:** the server doesn't build anything. Once the checks pass on `main`, [CI](../.github/workflows/ci.yml) publishes the API and website images to GitHub's container registry, tagged with the commit. Put a merged change live with [deploy.sh](../deploy/deploy.sh), using the full ID of its merge commit:
 
 ```bash
-git pull --ff-only
-docker compose up --detach --build
-docker compose restart caddy   # picks up changes to the Caddyfile
-docker image prune --force     # removes the old images, to save disk
+bash deploy/deploy.sh <full commit id>
 ```
+
+If a deploy fails, run it again with the previous commit, which it prints as "replacing ...". To **roll back**, run it with an earlier merge commit. That changes the images; the Compose files and picks stay at the latest `main`. Only commits whose CI `images` job passed have images: the picks job's commits don't, and neither do commits from before images were published.
+
+The images must be public so the server can download them without a password. Set that once for each package, under **Package settings**.
 
 If [setup.sh](../deploy/setup.sh) itself changed, such as the refresh schedule, run `bash deploy/setup.sh` again instead.
 
