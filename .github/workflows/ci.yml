@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# runs on main go one at a time, so an older commit can't be deployed after a newer one.
+# A pull request's older run is cancelled by its newer one
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   python:
     runs-on: ubuntu-latest
@@ -82,7 +88,9 @@ jobs:
           grep --quiet 'href="/games/' home.html
 
       - name: Check the server scripts
-        run: bash -n deploy/setup.sh && bash -n deploy/refresh.sh && bash -n deploy/deploy.sh
+        run: >
+          bash -n deploy/setup.sh && bash -n deploy/refresh.sh && bash -n deploy/deploy.sh &&
+          bash -n deploy/aws-access.sh && bash -n .github/scripts/deploy-server.sh
 
       - name: Check the Caddy config with the real domain
         run: >
@@ -108,8 +116,6 @@ jobs:
     needs: [python, web, docker]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04-arm # the server has an Arm processor
-    concurrency:
-      group: images # so two merges can't publish "latest" at the same time
     permissions:
       contents: read
       packages: write
@@ -137,3 +143,32 @@ jobs:
             docker tag "$image:$IMAGE_TAG" "$image:latest"
             docker push "$image:latest"
           done
+
+  # puts the new images live; see docs/deployment.md
+  deploy:
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production # limited to main; AWS only accepts sign-ins from it
+      url: https://picksixnfl.com
+    permissions:
+      contents: read
+      id-token: write # to sign in to AWS without a stored key
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-2
+
+      - name: Run deploy.sh on the server
+        env:
+          INSTANCE_ID: ${{ vars.INSTANCE_ID }}
+        run: bash .github/scripts/deploy-server.sh
+
+      - name: Check the site
+        run: >
+          curl --fail --silent --show-error --retry 10 --retry-delay 3 --retry-all-errors
+          --output /dev/null https://picksixnfl.com

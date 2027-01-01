@@ -9,7 +9,7 @@ flock 9
 
 previous=$(sed -n 's/^IMAGE_TAG=//p' .env)
 git pull --ff-only
-docker compose pull api web # stops here, changing nothing running, if the commit has no images
+docker compose pull --quiet api web # stops here, changing nothing running, if the commit has no images
 echo "replacing ${previous:-locally built images}"
 
 docker compose up --detach --no-build --wait
