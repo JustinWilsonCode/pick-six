@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Tile } from "@/components/Tile";
 import { type Game, type GameList, getApi, type SeasonRecord, type Totals } from "@/lib/api";
-import { nickname, percent, teamName } from "@/lib/format";
+import { nickname, percent, teamName, weekName } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Record · Pick Six" };
 
@@ -122,7 +122,7 @@ export default async function RecordPage() {
           <tr key={week.week}>
             <td>
               <Link href={`/?week=${week.week}`} className="text-accent">
-                Week {week.week}
+                {weekName(week.week)}
               </Link>
             </td>
             <td>{week.picks}</td>
@@ -141,7 +141,7 @@ export default async function RecordPage() {
         <Table headings={["Week", "Game", "Model", "Vegas", "Who Was Right"]}>
           {split.map((game) => (
             <tr key={game.game_id}>
-              <td>{game.week}</td>
+              <td>{weekName(game.week)}</td>
               <td>
                 <Link href={`/games/${game.game_id}`} className="text-accent">
                   {nickname(game.away_team_name)} at {nickname(game.home_team_name)}

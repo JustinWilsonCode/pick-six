@@ -43,6 +43,17 @@ describe("Home", () => {
     status: "pending",
   });
 
+  it("calls a playoff week by its round", async () => {
+    const weeks = [{ week: 18 }, { week: 19 }];
+    getApi.mockResolvedValueOnce({ ...RECORD, weeks }).mockResolvedValueOnce({ ...GAMES, week: 19 });
+
+    const shown = await page();
+
+    expect(shown).toContain("Wild Card Picks");
+    expect(shown).toContain("Week 18 Wild Card");
+    expect(shown).not.toContain("Week 19");
+  });
+
   it("sums up the week", async () => {
     const games = [game("1", 10, 0.52, true), game("2", 10, 0.9), game("3", 11, 0.7)];
     getApi.mockResolvedValueOnce(RECORD).mockResolvedValueOnce({ ...GAMES, games });

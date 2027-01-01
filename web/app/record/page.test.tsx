@@ -63,8 +63,16 @@ describe("RecordPage", () => {
     expect(shown).toContain("Model No results yet Fills in as games finish");
     expect(shown).toContain("0 of 1 such games decided");
     expect(shown).toContain("Week 17 16 – – – 1");
-    expect(shown).toContain("17 Saints at Falcons Falcons 52% Saints Not played yet");
+    expect(shown).toContain("Week 17 Saints at Falcons Falcons 52% Saints Not played yet");
     expect(shown).not.toContain("0 of 0");
+  });
+
+  it("calls a playoff week by its round", async () => {
+    const shown = await page(NOTHING, [22], [{ ...GAME, week: 22 }]);
+
+    expect(shown).toContain("Super Bowl 16");
+    expect(shown).toContain("Super Bowl Saints at Falcons");
+    expect(shown).not.toContain("Week 22");
   });
 
   it("shows the counts and the Brier score once games finish", async () => {

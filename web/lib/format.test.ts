@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Game } from "@/lib/api";
-import { chances, kickoffDay, kickoffTime, kickoffWeekday, nickname, percent } from "@/lib/format";
+import { chances, kickoffDay, kickoffTime, kickoffWeekday, nickname, percent, weekName } from "@/lib/format";
 
 describe("chances", () => {
   it("add to 100 for an away pick on a rounding edge", () => {
@@ -37,5 +37,18 @@ describe("nickname", () => {
   it("is the last word of a team's name", () => {
     expect(nickname("Jacksonville Jaguars")).toBe("Jaguars");
     expect(nickname("San Francisco 49ers")).toBe("49ers");
+  });
+});
+
+describe("weekName", () => {
+  it.each([
+    [1, "Week 1"],
+    [18, "Week 18"],
+    [19, "Wild Card"],
+    [20, "Divisional Round"],
+    [21, "Conference Championship"],
+    [22, "Super Bowl"],
+  ])("calls week %i %s", (week, name) => {
+    expect(weekName(week)).toBe(name);
   });
 });

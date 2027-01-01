@@ -62,6 +62,19 @@ export function nickname(teamName: string): string {
   return teamName.slice(teamName.lastIndexOf(" ") + 1);
 }
 
+// the weeks after an 18-week season, as NFLverse numbers them
+const PLAYOFF_ROUNDS: Record<number, string> = {
+  19: "Wild Card",
+  20: "Divisional Round",
+  21: "Conference Championship",
+  22: "Super Bowl",
+};
+
+/** 17 -> "Week 17", 22 -> "Super Bowl" */
+export function weekName(week: number): string {
+  return PLAYOFF_ROUNDS[week] ?? `Week ${week}`;
+}
+
 /** The nickname of the team in this game that has this code. */
 export function teamName(game: Game, code: string | null): string {
   return nickname(code === game.home_team ? game.home_team_name : game.away_team_name);

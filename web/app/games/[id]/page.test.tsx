@@ -72,6 +72,13 @@ describe("GamePage", () => {
     expect(shown).not.toMatch(/guessed|Final|Differs/);
   });
 
+  it("links back to a playoff round by its name", async () => {
+    const shown = await page({ ...GAME, week: 19 });
+
+    expect(shown).toContain("← Wild Card");
+    expect(shown).not.toContain("Week 19");
+  });
+
   it("shows a final score and whether the model was right", async () => {
     const shown = await page({
       ...GAME,
