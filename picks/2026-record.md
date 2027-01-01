@@ -9,12 +9,12 @@ finished game with a winner. Lower is better; calling every game 50-50 scores 0.
 
 | Week | Picks | Model right | Vegas right | Model Brier | Disagreements | Model right there | Vegas right there |
 |---|---|---|---|---|---|---|---|
-| 17 | 16 | - | - | - | 2 | - | - |
-| **Season** | 16 | - | - | - | 2 | - | - |
+| 17 | 16 | 1 of 1 | 1 of 1 | 0.086 | 2 | - | - |
+| **Season** | 16 | 1 of 1 | 1 of 1 | 0.086 | 2 | - | - |
 
 ## Disagreements
 
 | Week | Game | Model | Confidence | Vegas | Spread | Who was right |
 |---|---|---|---|---|---|---|
-| 17 | NO at ATL | ATL | 52% | NO | 3 | not played yet |
-| 17 | LV at ARI | ARI | 51% | LV | 5.5 | not played yet |
+| 17 | NO at ATL | ATL | 52% | NO | 2.5 | not played yet |
+| 17 | LV at ARI | ARI | 51% | LV | 4.5 | not played yet |

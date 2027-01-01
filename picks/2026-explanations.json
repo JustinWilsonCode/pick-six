@@ -119,7 +119,7 @@
       "pick": "KC",
       "home_win_probability": 0.311,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"KC\", \"push\": 0.632}, {\"factor\": \"home field\", \"favors\": \"LAC\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"KC\", \"push\": 0.21}, {\"factor\": \"quarterback\", \"favors\": \"KC\", \"push\": 0.202}, {\"factor\": \"recent scoring\", \"favors\": \"KC\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"KC\", \"push\": 0.016}, {\"factor\": \"rest\", \"favors\": \"KC\", \"push\": 0.001}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"KC\", \"push\": 0.632}, {\"factor\": \"home field\", \"favors\": \"LAC\", \"push\": 0.292}, {\"factor\": \"play efficiency\", \"favors\": \"KC\", \"push\": 0.214}, {\"factor\": \"quarterback\", \"favors\": \"KC\", \"push\": 0.202}, {\"factor\": \"recent scoring\", \"favors\": \"KC\", \"push\": 0.025}, {\"factor\": \"win record\", \"favors\": \"KC\", \"push\": 0.016}, {\"factor\": \"rest\", \"favors\": \"KC\", \"push\": 0.001}]",
       "stats": "{\"home\": {\"record\": \"3-12\", \"elo_rating\": 1386, \"elo_rank\": \"25th of 32\", \"points_per_game_last_5\": 21.2, \"points_allowed_per_game_last_5\": 24.8, \"quarterback\": \"Justin Herbert\", \"quarterback_rank\": \"18th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1608, \"elo_rank\": \"8th of 32\", \"points_per_game_last_5\": 17.4, \"points_allowed_per_game_last_5\": 17.0, \"quarterback\": \"Patrick Mahomes\", \"quarterback_rank\": \"6th of 32\"}}"
     }
   },
@@ -194,9 +194,9 @@
     "written_at": "2026-12-29T22:23:53+00:00",
     "saved_pick": {
       "pick": "BUF",
-      "home_win_probability": 0.101,
+      "home_win_probability": 0.102,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"BUF\", \"push\": 1.292}, {\"factor\": \"quarterback\", \"favors\": \"BUF\", \"push\": 0.628}, {\"factor\": \"home field\", \"favors\": \"MIA\", \"push\": 0.291}, {\"factor\": \"recent scoring\", \"favors\": \"BUF\", \"push\": 0.224}, {\"factor\": \"play efficiency\", \"favors\": \"BUF\", \"push\": 0.201}, {\"factor\": \"win record\", \"favors\": \"BUF\", \"push\": 0.078}, {\"factor\": \"rest\", \"favors\": \"BUF\", \"push\": 0.05}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"BUF\", \"push\": 1.292}, {\"factor\": \"quarterback\", \"favors\": \"BUF\", \"push\": 0.628}, {\"factor\": \"home field\", \"favors\": \"MIA\", \"push\": 0.292}, {\"factor\": \"recent scoring\", \"favors\": \"BUF\", \"push\": 0.22}, {\"factor\": \"play efficiency\", \"favors\": \"BUF\", \"push\": 0.203}, {\"factor\": \"win record\", \"favors\": \"BUF\", \"push\": 0.079}, {\"factor\": \"rest\", \"favors\": \"BUF\", \"push\": 0.05}]",
       "stats": "{\"home\": {\"record\": \"1-14\", \"elo_rating\": 1289, \"elo_rank\": \"31st of 32\", \"points_per_game_last_5\": 14.4, \"points_allowed_per_game_last_5\": 28.6, \"quarterback\": \"Kyle McCord\", \"quarterback_rank\": \"31st of 32\"}, \"away\": {\"record\": \"13-2\", \"elo_rating\": 1742, \"elo_rank\": \"1st of 32\", \"points_per_game_last_5\": 27.0, \"points_allowed_per_game_last_5\": 24.2, \"quarterback\": \"Josh Allen\", \"quarterback_rank\": \"2nd of 32\"}}"
     }
   },
@@ -253,7 +253,7 @@
       "pick": "CLE",
       "home_win_probability": 0.636,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"home field\", \"favors\": \"CLE\", \"push\": 0.291}, {\"factor\": \"team rating\", \"favors\": \"CLE\", \"push\": 0.236}, {\"factor\": \"recent scoring\", \"favors\": \"CLE\", \"push\": 0.095}, {\"factor\": \"quarterback\", \"favors\": \"IND\", \"push\": 0.034}, {\"factor\": \"play efficiency\", \"favors\": \"IND\", \"push\": 0.028}, {\"factor\": \"rest\", \"favors\": \"IND\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"CLE\", \"push\": 0.023}]",
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"CLE\", \"push\": 0.292}, {\"factor\": \"team rating\", \"favors\": \"CLE\", \"push\": 0.236}, {\"factor\": \"recent scoring\", \"favors\": \"CLE\", \"push\": 0.093}, {\"factor\": \"quarterback\", \"favors\": \"IND\", \"push\": 0.034}, {\"factor\": \"rest\", \"favors\": \"IND\", \"push\": 0.026}, {\"factor\": \"play efficiency\", \"favors\": \"IND\", \"push\": 0.025}, {\"factor\": \"win record\", \"favors\": \"CLE\", \"push\": 0.023}]",
       "stats": "{\"home\": {\"record\": \"8-7\", \"elo_rating\": 1450, \"elo_rank\": \"21st of 32\", \"points_per_game_last_5\": 20.0, \"points_allowed_per_game_last_5\": 16.6, \"quarterback\": \"Shedeur Sanders\", \"quarterback_rank\": \"28th of 32\"}, \"away\": {\"record\": \"4-11\", \"elo_rating\": 1367, \"elo_rank\": \"27th of 32\", \"points_per_game_last_5\": 19.4, \"points_allowed_per_game_last_5\": 24.2, \"quarterback\": \"Anthony Richardson\", \"quarterback_rank\": \"25th of 32\"}}"
     }
   },
@@ -318,77 +318,10 @@
     "written_at": "2026-12-29T22:23:56+00:00",
     "saved_pick": {
       "pick": "LA",
-      "home_win_probability": 0.417,
+      "home_win_probability": 0.416,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"LA\", \"push\": 0.393}, {\"factor\": \"home field\", \"favors\": \"TB\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"LA\", \"push\": 0.119}, {\"factor\": \"quarterback\", \"favors\": \"LA\", \"push\": 0.107}, {\"factor\": \"rest\", \"favors\": \"LA\", \"push\": 0.05}, {\"factor\": \"recent scoring\", \"favors\": \"TB\", \"push\": 0.034}, {\"factor\": \"win record\", \"favors\": \"TB\", \"push\": 0.008}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"LA\", \"push\": 0.393}, {\"factor\": \"home field\", \"favors\": \"TB\", \"push\": 0.292}, {\"factor\": \"play efficiency\", \"favors\": \"LA\", \"push\": 0.122}, {\"factor\": \"quarterback\", \"favors\": \"LA\", \"push\": 0.107}, {\"factor\": \"rest\", \"favors\": \"LA\", \"push\": 0.05}, {\"factor\": \"recent scoring\", \"favors\": \"TB\", \"push\": 0.034}, {\"factor\": \"win record\", \"favors\": \"TB\", \"push\": 0.009}]",
       "stats": "{\"home\": {\"record\": \"6-9\", \"elo_rating\": 1455, \"elo_rank\": \"19th of 32\", \"points_per_game_last_5\": 23.8, \"points_allowed_per_game_last_5\": 24.6, \"quarterback\": \"Baker Mayfield\", \"quarterback_rank\": \"15th of 32\"}, \"away\": {\"record\": \"8-7\", \"elo_rating\": 1593, \"elo_rank\": \"9th of 32\", \"points_per_game_last_5\": 18.2, \"points_allowed_per_game_last_5\": 20.0, \"quarterback\": \"Matthew Stafford\", \"quarterback_rank\": \"8th of 32\"}}"
-    }
-  },
-  "2026_17_MIN_NYJ": {
-    "facts": {
-      "game": "Minnesota Vikings at New York Jets",
-      "played at a neutral site": false,
-      "pick": "Minnesota Vikings",
-      "chance": "56%",
-      "a starting quarterback is a guess": false,
-      "factors, strongest first": [
-        {
-          "factor": "team rating",
-          "favors": "Minnesota Vikings",
-          "strength": "strong"
-        },
-        {
-          "factor": "home field",
-          "favors": "New York Jets",
-          "strength": "strong"
-        },
-        {
-          "factor": "play-by-play stats in the model",
-          "favors": "Minnesota Vikings",
-          "strength": "moderate"
-        },
-        {
-          "factor": "recent scoring",
-          "favors": "New York Jets",
-          "strength": "moderate"
-        },
-        {
-          "factor": "quarterback",
-          "favors": "Minnesota Vikings",
-          "strength": "slight"
-        }
-      ],
-      "Elo points added for playing at home": 48,
-      "team numbers": {
-        "New York Jets": {
-          "record": "6-9",
-          "elo_rating": 1440,
-          "elo_rank": "22nd of 32",
-          "points_per_game_last_5": 28.2,
-          "points_allowed_per_game_last_5": 14.8,
-          "quarterback": "Geno Smith",
-          "quarterback_rank": "19th of 32"
-        },
-        "Minnesota Vikings": {
-          "record": "10-5",
-          "elo_rating": 1577,
-          "elo_rank": "10th of 32",
-          "points_per_game_last_5": 20.4,
-          "points_allowed_per_game_last_5": 16.8,
-          "quarterback": "Kirk Cousins",
-          "quarterback_rank": "13th of 32"
-        }
-      }
-    },
-    "text": "The model gives the Minnesota Vikings a 56% chance to win, mostly because they're the stronger team overall, with a 1577 Elo rating (10th of 32) against the Jets' 1440 (22nd). New York pushes back hard, getting 48 Elo points for playing at home and scoring 28.2 points per game over its last five to Minnesota's 20.4. Kirk Cousins adds a slight Vikings edge, ranking 13th in the model's quarterback ratings to Geno Smith's 19th.",
-    "model": "claude-opus-5-6",
-    "written_at": "2026-12-29T22:23:58+00:00",
-    "saved_pick": {
-      "pick": "MIN",
-      "home_win_probability": 0.444,
-      "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"MIN\", \"push\": 0.393}, {\"factor\": \"home field\", \"favors\": \"NYJ\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"MIN\", \"push\": 0.163}, {\"factor\": \"recent scoring\", \"favors\": \"NYJ\", \"push\": 0.137}, {\"factor\": \"quarterback\", \"favors\": \"MIN\", \"push\": 0.073}, {\"factor\": \"rest\", \"favors\": \"MIN\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"NYJ\", \"push\": 0.004}]",
-      "stats": "{\"home\": {\"record\": \"6-9\", \"elo_rating\": 1440, \"elo_rank\": \"22nd of 32\", \"points_per_game_last_5\": 28.2, \"points_allowed_per_game_last_5\": 14.8, \"quarterback\": \"Geno Smith\", \"quarterback_rank\": \"19th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1577, \"elo_rank\": \"10th of 32\", \"points_per_game_last_5\": 20.4, \"points_allowed_per_game_last_5\": 16.8, \"quarterback\": \"Kirk Cousins\", \"quarterback_rank\": \"13th of 32\"}}"
     }
   },
   "2026_17_NO_ATL": {
@@ -449,7 +382,7 @@
       "pick": "ATL",
       "home_win_probability": 0.515,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"home field\", \"favors\": \"ATL\", \"push\": 0.291}, {\"factor\": \"recent scoring\", \"favors\": \"NO\", \"push\": 0.149}, {\"factor\": \"team rating\", \"favors\": \"NO\", \"push\": 0.135}, {\"factor\": \"play efficiency\", \"favors\": \"ATL\", \"push\": 0.072}, {\"factor\": \"win record\", \"favors\": \"NO\", \"push\": 0.014}, {\"factor\": \"quarterback\", \"favors\": \"NO\", \"push\": 0.004}, {\"factor\": \"rest\", \"favors\": \"NO\", \"push\": 0.001}]",
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"ATL\", \"push\": 0.292}, {\"factor\": \"recent scoring\", \"favors\": \"NO\", \"push\": 0.147}, {\"factor\": \"team rating\", \"favors\": \"NO\", \"push\": 0.135}, {\"factor\": \"play efficiency\", \"favors\": \"ATL\", \"push\": 0.07}, {\"factor\": \"win record\", \"favors\": \"NO\", \"push\": 0.014}, {\"factor\": \"quarterback\", \"favors\": \"NO\", \"push\": 0.004}, {\"factor\": \"rest\", \"favors\": \"NO\", \"push\": 0.001}]",
       "stats": "{\"home\": {\"record\": \"4-11\", \"elo_rating\": 1350, \"elo_rank\": \"29th of 32\", \"points_per_game_last_5\": 14.0, \"points_allowed_per_game_last_5\": 24.4, \"quarterback\": \"Daniel Jones\", \"quarterback_rank\": \"27th of 32\"}, \"away\": {\"record\": \"5-10\", \"elo_rating\": 1397, \"elo_rank\": \"24th of 32\", \"points_per_game_last_5\": 27.4, \"points_allowed_per_game_last_5\": 28.0, \"quarterback\": \"Spencer Rattler\", \"quarterback_rank\": \"26th of 32\"}}"
     }
   },
@@ -516,7 +449,7 @@
       "pick": "DAL",
       "home_win_probability": 0.642,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"home field\", \"favors\": \"DAL\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"DAL\", \"push\": 0.283}, {\"factor\": \"team rating\", \"favors\": \"NYG\", \"push\": 0.154}, {\"factor\": \"play efficiency\", \"favors\": \"DAL\", \"push\": 0.091}, {\"factor\": \"recent scoring\", \"favors\": \"DAL\", \"push\": 0.068}, {\"factor\": \"rest\", \"favors\": \"DAL\", \"push\": 0.024}, {\"factor\": \"win record\", \"favors\": \"NYG\", \"push\": 0.019}]",
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"DAL\", \"push\": 0.292}, {\"factor\": \"quarterback\", \"favors\": \"DAL\", \"push\": 0.282}, {\"factor\": \"team rating\", \"favors\": \"NYG\", \"push\": 0.154}, {\"factor\": \"play efficiency\", \"favors\": \"DAL\", \"push\": 0.092}, {\"factor\": \"recent scoring\", \"favors\": \"DAL\", \"push\": 0.067}, {\"factor\": \"rest\", \"favors\": \"DAL\", \"push\": 0.023}, {\"factor\": \"win record\", \"favors\": \"NYG\", \"push\": 0.019}]",
       "stats": "{\"home\": {\"record\": \"5-10\", \"elo_rating\": 1423, \"elo_rank\": \"23rd of 32\", \"points_per_game_last_5\": 29.2, \"points_allowed_per_game_last_5\": 33.0, \"quarterback\": \"Dak Prescott\", \"quarterback_rank\": \"7th of 32\"}, \"away\": {\"record\": \"8-6-1\", \"elo_rating\": 1477, \"elo_rank\": \"18th of 32\", \"points_per_game_last_5\": 19.6, \"points_allowed_per_game_last_5\": 26.2, \"quarterback\": \"J.J. McCarthy\", \"quarterback_rank\": \"21st of 32\"}}"
     }
   },
@@ -573,7 +506,7 @@
       "pick": "PIT",
       "home_win_probability": 0.469,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"PIT\", \"push\": 0.647}, {\"factor\": \"home field\", \"favors\": \"TEN\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"TEN\", \"push\": 0.26}, {\"factor\": \"play efficiency\", \"favors\": \"PIT\", \"push\": 0.014}, {\"factor\": \"win record\", \"favors\": \"PIT\", \"push\": 0.011}, {\"factor\": \"recent scoring\", \"favors\": \"PIT\", \"push\": 0.003}, {\"factor\": \"rest\", \"favors\": \"PIT\", \"push\": 0.001}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"PIT\", \"push\": 0.647}, {\"factor\": \"home field\", \"favors\": \"TEN\", \"push\": 0.292}, {\"factor\": \"quarterback\", \"favors\": \"TEN\", \"push\": 0.26}, {\"factor\": \"play efficiency\", \"favors\": \"PIT\", \"push\": 0.016}, {\"factor\": \"win record\", \"favors\": \"PIT\", \"push\": 0.011}, {\"factor\": \"recent scoring\", \"favors\": \"PIT\", \"push\": 0.003}, {\"factor\": \"rest\", \"favors\": \"PIT\", \"push\": 0.001}]",
       "stats": "{\"home\": {\"record\": \"3-12\", \"elo_rating\": 1299, \"elo_rank\": \"30th of 32\", \"points_per_game_last_5\": 20.2, \"points_allowed_per_game_last_5\": 23.6, \"quarterback\": \"Cam Ward\", \"quarterback_rank\": \"23rd of 32\"}, \"away\": {\"record\": \"8-6-1\", \"elo_rating\": 1526, \"elo_rank\": \"15th of 32\", \"points_per_game_last_5\": 13.6, \"points_allowed_per_game_last_5\": 14.2, \"quarterback\": \"Will Howard\", \"quarterback_rank\": \"32nd of 32\"}}"
     }
   },
@@ -633,9 +566,9 @@
     "written_at": "2026-12-29T22:24:05+00:00",
     "saved_pick": {
       "pick": "SEA",
-      "home_win_probability": 0.413,
+      "home_win_probability": 0.412,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"SEA\", \"push\": 0.405}, {\"factor\": \"home field\", \"favors\": \"CAR\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"SEA\", \"push\": 0.149}, {\"factor\": \"rest\", \"favors\": \"SEA\", \"push\": 0.05}, {\"factor\": \"quarterback\", \"favors\": \"SEA\", \"push\": 0.045}, {\"factor\": \"recent scoring\", \"favors\": \"CAR\", \"push\": 0.007}, {\"factor\": \"win record\", \"favors\": \"SEA\", \"push\": 0.002}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"SEA\", \"push\": 0.405}, {\"factor\": \"home field\", \"favors\": \"CAR\", \"push\": 0.292}, {\"factor\": \"play efficiency\", \"favors\": \"SEA\", \"push\": 0.156}, {\"factor\": \"rest\", \"favors\": \"SEA\", \"push\": 0.05}, {\"factor\": \"quarterback\", \"favors\": \"SEA\", \"push\": 0.045}, {\"factor\": \"recent scoring\", \"favors\": \"CAR\", \"push\": 0.007}, {\"factor\": \"win record\", \"favors\": \"SEA\", \"push\": 0.002}]",
       "stats": "{\"home\": {\"record\": \"9-6\", \"elo_rating\": 1545, \"elo_rank\": \"12th of 32\", \"points_per_game_last_5\": 33.6, \"points_allowed_per_game_last_5\": 22.2, \"quarterback\": \"Bryce Young\", \"quarterback_rank\": \"17th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1687, \"elo_rank\": \"3rd of 32\", \"points_per_game_last_5\": 27.2, \"points_allowed_per_game_last_5\": 14.0, \"quarterback\": \"Sam Darnold\", \"quarterback_rank\": \"14th of 32\"}}"
     }
   },
@@ -712,7 +645,7 @@
       "pick": "SF",
       "home_win_probability": 0.872,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"SF\", \"push\": 0.928}, {\"factor\": \"quarterback\", \"favors\": \"SF\", \"push\": 0.44}, {\"factor\": \"home field\", \"favors\": \"SF\", \"push\": 0.291}, {\"factor\": \"recent scoring\", \"favors\": \"SF\", \"push\": 0.156}, {\"factor\": \"play efficiency\", \"favors\": \"SF\", \"push\": 0.117}, {\"factor\": \"rest\", \"favors\": \"PHI\", \"push\": 0.075}, {\"factor\": \"win record\", \"favors\": \"SF\", \"push\": 0.06}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"SF\", \"push\": 0.928}, {\"factor\": \"quarterback\", \"favors\": \"SF\", \"push\": 0.439}, {\"factor\": \"home field\", \"favors\": \"SF\", \"push\": 0.292}, {\"factor\": \"recent scoring\", \"favors\": \"SF\", \"push\": 0.153}, {\"factor\": \"play efficiency\", \"favors\": \"SF\", \"push\": 0.124}, {\"factor\": \"rest\", \"favors\": \"PHI\", \"push\": 0.075}, {\"factor\": \"win record\", \"favors\": \"SF\", \"push\": 0.061}]",
       "stats": "{\"home\": {\"record\": \"13-2\", \"elo_rating\": 1691, \"elo_rank\": \"2nd of 32\", \"points_per_game_last_5\": 24.0, \"points_allowed_per_game_last_5\": 18.6, \"quarterback\": \"Brock Purdy\", \"quarterback_rank\": \"1st of 32\"}, \"away\": {\"record\": \"4-11\", \"elo_rating\": 1365, \"elo_rank\": \"28th of 32\", \"points_per_game_last_5\": 21.4, \"points_allowed_per_game_last_5\": 29.2, \"quarterback\": \"Joe Milton III\", \"quarterback_rank\": \"24th of 32\"}}"
     }
   },
@@ -779,7 +712,7 @@
       "pick": "DEN",
       "home_win_probability": 0.396,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"quarterback\", \"favors\": \"DEN\", \"push\": 0.309}, {\"factor\": \"home field\", \"favors\": \"NE\", \"push\": 0.291}, {\"factor\": \"team rating\", \"favors\": \"DEN\", \"push\": 0.248}, {\"factor\": \"play efficiency\", \"favors\": \"DEN\", \"push\": 0.056}, {\"factor\": \"rest\", \"favors\": \"DEN\", \"push\": 0.05}, {\"factor\": \"recent scoring\", \"favors\": \"DEN\", \"push\": 0.044}, {\"factor\": \"win record\", \"favors\": \"DEN\", \"push\": 0.006}]",
+      "factors": "[{\"factor\": \"quarterback\", \"favors\": \"DEN\", \"push\": 0.309}, {\"factor\": \"home field\", \"favors\": \"NE\", \"push\": 0.292}, {\"factor\": \"team rating\", \"favors\": \"DEN\", \"push\": 0.248}, {\"factor\": \"play efficiency\", \"favors\": \"DEN\", \"push\": 0.056}, {\"factor\": \"rest\", \"favors\": \"DEN\", \"push\": 0.05}, {\"factor\": \"recent scoring\", \"favors\": \"DEN\", \"push\": 0.043}, {\"factor\": \"win record\", \"favors\": \"DEN\", \"push\": 0.006}]",
       "stats": "{\"home\": {\"record\": \"8-7\", \"elo_rating\": 1530, \"elo_rank\": \"14th of 32\", \"points_per_game_last_5\": 18.6, \"points_allowed_per_game_last_5\": 19.6, \"quarterback\": \"Tommy DeVito\", \"quarterback_rank\": \"30th of 32\"}, \"away\": {\"record\": \"11-4\", \"elo_rating\": 1617, \"elo_rank\": \"7th of 32\", \"points_per_game_last_5\": 24.2, \"points_allowed_per_game_last_5\": 22.6, \"quarterback\": \"Bo Nix\", \"quarterback_rank\": \"12th of 32\"}}"
     }
   },
@@ -846,7 +779,7 @@
       "pick": "GB",
       "home_win_probability": 0.632,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"home field\", \"favors\": \"GB\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"GB\", \"push\": 0.206}, {\"factor\": \"recent scoring\", \"favors\": \"GB\", \"push\": 0.083}, {\"factor\": \"play efficiency\", \"favors\": \"HOU\", \"push\": 0.077}, {\"factor\": \"team rating\", \"favors\": \"GB\", \"push\": 0.058}, {\"factor\": \"rest\", \"favors\": \"HOU\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"GB\", \"push\": 0.006}]",
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"GB\", \"push\": 0.292}, {\"factor\": \"quarterback\", \"favors\": \"GB\", \"push\": 0.206}, {\"factor\": \"recent scoring\", \"favors\": \"GB\", \"push\": 0.082}, {\"factor\": \"play efficiency\", \"favors\": \"HOU\", \"push\": 0.076}, {\"factor\": \"team rating\", \"favors\": \"GB\", \"push\": 0.058}, {\"factor\": \"rest\", \"favors\": \"HOU\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"GB\", \"push\": 0.006}]",
       "stats": "{\"home\": {\"record\": \"8-7\", \"elo_rating\": 1541, \"elo_rank\": \"13th of 32\", \"points_per_game_last_5\": 26.0, \"points_allowed_per_game_last_5\": 22.8, \"quarterback\": \"Jordan Love\", \"quarterback_rank\": \"3rd of 32\"}, \"away\": {\"record\": \"6-9\", \"elo_rating\": 1521, \"elo_rank\": \"16th of 32\", \"points_per_game_last_5\": 16.4, \"points_allowed_per_game_last_5\": 17.4, \"quarterback\": \"C.J. Stroud\", \"quarterback_rank\": \"16th of 32\"}}"
     }
   },
@@ -901,9 +834,9 @@
     "written_at": "2026-12-29T22:24:40+00:00",
     "saved_pick": {
       "pick": "CHI",
-      "home_win_probability": 0.563,
+      "home_win_probability": 0.562,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"home field\", \"favors\": \"CHI\", \"push\": 0.291}, {\"factor\": \"quarterback\", \"favors\": \"DET\", \"push\": 0.136}, {\"factor\": \"rest\", \"favors\": \"CHI\", \"push\": 0.073}, {\"factor\": \"team rating\", \"favors\": \"CHI\", \"push\": 0.025}, {\"factor\": \"play efficiency\", \"favors\": \"DET\", \"push\": 0.023}, {\"factor\": \"recent scoring\", \"favors\": \"CHI\", \"push\": 0.02}, {\"factor\": \"win record\", \"favors\": \"CHI\", \"push\": 0.001}]",
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"CHI\", \"push\": 0.292}, {\"factor\": \"quarterback\", \"favors\": \"DET\", \"push\": 0.136}, {\"factor\": \"rest\", \"favors\": \"CHI\", \"push\": 0.073}, {\"factor\": \"team rating\", \"favors\": \"CHI\", \"push\": 0.025}, {\"factor\": \"play efficiency\", \"favors\": \"DET\", \"push\": 0.025}, {\"factor\": \"recent scoring\", \"favors\": \"CHI\", \"push\": 0.02}, {\"factor\": \"win record\", \"favors\": \"CHI\", \"push\": 0.001}]",
       "stats": "{\"home\": {\"record\": \"12-3\", \"elo_rating\": 1665, \"elo_rank\": \"4th of 32\", \"points_per_game_last_5\": 28.8, \"points_allowed_per_game_last_5\": 24.0, \"quarterback\": \"Caleb Williams\", \"quarterback_rank\": \"9th of 32\"}, \"away\": {\"record\": \"12-3\", \"elo_rating\": 1655, \"elo_rank\": \"5th of 32\", \"points_per_game_last_5\": 26.0, \"points_allowed_per_game_last_5\": 21.8, \"quarterback\": \"Jared Goff\", \"quarterback_rank\": \"4th of 32\"}}"
     }
   },
@@ -970,7 +903,7 @@
       "pick": "ARI",
       "home_win_probability": 0.513,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"home field\", \"favors\": \"ARI\", \"push\": 0.291}, {\"factor\": \"team rating\", \"favors\": \"LV\", \"push\": 0.243}, {\"factor\": \"play efficiency\", \"favors\": \"ARI\", \"push\": 0.228}, {\"factor\": \"recent scoring\", \"favors\": \"LV\", \"push\": 0.118}, {\"factor\": \"quarterback\", \"favors\": \"LV\", \"push\": 0.09}, {\"factor\": \"win record\", \"favors\": \"LV\", \"push\": 0.016}, {\"factor\": \"rest\", \"favors\": \"LV\", \"push\": 0.001}]",
+      "factors": "[{\"factor\": \"home field\", \"favors\": \"ARI\", \"push\": 0.292}, {\"factor\": \"team rating\", \"favors\": \"LV\", \"push\": 0.243}, {\"factor\": \"play efficiency\", \"favors\": \"ARI\", \"push\": 0.227}, {\"factor\": \"recent scoring\", \"favors\": \"LV\", \"push\": 0.116}, {\"factor\": \"quarterback\", \"favors\": \"LV\", \"push\": 0.09}, {\"factor\": \"win record\", \"favors\": \"LV\", \"push\": 0.017}, {\"factor\": \"rest\", \"favors\": \"LV\", \"push\": 0.001}]",
       "stats": "{\"home\": {\"record\": \"4-11\", \"elo_rating\": 1285, \"elo_rank\": \"32nd of 32\", \"points_per_game_last_5\": 18.6, \"points_allowed_per_game_last_5\": 35.0, \"quarterback\": \"Kedon Slovis\", \"quarterback_rank\": \"29th of 32\"}, \"away\": {\"record\": \"6-9\", \"elo_rating\": 1370, \"elo_rank\": \"26th of 32\", \"points_per_game_last_5\": 20.8, \"points_allowed_per_game_last_5\": 26.6, \"quarterback\": \"Fernando Mendoza\", \"quarterback_rank\": \"22nd of 32\"}}"
     }
   },
@@ -1027,8 +960,75 @@
       "pick": "JAX",
       "home_win_probability": 0.734,
       "qb_uncertain": false,
-      "factors": "[{\"factor\": \"team rating\", \"favors\": \"JAX\", \"push\": 0.497}, {\"factor\": \"home field\", \"favors\": \"JAX\", \"push\": 0.291}, {\"factor\": \"play efficiency\", \"favors\": \"JAX\", \"push\": 0.18}, {\"factor\": \"recent scoring\", \"favors\": \"JAX\", \"push\": 0.049}, {\"factor\": \"rest\", \"favors\": \"WAS\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"JAX\", \"push\": 0.023}, {\"factor\": \"quarterback\", \"favors\": \"WAS\", \"push\": 0.001}]",
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"JAX\", \"push\": 0.497}, {\"factor\": \"home field\", \"favors\": \"JAX\", \"push\": 0.292}, {\"factor\": \"play efficiency\", \"favors\": \"JAX\", \"push\": 0.183}, {\"factor\": \"recent scoring\", \"favors\": \"JAX\", \"push\": 0.048}, {\"factor\": \"rest\", \"favors\": \"WAS\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"JAX\", \"push\": 0.023}, {\"factor\": \"quarterback\", \"favors\": \"WAS\", \"push\": 0.001}]",
       "stats": "{\"home\": {\"record\": \"11-4\", \"elo_rating\": 1653, \"elo_rank\": \"6th of 32\", \"points_per_game_last_5\": 23.8, \"points_allowed_per_game_last_5\": 18.0, \"quarterback\": \"Trevor Lawrence\", \"quarterback_rank\": \"11th of 32\"}, \"away\": {\"record\": \"7-7-1\", \"elo_rating\": 1478, \"elo_rank\": \"17th of 32\", \"points_per_game_last_5\": 21.4, \"points_allowed_per_game_last_5\": 19.0, \"quarterback\": \"Jayden Daniels\", \"quarterback_rank\": \"10th of 32\"}}"
     }
+  },
+  "2026_17_MIN_NYJ": {
+    "facts": {
+      "game": "Minnesota Vikings at New York Jets",
+      "played at a neutral site": false,
+      "pick": "Minnesota Vikings",
+      "chance": "55%",
+      "a starting quarterback is a guess": false,
+      "factors, strongest first": [
+        {
+          "factor": "team rating",
+          "favors": "Minnesota Vikings",
+          "strength": "strong"
+        },
+        {
+          "factor": "home field",
+          "favors": "New York Jets",
+          "strength": "strong"
+        },
+        {
+          "factor": "play-by-play stats in the model",
+          "favors": "Minnesota Vikings",
+          "strength": "moderate"
+        },
+        {
+          "factor": "recent scoring",
+          "favors": "New York Jets",
+          "strength": "moderate"
+        },
+        {
+          "factor": "quarterback",
+          "favors": "Minnesota Vikings",
+          "strength": "slight"
+        }
+      ],
+      "Elo points added for playing at home": 48,
+      "team numbers": {
+        "New York Jets": {
+          "record": "6-9",
+          "elo_rating": 1440,
+          "elo_rank": "22nd of 32",
+          "points_per_game_last_5": 28.2,
+          "points_allowed_per_game_last_5": 14.8,
+          "quarterback": "Geno Smith",
+          "quarterback_rank": "19th of 32"
+        },
+        "Minnesota Vikings": {
+          "record": "10-5",
+          "elo_rating": 1577,
+          "elo_rank": "10th of 32",
+          "points_per_game_last_5": 20.4,
+          "points_allowed_per_game_last_5": 16.8,
+          "quarterback": "Kirk Cousins",
+          "quarterback_rank": "13th of 32"
+        }
+      }
+    },
+    "saved_pick": {
+      "pick": "MIN",
+      "home_win_probability": 0.445,
+      "qb_uncertain": false,
+      "factors": "[{\"factor\": \"team rating\", \"favors\": \"MIN\", \"push\": 0.393}, {\"factor\": \"home field\", \"favors\": \"NYJ\", \"push\": 0.292}, {\"factor\": \"play efficiency\", \"favors\": \"MIN\", \"push\": 0.161}, {\"factor\": \"recent scoring\", \"favors\": \"NYJ\", \"push\": 0.135}, {\"factor\": \"quarterback\", \"favors\": \"MIN\", \"push\": 0.073}, {\"factor\": \"rest\", \"favors\": \"MIN\", \"push\": 0.026}, {\"factor\": \"win record\", \"favors\": \"NYJ\", \"push\": 0.004}]",
+      "stats": "{\"home\": {\"record\": \"6-9\", \"elo_rating\": 1440, \"elo_rank\": \"22nd of 32\", \"points_per_game_last_5\": 28.2, \"points_allowed_per_game_last_5\": 14.8, \"quarterback\": \"Geno Smith\", \"quarterback_rank\": \"19th of 32\"}, \"away\": {\"record\": \"10-5\", \"elo_rating\": 1577, \"elo_rank\": \"10th of 32\", \"points_per_game_last_5\": 20.4, \"points_allowed_per_game_last_5\": 16.8, \"quarterback\": \"Kirk Cousins\", \"quarterback_rank\": \"13th of 32\"}}"
+    },
+    "text": "The model gives the Minnesota Vikings a 55% chance to win, mainly because their Elo team strength rating is 1577, well above the New York Jets' 1440. Play-by-play stats also favor Minnesota, and Kirk Cousins, ranked 13th of 32 quarterbacks by the model, gets a slight nod over 19th-ranked Geno Smith. The Jets keep it close with 48 Elo points for playing at home and better recent scoring, averaging 28.2 points over their last five games to Minnesota's 20.4.",
+    "model": "claude-opus-5-6",
+    "written_at": "2027-01-01T20:55:43+00:00"
   }
 }
