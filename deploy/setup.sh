@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# 2 GB of swap (disk used as extra memory), so building the images doesn't run out
+# 2 GB of swap (disk used as extra memory), since a small server has little to spare
 if [ ! -f /swapfile ]; then
     sudo fallocate -l 2G /swapfile
     sudo chmod 600 /swapfile
@@ -13,7 +13,7 @@ if [ ! -f /swapfile ]; then
 fi
 
 sudo apt-get update
-sudo apt-get install -y docker.io docker-compose-v2 docker-buildx
+sudo apt-get install -y docker.io docker-compose-v2
 sudo systemctl enable --now docker
 sudo usermod -aG docker "$USER" # takes effect at the next login
 
@@ -27,7 +27,8 @@ sudo usermod -aG docker "$USER" # takes effect at the next login
 )
 chmod 600 .env
 
-sudo docker compose up --detach --build
+sudo docker compose pull api web # built by CI, so nothing is built here
+sudo docker compose up --detach --no-build
 
 # every hour, so new picks and final scores reach the site soon after they are out
 echo "15 * * * * $USER bash $PWD/deploy/refresh.sh >>$HOME/refresh.log 2>&1" |

@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # Bring the running site up to date: newly merged picks and newly finished games.
-# It doesn't rebuild the images; after a code change, see docs/deployment.md.
+# It doesn't change which code is running; deploy.sh does that.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# wait if a deploy is running: both lock the repository folder
+exec 9<.
+flock 9
 
 date
 git pull --ff-only

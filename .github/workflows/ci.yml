@@ -82,7 +82,7 @@ jobs:
           grep --quiet 'href="/games/' home.html
 
       - name: Check the server scripts
-        run: bash -n deploy/setup.sh && bash -n deploy/refresh.sh
+        run: bash -n deploy/setup.sh && bash -n deploy/refresh.sh && bash -n deploy/deploy.sh
 
       - name: Check the Caddy config with the real domain
         run: >
@@ -92,11 +92,48 @@ jobs:
       - name: Check the public setup serves the site through Caddy
         env:
           SITE_ADDRESS: ":80" # plain HTTP, since there is no domain here
+          API_IMAGE: pick-six-api # the images built above, not the published ones
+          WEB_IMAGE: pick-six-web
         run: |
-          docker compose -f compose.yaml -f compose.prod.yaml up --detach
+          docker compose -f compose.yaml -f compose.prod.yaml up --detach --no-build --wait
           curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors \
             --output public.html http://127.0.0.1
           grep --quiet 'href="/games/' public.html
 
       - if: failure()
         run: docker compose -f compose.yaml -f compose.prod.yaml logs
+
+  # publishes the images the server runs, once everything above has passed
+  images:
+    needs: [python, web, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04-arm # the server has an Arm processor
+    concurrency:
+      group: images # so two merges can't publish "latest" at the same time
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE_TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Log in to the GitHub container registry
+        run: echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build
+        run: docker compose -f compose.yaml -f compose.prod.yaml build api web
+
+      - name: Check these images start
+        env:
+          SITE_ADDRESS: ":80" # plain HTTP, since there is no domain here
+        run: docker compose -f compose.yaml -f compose.prod.yaml up --detach --no-build --wait
+
+      - name: Publish
+        run: |
+          docker compose -f compose.yaml -f compose.prod.yaml push api web
+          for name in api web; do
+            image="ghcr.io/justinwilsoncode/pick-six-$name"
+            docker tag "$image:$IMAGE_TAG" "$image:latest"
+            docker push "$image:latest"
+          done

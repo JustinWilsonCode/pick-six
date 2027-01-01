@@ -7,10 +7,22 @@ x-server: &server
       max-size: 10m # so logs can't fill the disk
       max-file: "3"
 
+# the server doesn't build: CI publishes these images for each commit on main, and
+# IMAGE_TAG says which commit to run. CI sets API_IMAGE and WEB_IMAGE to test its own builds.
+x-api-image: &api-image ${API_IMAGE:-ghcr.io/justinwilsoncode/pick-six-api:${IMAGE_TAG:-latest}}
+
 services:
   db: *server
-  api: *server
-  web: *server
+  api:
+    <<: *server
+    image: *api-image
+  games:
+    image: *api-image
+  load:
+    image: *api-image
+  web:
+    <<: *server
+    image: ${WEB_IMAGE:-ghcr.io/justinwilsoncode/pick-six-web:${IMAGE_TAG:-latest}}
 
   # the only service open to the internet; it gets and renews the HTTPS certificate itself
   caddy:
