@@ -10,7 +10,7 @@ Predicts NFL home-team wins, compares picks with the Vegas spread, and explains 
 - `tests/`: pytest
 - `deploy/`: files for the public server
 - `docs/`: notes and screenshots
-- `picks/`: saved weekly picks; never edit a game's row after kickoff
+- `picks/`: saved weekly picks; never edit a game's row after kickoff. The Picks workflow commits them to `main`, so pull before working and don't commit them by hand
 - `data/`, `models/`: downloaded data and the saved model (local only, not committed)
 
 The old prototype is in `../NFL_Predictor`. Read from it, but don't change it.

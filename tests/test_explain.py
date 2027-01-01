@@ -108,6 +108,11 @@ def run(folder, *answers):
     return client
 
 
+def reports_missing(count):
+    """Expect main() to fail the run because this many explanations are missing."""
+    return pytest.raises(SystemExit, match=f"^{count} explanations are missing")
+
+
 # facts()
 
 
@@ -324,7 +329,8 @@ def test_an_outdated_explanation_is_removed_if_the_rewrite_fails(tmp_path, failu
     run(tmp_path, answer(), answer())
     save_picks(tmp_path, row("g1", home_win_probability=0.8), row("g2"))
 
-    run(tmp_path, failure)
+    with reports_missing(1):
+        run(tmp_path, failure)
 
     assert list(saved(tmp_path)) == ["g2"]
 
@@ -340,7 +346,8 @@ def test_an_answer_that_arrives_after_kickoff_is_not_saved(tmp_path, monkeypatch
 
     save_picks(tmp_path, row())
 
-    explain.main(picks_dir=tmp_path, client=SlowClient(answer()))
+    with reports_missing(1):
+        explain.main(picks_dir=tmp_path, client=SlowClient(answer()))
 
     assert not (tmp_path / "2025-explanations.json").exists()
     assert "wrote 0, reused 0, failed 1" in capsys.readouterr().out
@@ -368,7 +375,8 @@ def test_after_a_fallback_only_the_text_after_the_last_switch_is_kept():
 def test_an_unfinished_answer_is_not_saved(tmp_path, capsys, unfinished):
     save_picks(tmp_path, row("g1"), row("g2"))
 
-    run(tmp_path, unfinished, answer())
+    with reports_missing(1):
+        run(tmp_path, unfinished, answer())
 
     assert list(saved(tmp_path)) == ["g2"]
     out = capsys.readouterr().out
@@ -388,10 +396,28 @@ def test_an_unfinished_answer_is_not_saved(tmp_path, capsys, unfinished):
 def test_a_temporary_error_skips_that_game_only(tmp_path, capsys, error):
     save_picks(tmp_path, row("g1"), row("g2"))
 
-    run(tmp_path, error, answer())
+    with reports_missing(1):
+        run(tmp_path, error, answer())
 
     assert list(saved(tmp_path)) == ["g2"]
     assert "wrote 1, reused 0, failed 1" in capsys.readouterr().out
+
+
+def test_the_run_fails_after_the_summary_and_keeps_what_it_did(tmp_path, capsys):
+    save_picks(tmp_path, row("g1"))
+    run(tmp_path, answer("Earlier."))
+    save_picks(tmp_path, row("g1"), row("g2"), row("g3"), row("g4"))
+    error = api_error(anthropic.InternalServerError, 500)
+    capsys.readouterr()
+
+    with reports_missing(2):
+        run(tmp_path, error, answer("Third."), answer(stop_reason="max_tokens"))
+
+    texts = {game_id: entry["text"] for game_id, entry in saved(tmp_path).items()}
+    assert texts == {"g1": "Earlier.", "g3": "Third."}
+    out = capsys.readouterr().out
+    assert "wrote 1, reused 1, failed 2" in out
+    assert "tokens used: 200 in, 40 out" in out
 
 
 def test_a_bad_key_stops_the_run_and_keeps_earlier_answers(tmp_path):

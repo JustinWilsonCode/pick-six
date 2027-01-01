@@ -29,6 +29,6 @@ chmod 600 .env
 
 sudo docker compose up --detach --build
 
-# every day at 10:00 UTC (early morning in the US), after the late games have final scores
-echo "0 10 * * * $USER bash $PWD/deploy/refresh.sh >>$HOME/refresh.log 2>&1" |
+# every hour, so new picks and final scores reach the site soon after they are out
+echo "15 * * * * $USER bash $PWD/deploy/refresh.sh >>$HOME/refresh.log 2>&1" |
     sudo tee /etc/cron.d/pick-six >/dev/null

@@ -2,12 +2,12 @@
 
 Run:  python -m ml.predict
 
-A pick can change until its game kicks off. After that it is locked: the saved row is
-never added or changed, so the file is an honest record.
+A pick can change until two hours before its game's kickoff. After kickoff it is locked:
+the saved row is never added or changed, so the file is an honest record.
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -22,6 +22,11 @@ from ml.stats import pick_stats
 from ml.train import train
 
 EASTERN = ZoneInfo("America/New_York")  # NFLverse lists kickoff times in Eastern
+# no picks for games further off than this: the schedule is out months early, and the
+# Super Bowl is two weeks after the games before it
+MOST_DAYS_AHEAD = 15
+# a pick is final this long before kickoff, so it can't reach the site after the game starts
+FINAL_BEFORE = timedelta(hours=2)
 
 
 def kickoff_times(games):
@@ -130,6 +135,12 @@ def main(data_dir="data", models_dir="models", picks_dir="picks", now=None, down
         print("no upcoming games are listed")
         return
     season, week = upcoming
+    waiting = games[(games.season == season) & (games.week == week) & games.home_score.isna()]
+    times = kickoff_times(waiting)
+    first = times[times > started].min()
+    if first - started > timedelta(days=MOST_DAYS_AHEAD):
+        print(f"the next game is on {first:%B %d, %Y}. It is too early to pick it.")
+        return
     unscored = (games.season == season) & (games.week < week) & games.home_score.isna()
     if unscored.any():  # for example, while Monday night's game is being played
         ids = ", ".join(games[unscored].game_id)
@@ -145,9 +156,9 @@ def main(data_dir="data", models_dir="models", picks_dir="picks", now=None, down
     model = season_model(dataset, season, models_dir)
     now = now or datetime.now(EASTERN)  # read again: building and training take time
     in_week = dataset[(dataset.season == season) & (dataset.week == week)]
-    open_games = in_week[in_week.home_score.isna() & (kickoff_times(in_week) > now)]
+    open_games = in_week[in_week.home_score.isna() & (kickoff_times(in_week) > now + FINAL_BEFORE)]
     if open_games.empty:  # the last one kicked off while we were working
-        print("every game this week has started. No picks were changed.")
+        print("every game this week has started or is about to. No picks were changed.")
         return
     picks = make_picks(model, open_games, now)
     picks["stats"] = picks.game_id.map(pick_stats(dataset, season, week))
