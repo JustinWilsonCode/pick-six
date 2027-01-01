@@ -33,7 +33,7 @@ For another domain, add `SITE_ADDRESS=example.com` to `.env` and run `sudo docke
 bash deploy/refresh.sh
 ```
 
-**Code changes:** the server doesn't build anything. Once the checks pass on `main`, [CI](../.github/workflows/ci.yml) publishes the API and website images to GitHub's container registry, tagged with the commit. Put a merged change live with [deploy.sh](../deploy/deploy.sh), using the full ID of its merge commit:
+**Code changes** go live by themselves. Once the checks pass on `main`, [CI](../.github/workflows/ci.yml) publishes the API and website images to GitHub's container registry, tagged with the commit, and then runs [deploy.sh](../deploy/deploy.sh) on the server. The server builds nothing. To deploy by hand, use the full ID of a merge commit:
 
 ```bash
 bash deploy/deploy.sh <full commit id>
@@ -42,6 +42,16 @@ bash deploy/deploy.sh <full commit id>
 If a deploy fails, run it again with the previous commit, which it prints as "replacing ...". To **roll back**, run it with an earlier merge commit. That changes the images; the Compose files and picks stay at the latest `main`. Only commits whose CI `images` job passed have images: the picks job's commits don't, and neither do commits from before images were published.
 
 The images must be public so the server can download them without a password. Set that once for each package, under **Package settings**.
+
+### How CI reaches the server
+
+CI signs in to AWS with a short-lived token (OpenID Connect), so GitHub stores no AWS key or SSH key. The role it takes on can run commands on this server only, through AWS Systems Manager (it can also read the results of other commands in the account), and only the repository's `production` environment, limited to `main`, can use it. Those commands run as root, so anyone who can merge to `main` controls the server.
+
+To set it up once:
+
+1. In AWS CloudShell, run [aws-access.sh](../deploy/aws-access.sh) with the server's instance ID. For another repository, change `subject` in the script first.
+2. In GitHub, create an environment named `production` that only `main` can deploy to.
+3. Add the repository variables `AWS_ROLE_ARN` (the script prints it) and `INSTANCE_ID`.
 
 If [setup.sh](../deploy/setup.sh) itself changed, such as the refresh schedule, run `bash deploy/setup.sh` again instead.
 

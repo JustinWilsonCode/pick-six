@@ -22,6 +22,7 @@ Predicts NFL game winners, shows where the model disagrees with Vegas, and expla
 - [x] Package with Docker
 - [x] Deploy to AWS
 - [x] Make and publish picks automatically
+- [x] Deploy automatically after every merge
 
 ## Tech stack
 
