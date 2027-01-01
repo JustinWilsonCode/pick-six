@@ -165,6 +165,20 @@ def test_report_with_nothing_to_judge_or_disagree_on():
     assert "None so far." in text
 
 
+def test_playoff_weeks_are_named_as_rounds_and_stay_in_week_order():
+    # every game is a disagreement, so each week is a row in both tables
+    weeks = [22, 20, 18, 21, 19]
+    games = [game(f"w{week}", week, "A", 0.4, 3) for week in weeks]
+
+    text = record.report(scored(games), 2025)
+
+    weekly, disagreements = text.split("## Disagreements")
+    names = ["18", "Wild Card", "Divisional Round", "Conference Championship", "Super Bowl"]
+    for table, extra_rows in ((weekly, ["**Season**"]), (disagreements, [])):
+        rows = [line for line in table.splitlines() if line.startswith("| ")]
+        assert [row.split("|")[1].strip() for row in rows[1:]] == names + extra_rows
+
+
 def save(tmp_path, season, games):
     """Write a season's picks file and the games file, as main() expects them."""
     picks, scores = tables(games)

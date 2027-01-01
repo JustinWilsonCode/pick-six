@@ -12,6 +12,14 @@ import pandas as pd
 
 from ml import data
 
+# the weeks after an 18-week season; web/lib/format.ts has the same names
+PLAYOFF_ROUNDS = {
+    19: "Wild Card",
+    20: "Divisional Round",
+    21: "Conference Championship",
+    22: "Super Bowl",
+}
+
 
 def vegas_pick(games):
     """The favorite by the spread (positive means the home team), or blank if neither."""
@@ -77,6 +85,11 @@ def totals(games):
     }
 
 
+def week_label(week):
+    """A regular week's number, or a playoff round's name."""
+    return PLAYOFF_ROUNDS.get(week, week)
+
+
 def summary_row(label, games):
     counts = totals(games)
 
@@ -120,7 +133,7 @@ def report(scored, season):
         "| Model right there | Vegas right there |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    lines += [summary_row(week, games) for week, games in scored.groupby("week")]
+    lines += [summary_row(week_label(week), games) for week, games in scored.groupby("week")]
     lines.append(summary_row("**Season**", scored))
     lines += ["", "## Disagreements", ""]
 
@@ -132,7 +145,7 @@ def report(scored, season):
         lines.append("|---|---|---|---|---|---|---|")
         for game in split.itertuples():
             lines.append(
-                f"| {game.week} | {game.away_team} at {game.home_team} | {game.pick} "
+                f"| {week_label(game.week)} | {game.away_team} at {game.home_team} | {game.pick} "
                 f"| {game.confidence:.0%} | {game.vegas} | {abs(game.spread_line):g} "
                 f"| {outcome(game)} |"
             )
