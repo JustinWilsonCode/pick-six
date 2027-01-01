@@ -12,6 +12,7 @@ import {
   nickname,
   percent,
   teamName,
+  weekName,
 } from "@/lib/format";
 import { TEAMS } from "@/lib/teams";
 
@@ -69,7 +70,7 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
         href={`/?week=${game.week}`}
         className="inline-block text-sm text-muted hover:text-text"
       >
-        ← Week {game.week}
+        ← {weekName(game.week)}
       </Link>
 
       <section
