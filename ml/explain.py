@@ -210,6 +210,8 @@ def main(picks_dir=ROOT / "picks", client=None, now=None):
 
     print(f"\nwrote {written}, reused {reused}, failed {failed}")
     print(f"tokens used: {input_tokens} in, {output_tokens} out")
+    if failed:  # so a scheduled run is reported as failed
+        raise SystemExit(f"{failed} explanations are missing. Run again.")
 
 
 if __name__ == "__main__":

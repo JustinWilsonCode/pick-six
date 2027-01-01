@@ -297,16 +297,36 @@ def test_main_keeps_a_started_game_locked_when_it_is_moved_later(folders, capsys
     assert "DAL at KC" not in output
 
 
-@pytest.mark.parametrize("minute, locked", [(59, False), (60, True)])
-def test_a_utc_now_locks_a_game_at_its_eastern_kickoff(folders, minute, locked):
+@pytest.mark.parametrize("minute, final", [(59, False), (60, True), (61, True)])
+def test_a_saved_pick_is_final_two_hours_before_its_eastern_kickoff(folders, minute, final):
     run(folders, eastern(10, 9))
     before = saved_rows(folders)
-    # g8 kicks off at 13:00 Eastern, which is 17:00 UTC
-    now = datetime(2025, 9, 14, 16, tzinfo=UTC) + timedelta(minutes=minute)
+    # g8 kicks off at 13:00 Eastern (17:00 UTC), so two hours before is 15:00 UTC
+    now = datetime(2025, 9, 14, 14, tzinfo=UTC) + timedelta(minutes=minute)
 
     run(folders, now)
 
-    assert (saved_rows(folders)["g8"] == before["g8"]) is locked
+    after = saved_rows(folders)
+    assert (after["g8"] == before["g8"]) is final
+    assert after["g9"] != before["g9"]  # the later game is still updated
+
+
+def test_a_game_within_two_hours_of_kickoff_is_not_added_to_the_picks(folders):
+    run(folders, eastern(14, 12))
+
+    assert list(saved_rows(folders)) == ["g9"]
+
+
+def test_nothing_is_changed_when_every_game_left_is_about_to_start(folders, capsys):
+    run(folders, eastern(10, 9))
+    path = folders["picks_dir"] / "2025.csv"
+    before = path.read_bytes()
+    capsys.readouterr()
+
+    run(folders, eastern(15, 19))  # g9 kicks off at 20:15
+
+    assert path.read_bytes() == before
+    assert "started or is about to. No picks were changed." in capsys.readouterr().out
 
 
 def test_a_later_weeks_run_keeps_the_earlier_weeks_rows(folders):
@@ -389,3 +409,32 @@ def test_main_reads_the_clock_again_before_saving(folders, monkeypatch, capsys):
 
     assert "every game this week has started" in capsys.readouterr().out
     assert not folders["picks_dir"].exists()
+
+
+# how long before g8, the next game, main() is run
+LIMIT = timedelta(days=predict.MOST_DAYS_AHEAD)
+
+
+def test_main_makes_no_picks_file_when_the_next_game_is_far_off(folders, capsys):
+    run(folders, eastern(14, 13) - timedelta(days=60))
+
+    output = capsys.readouterr().out
+    assert "the next game is on September 14, 2025. It is too early to pick it." in output
+    assert not folders["picks_dir"].exists()
+
+
+@pytest.mark.parametrize(
+    "ahead, picked",
+    [
+        (LIMIT - timedelta(days=1), True),
+        (LIMIT, True),  # g9 is further off than this, but only the first game counts
+        (LIMIT + timedelta(minutes=1), False),
+    ],
+)
+def test_main_picks_only_when_the_next_game_is_within_the_limit(folders, ahead, picked):
+    run(folders, eastern(14, 13) - ahead)
+
+    path = folders["picks_dir"] / "2025.csv"
+    assert path.exists() is picked
+    if picked:
+        assert list(saved_rows(folders)) == ["g8", "g9"]

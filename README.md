@@ -4,7 +4,7 @@
 
 Predicts NFL game winners, shows where the model disagrees with Vegas, and explains each pick in plain English.
 
-> **Status:** in development. The model, API and website run locally; deployment is next.
+**Live at [picksixnfl.com](https://picksixnfl.com)**
 
 ![The week's picks, with disagreements with Vegas highlighted](docs/home.png)
 
@@ -20,11 +20,12 @@ Predicts NFL game winners, shows where the model disagrees with Vegas, and expla
 - [x] Explain each pick with the Claude API
 - [x] Build the website
 - [x] Package with Docker
-- [ ] Deploy to AWS
+- [x] Deploy to AWS
+- [x] Make and publish picks automatically
 
 ## Tech stack
 
-Python, pandas, scikit-learn, FastAPI, Postgres, Next.js, TypeScript, Tailwind CSS and Docker. AWS is planned.
+Python, pandas, scikit-learn, FastAPI, Postgres, Next.js, TypeScript, Tailwind CSS, Docker, AWS and GitHub Actions.
 
 ## Project layout
 
@@ -105,9 +106,11 @@ This writes to `data/`, which is not committed. The first run downloads about 50
 python -m ml.predict
 ```
 
-This downloads new data, picks the winner of each game in the next week with a win probability, and saves the picks to `picks/`. A pick can change until its game kicks off, then it is locked. Each season's model is trained once, on all earlier seasons.
+This downloads new data, picks the winner of each game in the next week with a win probability, and saves the picks to `picks/`. A pick can change until shortly before its game, then it is locked. Each season's model is trained once, on all earlier seasons.
 
-If a starting quarterback isn't listed, the team's last starter is used and the pick says so.
+If a starting quarterback isn't listed, the team's last starter is used and the pick says so. Picking starts once a week's first game is within 15 days, and a game's pick is final two hours before its kickoff.
+
+For the live site this runs by itself, twice a day, in a [GitHub Actions workflow](.github/workflows/picks.yml) that commits the picks, explanations and record.
 
 ## Explanations
 
